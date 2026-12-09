@@ -12,6 +12,6 @@ Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`.
 3. C1 nos dois modos: (a), com ortografia, é a oficial e entra no total; (b), sem ortografia, vai numa linha de diagnóstico.
 4. Faça a primeira avaliação antes de abrir a série (INV-12).
 5. Salve o cartão num arquivo temporário e rode `python3 ${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/scripts/check_style.py <arquivo>`.
-6. Registre com `series.py add-redacao --ano <ano> --c <centrais> --faixas <faixas> --c1b <C1 (b)>` e rode `series.py mentor` (mesma pasta `scripts/`).
+6. Registre com `python3 ${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/scripts/series.py add-redacao --data AAAA-MM-DD --tema "..." --ano <ano> --c <centrais> --faixas <faixas> --c1b <C1 (b)>` e rode `python3 ${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/scripts/series.py mentor`.
 
 Saída: cartão de correção (5 blocos), nota em faixa, aviso INV-01 e linha `REGISTRO`. Sem shell: aplique as regras à mão e diga isso.

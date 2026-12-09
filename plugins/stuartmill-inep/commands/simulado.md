@@ -3,6 +3,8 @@ description: Gera itens originais no estilo ENEM, com habilidade da Matriz, gaba
 argument-hint: "<área LC|CH|CN|MT> <n> [H#]"
 allowed-tools: Read, Write
 ---
+Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`. Os caminhos relativos abaixo partem dela.
+
 Gere o simulado pedido: $ARGUMENTS
 
 1. Leia `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/assets/enem-v2/C_project/.claude/rules/simulado.md` inteiro.

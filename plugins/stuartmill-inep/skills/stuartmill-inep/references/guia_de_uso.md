@@ -23,7 +23,7 @@ flowchart LR
 | Projects | Ative a skill na conta. Nas instruções do Project, escreva: "Use stuartmill-inep para Enem" |
 | Sem skills no plano | Use `assets/enem-v2/D_system_prompt_v2.md` como instruções do Project. Sem scripts: o mentor aplica as regras à mão |
 
-Para criar a pasta do projeto no Claude Code: `bash ~/.claude/skills/stuartmill-inep/assets/enem-v2/scripts/scaffold.sh meu-enem`.
+Para criar a pasta do projeto no Claude Code: `/stuartmill-inep:iniciar` (roda `${CLAUDE_SKILL_DIR}/assets/enem-v2/scripts/scaffold.sh meu-enem` e copia os scripts).
 
 ## 3. Primeiro uso em três passos
 

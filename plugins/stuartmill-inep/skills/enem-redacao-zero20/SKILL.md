@@ -1,11 +1,11 @@
 ---
 name: enem-redacao-zero20
-description: 'Esta skill deve ser usada só quando o usuário pedir explicitamente "ZERO-20", "CCR", "ledger −1/+1", "RAW schema", "placeholders", "parametrizar a redação", "coerência macro", "dashboard linguístico" ou "relatório completo" (seções A–J). Roda o pipeline ZERO-20 e estima C1–C5 em faixa calibrada contra nota 1000. Não usar para correção simples, nota rápida, simulado, registro de nota ou mentoria (skill stuartmill-inep), nem para questões objetivas ou para escrever a redação pelo aluno.'
+description: 'Esta skill deve ser usada só quando o usuário pedir explicitamente "ZERO-20", "CCR", "ledger −1/+1", "RAW schema", "placeholders", "parametrizar a redação", "coerência macro", "dashboard linguístico" ou "relatório A–J" / "relatório ZERO-20". Roda o pipeline ZERO-20 e estima C1–C5 em faixa calibrada contra nota 1000. Não usar para correção simples, nota rápida, simulado, registro de nota ou mentoria (skill stuartmill-inep), nem para questões objetivas ou para escrever a redação pelo aluno.'
 ---
 
 # ENEM Redação — Pipeline ZERO-20 calibrado
 
-**Quando usar (gatilhos completos):** Corrige e analisa redações do ENEM pelo pipeline único ZERO-20 — preserva o original, converte em RAW SCHEMA (placeholders funcionais), audita compromissos discursivos (ledger −1/+1 por ID), mede a coerência macro (CCR, seis ligações), gera o dashboard linguístico e estima C1–C5 em faixa calibrada contra redações nota 1000 do INEP. Use quando o usuário pedir "ZERO-20", "CCR", "ledger", "−1 +1", "placeholders", "RAW schema", "parametrizar", "coerência macro", "dashboard linguístico", "relatório completo" ou calibrar contra nota 1000. Correção simples, simulado, registro e mentoria ficam com a skill `stuartmill-inep`. Também não serve para questões objetivas nem para escrever a redação pelo aluno.
+**Quando usar (gatilhos completos):** Corrige e analisa redações do ENEM pelo pipeline único ZERO-20 — preserva o original, converte em RAW SCHEMA (placeholders funcionais), audita compromissos discursivos (ledger −1/+1 por ID), mede a coerência macro (CCR, seis ligações), gera o dashboard linguístico e estima C1–C5 em faixa calibrada contra redações nota 1000 do INEP. Use quando o usuário pedir "ZERO-20", "CCR", "ledger", "−1 +1", "placeholders", "RAW schema", "parametrizar", "coerência macro", "dashboard linguístico", "relatório A–J", "relatório ZERO-20" ou calibrar contra nota 1000. Correção simples, simulado, registro e mentoria ficam com a skill `stuartmill-inep`. Também não serve para questões objetivas nem para escrever a redação pelo aluno.
 
 Um agente. Uma sequência fixa. Quatro resultados que nunca se misturam:
 

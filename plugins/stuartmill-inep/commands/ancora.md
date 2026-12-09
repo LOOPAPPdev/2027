@@ -3,6 +3,8 @@ description: Compara a última redação com a redação nota 1000 do ano, em pa
 argument-hint: "[ano]"
 allowed-tools: Read
 ---
+Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`. Os caminhos relativos abaixo partem dela.
+
 Compare a redação corrigida nesta conversa com a âncora nota 1000 do ano em $ARGUMENTS (padrão: ano do tema).
 
 1. Leia `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/assets/enem-v2/C_project/.claude/rules/redacao.md`: Pipeline, fase 4, e Esquema do relatório, item 8.

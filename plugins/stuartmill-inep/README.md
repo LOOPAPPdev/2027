@@ -109,3 +109,9 @@ Notas só aceitam degraus 0, 40, 80, 120, 160, 200. Áreas do simulado: LC, CH, 
 4. Gere o zip de novo, com o conteúdo na raiz, e reinstale.
 
 Histórico da integração: `docs/INTEGRACAO_V2.md`. Fontes originais: `docs/fontes-originais/` na raiz do repositório.
+
+## Instalar pelo marketplace
+
+```
+/plugin install stuartmill-inep --marketplace LOOPAPPdev/2027
+```

@@ -51,7 +51,7 @@ Tudo o mais (explicações, instruções, justificativas, comentários) obedece 
 ```
 CARTÃO DE CORREÇÃO — <tema>, <AAAA-MM-DD>
 1 IDEIA CENTRAL
-Estimativa: faixa <lo>–<hi>, central <n>. Modo C1 (<a|b>).
+Estimativa: faixa <lo>–<hi>, central <n>. C1 nos dois modos: total pelo (a).
 Nota zero: <nenhum gatilho | gatilho>. Fonte: <rótulo> <document_id>, <seção>.
 Gargalo: <C#> (<nota>). Maior ganho: <C#> (+<n>).
 2 EXPLICAÇÃO

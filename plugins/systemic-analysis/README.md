@@ -34,3 +34,9 @@ python3 -m unittest discover -s plugins/systemic-analysis/tests -v
 `--strict` verifica completude estrutural, não verdade empírica. O diagrama é qualitativo, não um modelo de simulação calibrado. A ordem G0–G7 e os campos JSON são extensões do pacote LOOP, não metodologia oficial do Insper.
 
 Licença: MIT.
+
+## Instalar pelo marketplace
+
+```
+/plugin install systemic-analysis --marketplace LOOPAPPdev/2027
+```

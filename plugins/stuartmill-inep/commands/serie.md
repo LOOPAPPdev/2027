@@ -3,6 +3,8 @@ description: Mostra a tabela da série de notas de redação e simulado.
 argument-hint: "[redacao | simulado]"
 allowed-tools: Read, Bash(python3:*)
 ---
+Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`. Os caminhos relativos abaixo partem dela.
+
 1. Rode `python3 ${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/scripts/series.py show $ARGUMENTS`.
    O script acha a pasta da série (variável `ENEM_WORKSPACE`; senão `./meu-enem/series`, se existir, ou `./series`).
 2. Série vazia: diga "dados insuficientes" e indique `/stuartmill-inep:registrar`.

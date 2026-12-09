@@ -3,6 +3,8 @@ description: Registra nota de redação ou de simulado na série. O plugin roda 
 argument-hint: "[redação ou simulado, com os dados]"
 allowed-tools: Read, Bash(python3:*)
 ---
+Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`. Os caminhos relativos abaixo partem dela.
+
 Registre a nota do aluno sem que ele rode comando. Dados: $ARGUMENTS.
 
 1. Se faltar dado, pergunte uma vez, tudo junto:

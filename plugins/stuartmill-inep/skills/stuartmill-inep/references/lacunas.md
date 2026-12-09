@@ -21,7 +21,7 @@ Rótulos: **[P]** fonte primária do Inep lida nesta sessão. **[S]** fonte secu
 
 | Decisão | Escolha | Motivo | Para reverter |
 |---|---|---|---|
-| Modo da C1 (decisão 5 do V2) | Padrão: os dois modos. (a), com ortografia, entra no total; (b), sem ortografia, é diagnóstico (`c1_b` na série) | Só o (a) é comparável à grade oficial; o (b) mostra quanto a ortografia custa. Decisão de 09/12/2026 | Trocar a linha "Modo da C1" em `redacao.md` e `mentoria.md` |
+| Modo da C1 (decisão 5 do V2) | Padrão: os dois modos. (a), com ortografia, entra no total; (b), sem ortografia, é diagnóstico (`c1_b` na série) | Só o (a) é comparável à grade oficial; o (b) mostra quanto a ortografia custa. Decisão de 09/12/2026 | Trocar a linha "Modo da C1" em `redacao.md` e a linha "Comparabilidade" em `mentoria.md` |
 | Faixa total da redação | Central ± raiz da soma dos quadrados das margens, arredondada a 10 [PRJ] | O V2 pede faixa e margem, sem fórmula | Calibrar com corretor humano; ajustar em `response_standard.md` |
 | Nota central por competência | Múltiplos de 20 (média de A e B) | A nota oficial é a média de dois corretores | — |
 | Limites de 12 e 60 palavras | Não valem para trecho literal, item gerado e reescrita | Cortar esses conteúdos mudaria o objeto avaliado | Ver `response_standard.md`, seção 3 |

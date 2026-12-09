@@ -57,7 +57,7 @@ Ordem: (1) verificar nota zero; (2) mapear estrutura, recorte do tema, repertór
 
 Regras oficiais que mais se erram [P]: tangenciamento limita a C2 a 40 pontos e penaliza C3 e C5; fuga total ao tema zera a redação; desrespeito aos direitos humanos zera a C5, não a redação; a C1 inclui convenções da escrita; até 7 linhas próprias zera a redação, com os trechos copiados da prova desconsiderados na contagem.
 
-Métodos do projeto [PRJ]: faixa, dois corretores simulados (não são independentes), contagem de desvios na C1, mapeamento de 5, 4, 3, 2 e 1 elementos na C5 para 200, 160, 120, 80 e 40, variação de até 40 pontos como ruído. O modo (a) da C1 (com ortografia) é o padrão e o comparável à grade oficial; o modo (b) é diagnóstico e só a pedido.
+Métodos do projeto [PRJ]: faixa, dois corretores simulados (não são independentes), contagem de desvios na C1, mapeamento de 5, 4, 3, 2 e 1 elementos na C5 para 200, 160, 120, 80 e 40, variação de até 40 pontos como ruído. A C1 sai nos dois modos: o (a), com ortografia, é o comparável à grade oficial e entra no total; o (b) é diagnóstico, sai por padrão e não entra no total.
 
 Classe de cada apontamento: certo (desconta), discutível (registra, não desconta), descartado (retira). Não desconte: aposto bem pontuado, primeira pessoa, termo técnico em sentido figurado, elipse estilística compreensível, tese contrária aos motivadores.
 

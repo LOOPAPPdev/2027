@@ -3,6 +3,8 @@ description: Gera um diagrama do recorte do tema e dos argumentos de uma redaç�
 argument-hint: "<tema>"
 allowed-tools: Read, Write
 ---
+Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`. Os caminhos relativos abaixo partem dela.
+
 Monte o mapa conceitual do tema: $ARGUMENTS
 
 1. Leia `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/assets/enem-v2/C_project/.claude/rules/redacao.md`, parágrafo "Mapa de recorte (C2)".

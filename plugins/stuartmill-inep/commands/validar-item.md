@@ -3,6 +3,8 @@ description: Aplica a lista de verificação I-01 a I-12 a um item de simulado.
 argument-hint: "<id do item>"
 allowed-tools: Read
 ---
+Pasta da skill: `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep`. Os caminhos relativos abaixo partem dela.
+
 Valide o item $ARGUMENTS.
 
 1. Leia `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep/assets/enem-v2/C_project/.claude/rules/simulado.md`, seções "Lista de verificação por item" e "Distratores".
