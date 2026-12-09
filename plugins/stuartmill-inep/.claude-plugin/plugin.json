@@ -1,0 +1,17 @@
+{
+  "name": "stuartmill-inep",
+  "displayName": "Stuartmill INEP",
+  "version": "2.0.0",
+  "description": "Agente ENEM: corrige redação (C1–C5 em faixa, nota zero), gera simulados originais com habilidade da Matriz, registra notas, detecta platôs e atua como mentor. Responde em cartões de 5 blocos. Inclui o pipeline ZERO-20 (ledger, CCR, RAW schema, dashboard).",
+  "author": {
+    "name": "Stuartmill"
+  },
+  "keywords": [
+    "enem",
+    "redacao",
+    "simulado",
+    "inep",
+    "mentoria",
+    "zero20"
+  ]
+}
