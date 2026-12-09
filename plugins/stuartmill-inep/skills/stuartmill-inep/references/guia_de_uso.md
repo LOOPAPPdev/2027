@@ -78,7 +78,7 @@ Ruído da redação: 40 pontos. Ruído do simulado: cerca de 15 pontos percentua
 
 ## 7. Fechar as lacunas de fonte
 
-1. `python3 ~/.claude/skills/stuartmill-inep/scripts/kb_ingest.py --list`
+1. `python3 ${CLAUDE_SKILL_DIR}/scripts/kb_ingest.py --list`
 2. `... --all` baixa os PDFs. Download recusado: baixe no navegador e use `--id <document_id> --local <arquivo>`.
 3. `... --check` deve mostrar "Pendentes: 0".
 4. Peça: "confira o descritor da C3 nível 160 no KB". O texto literal substitui os resumos [S].

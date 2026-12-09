@@ -23,7 +23,10 @@ Usar exatamente estes nomes; o schema tem `additionalProperties: false`.
 - `variables[]`: `id` `V1…`, `name`, `kind` (`stock|flow|auxiliary|exogenous|unknown`), `unit`, `evidence_ids`.
 - `links[]`: `id` `L1…`, `source`, `target`, `polarity` (`+|-|unknown`), `delay` (`none|possible|confirmed|unknown`), `status` (`hypothesis|supported`), `evidence_ids`, `disconfirmation_test`. `supported` exige evidência `verified`.
 - `loops[]`: `id` `R1…`/`B1…`/`U1…`, `link_ids` (ordem do ciclo, mínimo 2), `classification` (`reinforcing|balancing|undetermined`), `status`.
-- `archetypes[]` e `behavior_hypotheses[]` exigem `disconfirmation_test`; `leverage_points[]` exige `hypothesized_mechanism`, `risks` e `priority`; `roadmap[]` exige `stop_condition` e `approval_required`. Campos completos em `schemas/case.schema.json`.
+- `archetypes[]`: `id`, `name`, `status`, `loop_ids`, `disconfirmation_test`.
+- `behavior_hypotheses[]`: `id`, `statement`, `time_horizon`, `disconfirmation_test`, `evidence_ids`.
+- `leverage_points[]`: `id`, `variable_ids`, `hypothesized_mechanism`, `evidence_ids`, `risks`, `priority`.
+- `roadmap[]`: `id`, `leverage_point_id`, `action`, `owner`, `indicator`, `checkpoint`, `stop_condition`, `approval_required`.
 
 ## Execução (G0–G7, por ordem; detalhe em `references/workflow.md`)
 
@@ -38,7 +41,7 @@ Usar exatamente estes nomes; o schema tem `additionalProperties: false`.
 - **G7** Verificar e entregar:
   1. `python3 ${CLAUDE_SKILL_DIR}/scripts/validate_case.py case.json --strict`; corrigir erros e repetir. Valida o schema (via `jsonschema`, se instalado; sem ele avisa e usa só as verificações internas) e as regras semânticas: polaridade dos loops, evidência, gates.
   2. `python3 ${CLAUDE_SKILL_DIR}/scripts/render_mermaid.py case.json --output diagram.mmd`.
-  3. Escrever análise e handoff. Os avisos (`WARN`) medem incerteza, não falsidade, e não bloqueiam. `--strict` exige completude estrutural, não verdade empírica. A revisão externa fica pendente (`review.external_reviewer: null`) até ser realmente executada; `externally_validated` só com revisor e evidência reais.
+  3. Escrever o relatório `01_CONTEXT`–`08_VALIDATION_AND_HANDOFF`. Os avisos (`WARN`) medem incerteza, não falsidade, e não bloqueiam. `--strict` exige completude estrutural, não verdade empírica. A revisão externa fica pendente (`review.external_reviewer: null`) até ser realmente executada; `externally_validated` só com revisor e evidência reais.
 
 ## Entregas
 

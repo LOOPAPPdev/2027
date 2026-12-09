@@ -2,7 +2,7 @@
 
 ## Interface
 
-**Input**: `system.name`, `system.problem`, `system.objective`; opcionais `horizon`, fronteiras, stakeholders, fontes e medições. **Output**: `case.json`, `diagram.mmd`, análise e handoff. **Fonte única**: `case.json`.
+**Input**: `system.name`, `system.problem`, `system.objective`; opcionais `horizon`, fronteiras, stakeholders, fontes e medições. **Output**: `case.json`, `diagram.mmd` e relatório `01_CONTEXT`–`08_VALIDATION_AND_HANDOFF`. **Fonte única**: `case.json`.
 
 | Gate | Entrada | Ação do agente | Saída e critério de avanço |
 |---|---|---|---|
@@ -11,9 +11,9 @@
 | **G2 · Causas** | Iceberg, evidências | Identificar variáveis, relações causais, sinais `+/-/unknown`, possíveis atrasos e fronteiras de causalidade. | Grafo com IDs únicos e referência de evidência por relação. Relações hipotéticas identificadas. |
 | **G3 · Loops e arquétipos** | Grafo causal | Procurar ciclos fechados, calcular polaridade estrutural e procurar padrões de arquétipos. | Loops fechados e consistentes. Arquétipos só quando há estrutura e hipótese refutável. |
 | **G4 · Comportamento** | Loops, histórico disponível | Formular hipóteses de comportamento ao longo do tempo e condições de refutação. | Hipóteses temporais qualitativas. Sem previsão quantitativa automática. |
-| **G4S · Simulação opcional** | Modelo formal + dados | Somente se houver equações/regras, unidades, condições iniciais, calibração/validação e análise de sensibilidade adequadas. | Simulação documentada ou `not_performed`. Resultados hipotéticos não se confundem com medições reais. |
-| **G5 · Alavancagem** | Estruturas e loops | Identificar variáveis e regras cuja alteração possa mudar o comportamento. Comparar mecanismo, evidência, riscos e viabilidade. | Candidatos rastreáveis; nenhuma classificação de alto impacto sem justificativa. |
-| **G6 · Intervenção** | Pontos de alavancagem | Criar roadmap de ações com responsável, indicador, checkpoint, riscos, reversibilidade e critério de paragem. | Plano executável, sem aplicar mudanças no mundo real. |
+| **G4S · Simulação opcional** | Modelo formal + dados | Só se houver equações/regras, unidades, condições iniciais, calibração/validação e análise de sensibilidade adequadas. | Simulação documentada ou `not_performed`. Resultados hipotéticos não se confundem com medições reais. |
+| **G5 · Alavancagem** | Estruturas e loops | Identificar variáveis e regras cuja alteração possa mudar o comportamento. Comparar mecanismo, evidência, riscos e viabilidade. | Candidatos rastreáveis; nenhuma classificação de alto impacto sem justificação. |
+| **G6 · Intervenção** | Pontos de alavancagem | Criar roadmap de ações (`action`, `leverage_point_id`) com responsável, indicador, checkpoint, critério de paragem e aprovação. Os riscos ficam em `leverage_points[].risks`. | Plano executável, sem aplicar mudanças no mundo real. |
 | **G7 · Verificação** | Caso completo | Validar integridade JSON, IDs, links, loops, citações e incertezas. Submeter a especialista/decisor para validação externa quando necessário. | Relatório `01_CONTEXT`–`08_VALIDATION_AND_HANDOFF` (o handoff é a secção 08), com status `draft`, `review_ready` ou `externally_validated` apenas com evidência real. |
 
 ## Situações frequentes e resposta esperada

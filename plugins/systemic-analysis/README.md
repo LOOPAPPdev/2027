@@ -16,10 +16,10 @@ A skill ativa-se sozinha quando se pede, por exemplo, para "analisar um sistema"
 ## Conteúdo
 
 - `skills/systemic-analysis/SKILL.md`: procedimento G0–G7 e contrato de dados.
-- `references/`: intenção do agente, detalhe dos gates e origem dos conceitos.
-- `schemas/case.schema.json`: contrato do `case.json`.
-- `scripts/`: `new_case.py` (cria um rascunho), `validate_case.py` (schema + regras semânticas), `render_mermaid.py` (diagrama).
-- `examples/complete-case.json`: caso completo e ilustrativo que passa `--strict`.
+- `skills/systemic-analysis/references/`: intenção do agente, detalhe dos gates e origem dos conceitos.
+- `skills/systemic-analysis/schemas/case.schema.json`: contrato do `case.json`.
+- `skills/systemic-analysis/scripts/`: `new_case.py` (cria um rascunho), `validate_case.py` (schema + regras semânticas), `render_mermaid.py` (diagrama).
+- `skills/systemic-analysis/examples/complete-case.json`: caso completo e ilustrativo que passa `--strict`.
 
 Os scripts usam só a biblioteca padrão. Se `jsonschema` estiver instalado, o validador usa-o para o schema; sem ele, avisa e aplica um subconjunto interno.
 

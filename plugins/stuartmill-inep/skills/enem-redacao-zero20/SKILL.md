@@ -1,6 +1,6 @@
 ---
 name: enem-redacao-zero20
-description: 'Esta skill deve ser usada só quando o usuário pedir explicitamente "ZERO-20", "CCR", "ledger −1/+1", "RAW schema", "placeholders", "parametrizar a redação", "coerência macro", "dashboard linguístico" ou "relatório A–J" / "relatório ZERO-20". Roda o pipeline ZERO-20 e estima C1–C5 em faixa calibrada contra nota 1000. Não usar para correção simples, nota rápida, simulado, registro de nota ou mentoria (skill stuartmill-inep), nem para questões objetivas ou para escrever a redação pelo aluno.'
+description: 'Esta skill deve ser usada só quando o usuário pedir explicitamente "ZERO-20", "CCR", "ledger −1/+1", "RAW schema", "placeholders", "parametrizar a redação", "coerência macro", "dashboard linguístico", "relatório A–J" / "relatório ZERO-20", "revisão ZERO-20 em 20 min" ou "ficha de bolso ZERO-20". Roda o pipeline ZERO-20 e estima C1–C5 em faixa calibrada contra nota 1000. Não usar para correção simples, nota rápida, simulado, registro de nota ou mentoria (skill stuartmill-inep), nem para questões objetivas ou para escrever a redação pelo aluno.'
 ---
 
 # ENEM Redação — Pipeline ZERO-20 calibrado
@@ -27,8 +27,8 @@ A mistura desses quatro é o erro que mais engana o aluno. Um texto pode ter CCR
 
 | Objetivo | Leia | Entrega |
 |---|---|---|
-| `correcao_completa` (padrão) | `references/pipeline.md`, `references/competencias.md`, `references/zero-ccr.md`, `references/raw-schema.md`, `references/calibracao.md` | Nota no cartão; A–J com `/relatorio-completo` |
-| `nota` (só C1–C5) | `references/competencias.md`, `references/calibracao.md` | A, H, J |
+| `correcao_completa` (padrão) | `references/pipeline.md`, `references/competencias.md`, `references/zero-ccr.md`, `references/raw-schema.md`, `references/calibracao.md` | Nota no cartão; A–J no relatório de `/relatorio-completo` |
+| `nota` (só C1–C5) | `references/competencias.md`, `references/calibracao.md` | Nota no cartão (C1 nos dois modos); A, H, J com `/relatorio-completo` |
 | `zero20` (revisão em 20 min, ficha de bolso) | `references/zero-ccr.md` | Ficha de bolso + CCR |
 | `placeholders` | `references/raw-schema.md` | A, B, C |
 | `dashboard` | `scripts/dashboard.py` | G |
@@ -81,7 +81,7 @@ Cada competência vai de 0 a 200, em degraus de 40 (0, 40, 80, 120, 160, 200). E
 
 ## Formato de saída
 
-A nota C1–C5 sai sempre no cartão de 5 blocos da skill `stuartmill-inep` (`references/response_standard.md` dela), com a C1 nos dois modos. ZERO, CCR e CPM entram no bloco 2 como leitura, sem virar nota. As seções A–J se anexam ao cartão quando o aluno pede `/relatorio-completo`, nesta ordem: A Integridade · B Original · C Parametrizado · D Mapa · E Ledger ZERO · F Matriz CCR · G Dashboard · H C1–C5 · I CPM · J Prioridades. Frases curtas, uma ideia por parágrafo, tabelas onde houver comparação. Gabarito completo em `references/pipeline.md`.
+A nota C1–C5 sai sempre no cartão de 5 blocos da skill `stuartmill-inep` (`references/response_standard.md` dela), com a C1 nos dois modos. ZERO, CCR e CPM entram no bloco 2 como leitura, sem virar nota. Quando o aluno pede `/relatorio-completo`, as seções A–J se anexam ao relatório de 12 seções (só se a correção passou por esta skill), nesta ordem: A Integridade · B Original · C Parametrizado · D Mapa · E Ledger ZERO · F Matriz CCR · G Dashboard · H C1–C5 · I CPM · J Prioridades. Frases curtas, uma ideia por parágrafo, tabelas onde houver comparação. Gabarito completo em `references/pipeline.md`.
 
 Cada afirmação traz o trecho literal e o rótulo de fonte: `[P]` primária (cartilha, matriz, prova), `[S]` secundária (portais, relatórios), `[PRJ]` regra do projeto, `[X]` não verificado. Separe observação, inferência, hipótese e recomendação.
 

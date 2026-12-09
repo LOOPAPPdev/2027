@@ -17,7 +17,7 @@
 1. **CLI de A vence a de B1.** `series.py` grava CSV (`--c 160,120,...`, áreas LC/CH/CN/MT). B1 gravava JSONL (`--c1..--c5`, áreas lin/hum/nat/mat). `kb_ingest.py` usa `kb_sources.tsv` e `--id/--local`. Os comandos de B foram reescritos.
 2. **Gatilhos separados.** `stuartmill-inep` é a padrão em redação. `enem-redacao-zero20` só dispara com ZERO-20, CCR, ledger, RAW schema, placeholders ou dashboard.
 3. **Um cartão, dois níveis.** A nota sai no cartão de 5 blocos. As seções A–J do ZERO-20 ficam para `/relatorio-completo`.
-4. **Decisão 5 mantida como em A.** C1 no modo (a). Segue pendente de confirmação.
+4. **Decisão 5 revista em 09/12/2026.** C1 nos dois modos: (a) no total, (b) diagnóstico em `c1_b`.
 5. **Removido de B:** `series.py export/import` e `registros.jsonl`. Não existem em A.
 
 ## Lacunas herdadas (não resolvidas aqui)
