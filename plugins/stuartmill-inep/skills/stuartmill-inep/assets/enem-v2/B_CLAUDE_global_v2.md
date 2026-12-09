@@ -1,3 +1,5 @@
+<!-- Modelo copiado para o workspace do aluno por scripts/scaffold.sh. A fonte da verdade sobre o comportamento do agente é a SKILL.md da skill stuartmill-inep e a pasta references/; em conflito, vale a SKILL.md. -->
+
 # CLAUDE.md global (~/.claude/CLAUDE.md)
 
 Convenções de trabalho válidas em todos os projetos. Não contém regra de domínio. Instruções de projeto vencem este arquivo em tudo que for específico do projeto.
@@ -38,4 +40,4 @@ Pedir confirmação antes de: acessar segredos, rodar migrações, fazer deploy,
 
 - Manter cada `CLAUDE.md` abaixo de 200 linhas. Mover regra de uma parte do código para `.claude/rules/` com `paths`.
 - Cada regra deve ser concreta e verificável. Remover regra vaga, duplicada ou desatualizada ao revisar.
-- Nunca gravar segredos em arquivos de instrução.
+- Manter segredos fora dos arquivos de instrução: eles são versionados e lidos em toda sessão.

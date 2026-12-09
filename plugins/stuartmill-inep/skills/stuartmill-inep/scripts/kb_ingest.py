@@ -2,17 +2,19 @@
 """Ingestão do KB: baixa (ou recebe) PDFs, calcula sha256, escreve o manifesto (A_RAG_KB_v2.md, seção 4).
 
 Uso:
-  kb_ingest.py --kb kb --list                       # mostra o registro e o que falta
-  kb_ingest.py --kb kb --all                        # baixa todos os URLs de kb_sources.tsv
-  kb_ingest.py --kb kb --id INEP-CARTILHA-RED-2026  # baixa um
-  kb_ingest.py --kb kb --id INEP-CARTILHA-RED-2026 --local ~/Downloads/cartilha.pdf
-  kb_ingest.py --kb kb --check                      # KB-04: documento sem sha256 é rejeitado
+  kb_ingest.py --list                       # mostra o registro e o que falta
+  kb_ingest.py --all                        # baixa todos os URLs de kb_sources.tsv
+  kb_ingest.py --id INEP-CARTILHA-RED-2026  # baixa um
+  kb_ingest.py --id INEP-CARTILHA-RED-2026 --local ~/Downloads/cartilha.pdf
+  kb_ingest.py --check                      # KB-04: documento sem sha256 é rejeitado
+
+Sem --kb, a pasta é $ENEM_WORKSPACE/kb, ou ./meu-enem/kb se ./meu-enem existir, ou ./kb.
 
 Rode na SUA máquina. O ambiente de nuvem não alcança download.inep.gov.br.
 Se o servidor recusar o download automático, baixe pelo navegador e use --local.
 Páginas (não PDFs) apontadas em 'url' exigem escolher o arquivo certo e usar --local.
 """
-import argparse, csv, hashlib, re, shutil, subprocess, sys, urllib.request
+import argparse, csv, hashlib, os, re, shutil, subprocess, sys, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +22,18 @@ TSV = Path(__file__).resolve().parent.parent / "references" / "kb_sources.tsv"
 FIELDS = ["document_id", "collection", "source_type", "authority_level", "institution", "document_title",
           "year", "document_version", "supersedes", "source_url", "retrieved_at", "sha256", "language",
           "copyright_handling", "status"]
+
+
+def resolve_kb(explicit):
+    """--kb explícito > $ENEM_WORKSPACE/kb > ./meu-enem/kb (se existir) > ./kb (mesma ordem de series.py)."""
+    if explicit:
+        return Path(explicit)
+    ws = os.environ.get("ENEM_WORKSPACE", "").strip()
+    if ws:
+        return Path(ws).expanduser() / "kb"
+    if Path("meu-enem").is_dir():
+        return Path("meu-enem") / "kb"
+    return Path("kb")
 
 
 def registry():
@@ -84,11 +98,11 @@ def ingest(kb, rec, local=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--kb", default="kb")
+    ap.add_argument("--kb", default=None, help="pasta do KB (padrão: $ENEM_WORKSPACE/kb, ./meu-enem/kb ou ./kb)")
     ap.add_argument("--id"); ap.add_argument("--local"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--list", action="store_true"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    kb = Path(a.kb); reg = registry(); have = manifest_ids(kb / "MANIFEST.yaml")
+    kb = resolve_kb(a.kb); reg = registry(); have = manifest_ids(kb / "MANIFEST.yaml")
     if a.list or a.check:
         bad = 0
         for i, r in reg.items():
@@ -96,7 +110,7 @@ def main():
             state = "ingerido" if sha else ("sem sha256 (rejeitado, KB-04)" if i in have else "não ingerido")
             bad += 0 if sha else 1
             print(f"{i:32} {r['authority_level']}  {state}")
-        print(f"Pendentes: {bad} de {len(reg)}.")
+        print(f"Pendentes: {bad} de {len(reg)}. KB: {kb.resolve()}")
         sys.exit(1 if (a.check and bad) else 0)
     if a.id:
         if a.id not in reg: sys.exit(f"id desconhecido: {a.id}")

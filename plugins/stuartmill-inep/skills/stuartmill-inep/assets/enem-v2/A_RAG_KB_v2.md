@@ -1,21 +1,23 @@
+<!-- Modelo copiado para o workspace do aluno por scripts/scaffold.sh. A fonte da verdade sobre o comportamento do agente é a SKILL.md da skill stuartmill-inep e a pasta references/; em conflito, vale a SKILL.md. -->
+
 # A. RAG / Knowledge Base — V2 (06/12/2026)
 
 Os PDFs ficam aqui, indexados e consultáveis. As camadas B, C e D guardam apenas regras operacionais e apontam para os IDs desta base. Nada deste arquivo é regra de comportamento do agente: ele descreve o acervo e como recuperá-lo.
 
 ## 1. Hierarquia de autoridade
 
-Em conflito entre fontes, vence o nível mais alto, e o agente MUST reportar o conflito.
+Em conflito entre fontes, vence o nível mais alto, e o agente reporta o conflito, para o aluno saber que a regra tem duas versões.
 
 | Nível | Fonte | Natureza |
 |---|---|---|
 | N1 | Edital Inep nº 64, de 21/05/2026, com todas as retificações | Regras oficiais do exame, inclusive situações de nota zero (item 14.7) |
 | N2 | Cartilha da Redação 2026; Matrizes de Referência do Enem (jul/2026) | Material pedagógico oficial; matriz dos eixos, competências e habilidades |
 | N3 | Manuais de correção da redação (C1 a C5 e nota zero) | Detalhamento para corretores (edições 2019/2020); subordinado a N1 e N2 |
-| N4 | Provas e gabaritos oficiais; redações comentadas na Cartilha | Amostras e âncoras. Nunca norma |
+| N4 | Provas e gabaritos oficiais; redações comentadas na Cartilha | Amostras e âncoras, não norma |
 | N5 | Guia de Elaboração e Revisão de Itens (Inep, 2010) | Metodologia geral de itens do Inep. Não afirmar que é regra exclusiva do Enem |
 | N6 | Microdados e parâmetros de itens | Dado empírico |
-| N7 | Fontes secundárias [S] | Apoio; sempre rotuladas |
-| N8 | Hipóteses do modelo | Sempre rotuladas como hipótese |
+| N7 | Fontes secundárias [S] | Apoio; levam o rótulo [S] |
+| N8 | Hipóteses do modelo | Levam o rótulo de hipótese |
 
 A própria Cartilha 2026 diz que é material complementar e que as regras oficiais estão no Edital. Por isso o Edital é N1.
 
@@ -65,7 +67,7 @@ Notas:
 
 ## 4. Esquema de metadados
 
-Todo documento MUST ter os campos abaixo antes de ser indexado. Faltou campo, o documento não entra.
+Um documento entra no índice só com todos os campos abaixo. Sem eles, a recuperação não consegue filtrar por ano, status ou coleção, então o documento fica de fora.
 
 ```yaml
 document_id: INEP-CARTILHA-RED-2026      # único, estável
@@ -104,7 +106,7 @@ Campos extras por tipo:
    - Gabaritos: uma linha por questão, ligada à prova pela chave composta.
 4. Anexar o contexto do documento no início de cada parte (título, ano, seção). Isso melhora a recuperação em partes curtas.
 5. Conferir contagens: 90 questões por dia; 5 questões de língua estrangeira com duas versões; gabarito do caderno X só vale para o caderno X.
-6. Gerar `ENEM_ITEM_MAP` a partir de ITENS_PROVA, quando a edição estiver disponível. Para edições sem ITENS_PROVA, o mapeamento item a habilidade fica `unmapped`; o agente MUST NOT inferir a habilidade só pelo assunto.
+6. Gerar `ENEM_ITEM_MAP` a partir de ITENS_PROVA, quando a edição estiver disponível. Para edições sem ITENS_PROVA, o mapeamento item a habilidade fica `unmapped`; o agente não infere a habilidade pelo assunto, porque o assunto aparente costuma apontar a habilidade errada.
 
 ## 6. Recuperação
 
@@ -119,14 +121,14 @@ Campos extras por tipo:
 Regras:
 - Filtrar por `collection`, `year`, `area` e `status: current` antes da busca semântica. Excluir `superseded`, exceto em pedido de comparação histórica.
 - Se a recuperação não devolver a fonte exigida, o agente declara a ausência e não preenche a lacuna de memória.
-- A saída MUST citar o `document_id` e a seção de cada regra usada.
+- A saída cita o `document_id` e a seção de cada regra usada, para o aluno conferir a fonte.
 
 ## 7. Integração com os recursos da Anthropic
 
 | Uso | Como |
 |---|---|
 | Claude.ai Project | O Project ativa RAG sozinho quando o conhecimento se aproxima do limite de contexto (planos pagos). Não há controle do usuário sobre a recuperação; por isso a camada A completa (filtros, chave composta) exige API ou Agent SDK |
-| API ou Agent SDK | Ferramenta `kb_search` devolve blocos `search_result` com `source = kb://<document_id>#<chunk_id>`, `title` e `content`, com citações ativadas. Todos os resultados de uma requisição MUST usar a mesma configuração de citação |
+| API ou Agent SDK | Ferramenta `kb_search` devolve blocos `search_result` com `source = kb://<document_id>#<chunk_id>`, `title` e `content`, com citações ativadas. Use a mesma configuração de citação em todos os resultados de uma requisição, como pede a documentação da Anthropic |
 | Citações e JSON | Um prompt que pede só JSON tende a devolver poucas citações. Para o relatório de redação, usar texto com citações; para dados estruturados com citação por campo, seguir o padrão "structured data with citations" da documentação da Anthropic |
 | Documentos longos no prompt | Colocar os documentos no início, em `<documents><document index="n"><source>…</source><document_content>…</document_content></document>`, e a pergunta depois. Pedir que o modelo extraia os trechos relevantes antes de avaliar |
 

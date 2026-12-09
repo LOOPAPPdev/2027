@@ -34,9 +34,9 @@ Rótulos: **[P]** fonte primária do Inep lida nesta sessão. **[S]** fonte secu
 
 ## 4. Como fechar o que está aberto
 
-1. Na sua máquina: `python3 scripts/kb_ingest.py --kb kb --list`.
-2. `python3 scripts/kb_ingest.py --kb kb --all`. Se um download falhar, baixe pelo navegador e use `--local`.
+1. Na sua máquina: `python3 scripts/kb_ingest.py --list`.
+2. `python3 scripts/kb_ingest.py --all`. Se um download falhar, baixe pelo navegador e use `--local`.
 3. Para as páginas (manuais, Guia "Entenda a sua nota"), baixe o PDF certo e use `--id <document_id> --local <arquivo>`.
-4. `python3 scripts/kb_ingest.py --kb kb --check` deve devolver "Pendentes: 0".
+4. `python3 scripts/kb_ingest.py --check` deve devolver "Pendentes: 0".
 5. Leia o item 14.7 e as retificações. Atualize a lista de nota zero e remova os `[X]` fechados.
 6. Peça a Claude: "conferir o descritor da C3 nível 160 contra o KB". Os descritores literais substituem os resumos [S].

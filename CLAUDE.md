@@ -3,9 +3,11 @@
 Repository of Claude skills and plugins. Content is mostly Portuguese (pt-BR, systemic-analysis in pt-PT); reply in the user's language.
 
 ## Layout
-- `skills/systemic-analysis/`: standalone skill (no plugin manifest yet).
-- `plugins/stuartmill-inep/`: plugin v2.0.0 with skills `stuartmill-inep` and `enem-redacao-zero20` and 5 commands.
-- `anthropic-plugins/`: read-only copy of `anthropics/claude-plugins-official` (commit in `UPSTREAM.txt`). It's the reference baseline; don't edit it. To refresh it, re-clone it instead.
+- `.claude-plugin/marketplace.json`: marketplace `loop-2027` listing both plugins (`/plugin marketplace add LOOPAPPdev/2027`).
+- `plugins/systemic-analysis/`: plugin v1.1.0 with one skill, an example case and tests.
+- `plugins/stuartmill-inep/`: plugin v2.1.0 with skills `stuartmill-inep` (default) and `enem-redacao-zero20` (only explicit ZERO-20 requests), plus 19 commands.
+- `docs/fontes-originais/`: source documents for stuartmill. They're not loaded by the plugin.
+- `anthropic-plugins/`: git submodule of `anthropics/claude-plugins-official`, the reference baseline. Don't edit it. After cloning, run `git submodule update --init`.
 - `docs/AUDIT_REPORT.md`: latest health audit and correction plan.
 
 ## Use Anthropic's plugins for all skill and plugin work
@@ -19,8 +21,10 @@ Repository of Claude skills and plugins. Content is mostly Portuguese (pt-BR, sy
 ## Checks (run from the repo root)
 - `python3 anthropic-plugins/plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py <skill-dir>`: validates a skill's frontmatter. Run it from inside its `scripts/` dir.
 - `bun anthropic-plugins/.github/scripts/validate-frontmatter.ts plugins/<plugin>`: the official CI check for plugin frontmatter.
-- `python3 -I skills/systemic-analysis/scripts/validate_case.py case.json --strict`: validates a systemic-analysis case.
-- `python3 -I plugins/stuartmill-inep/skills/stuartmill-inep/scripts/series.py --dir <tmp> mentor`: smoke test. Without `--dir`, series.py writes `./series/` into the current dir.
+- `claude plugin validate .` and `claude plugin validate plugins/<plugin>`: the official manifest and marketplace check.
+- `python3 -m unittest discover -s plugins/<plugin>/tests`: unit tests. CI (`.github/workflows/validate.yml`) runs these, `claude plugin validate` and `quick_validate.py`.
+- `python3 -I plugins/systemic-analysis/skills/systemic-analysis/scripts/validate_case.py <case.json> --strict`: validates a case.
+- stuartmill data location: `--dir`/`--kb` if given, else `$ENEM_WORKSPACE`, else `./meu-enem/`, else the current dir. Don't hardcode `--dir series` in docs.
 
 ## Conventions (Anthropic baseline)
 - Keep each SKILL.md under 2,000 words. Put details in `references/` (progressive disclosure).
@@ -30,5 +34,5 @@ Repository of Claude skills and plugins. Content is mostly Portuguese (pt-BR, sy
 - Scripts use only the standard library. Run uploaded or third-party code with `python3 -I` from a scratch dir.
 
 ## Gotchas
-- `docs/fontes-originais/` filenames contain spaces. Quote them, or use `find -print0`.
+- In stuartmill, SKILL.md and `references/` win over the `assets/enem-v2/` templates. Known conflicts between them are listed in `docs/AUDIT_REPORT.md`.
 - `kb_ingest.py --check` exits 1 while any document is still pending. That's expected, not a crash.

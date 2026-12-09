@@ -1,0 +1,3 @@
+[submodule "anthropic-plugins"]
+	path = anthropic-plugins
+	url = https://github.com/anthropics/claude-plugins-official.git

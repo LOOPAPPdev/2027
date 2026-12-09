@@ -8,7 +8,7 @@
 | Nota de caminhos, ponteiro ZERO-20, comandos do plugin na `SKILL.md` | B1 (plugin v1.0.1) | Reaplicados sobre A |
 | `skills/enem-redacao-zero20/` | B2 (zip) | Descrição e gatilhos reduzidos (decisão 2) |
 | `commands/` | B | 4 comandos reescritos para a CLI de A. 1 comando novo: `zero20` |
-| `docs/fontes-originais/` | B | Sem alteração |
+| `docs/fontes-originais/` | B | Movido em 09/12/2026 para `docs/fontes-originais/` na raiz do repositório (fora do plugin), com nomes sem espaço, minúsculos e com hífen |
 | `README.md` | B | Reescrito para a CLI de A |
 | `.claude-plugin/plugin.json` | B | Versão 2.0.0. O `plugin.json` do zip V2 anterior estava truncado e foi descartado |
 

@@ -5,6 +5,8 @@ paths:
   - "series/**"
 ---
 
+<!-- Modelo copiado para o workspace do aluno por scripts/scaffold.sh. A fonte da verdade sobre o comportamento do agente é a SKILL.md da skill stuartmill-inep e a pasta references/; em conflito, vale a SKILL.md. -->
+
 # Correção de redação — pipeline e rubrica
 
 Estimativa pedagógica. Invariantes `INV-*` do CLAUDE.md valem aqui. Rótulos: [P] Inep, [S] secundária, [PRJ] método do projeto.
@@ -80,7 +82,7 @@ Mapa de recorte (C2): escrever o recorte oficial do tema (assunto geral e espec�
 | Discutível | Depende de leitura, estilo ou tolerância do corretor | Registra e não desconta |
 | Descartado | Construção correta ou admitida | Retira do relatório |
 
-Falsos positivos já identificados, que NÃO se descontam [PRJ]: aposto bem pontuado em frase longa; primeira pessoa ("acredito") como desvio de norma; termo técnico em sentido figurado; elipse estilística compreensível; tese contrária aos motivadores.
+Falsos positivos já identificados, que ficam sem desconto porque são construções admitidas [PRJ]: aposto bem pontuado em frase longa; primeira pessoa ("acredito") como desvio de norma; termo técnico em sentido figurado; elipse estilística compreensível; tese contrária aos motivadores.
 
 Erros de transcrição: em texto digitado, separar erro de digitação de erro de conhecimento. O modo (b) os ignora. Troca repetida em todo o texto é sistemática: avisar.
 

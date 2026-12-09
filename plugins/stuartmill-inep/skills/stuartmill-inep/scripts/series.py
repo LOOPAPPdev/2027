@@ -9,7 +9,11 @@ Uso:
   series.py show   [redacao|simulado]
   series.py mentor [--modo a] [--so redacao|simulado] [--area CH] [--hoje AAAA-MM-DD]
   series.py validate
-Opção global: --dir series  (pasta dos CSV; padrão: ./series)
+Opção global: --dir PASTA  (pasta dos CSV). Sem --dir, a pasta é, nesta ordem:
+  1. $ENEM_WORKSPACE/series, se a variável ENEM_WORKSPACE estiver definida;
+  2. ./meu-enem/series, se ./meu-enem existir (workspace criado por /stuartmill-inep:iniciar);
+  3. ./series (compatível com versões anteriores).
+add-* e mentor mostram a pasta usada.
 
 Regras de tendência: [PRJ]. Ruído da redação = 40 pontos (redacao.md, "Série e evolução").
 Simulado: comparação binomial; indício, não prova. Nunca estima nota TRI (INV-11).
@@ -17,6 +21,7 @@ Simulado: comparação binomial; indício, não prova. Nunca estima nota TRI (IN
 import argparse
 import csv
 import math
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -27,6 +32,7 @@ AREAS = {"LC": "Linguagens", "CH": "Humanas", "CN": "Natureza", "MT": "Matemáti
 TIPOS = {"interpretacao", "conteudo", "calculo", "atencao", "tempo", "chute", "outro"}
 RED_COLS = ["data", "tema", "modo_c1", "c1", "c2", "c3", "c4", "c5", "total", "margem", "notas"]
 SIM_COLS = ["data", "sim_id", "area", "n", "acertos", "tempo_min", "erros", "dificuldade"]
+WORKSPACE_DEFAULT = "meu-enem"  # destino padrão de scaffold.sh em /stuartmill-inep:iniciar
 NOISE = 40
 Z = 1.64
 REVIEW_DAYS = [1, 3, 7, 14, 30]
@@ -37,6 +43,22 @@ RECALL_C = {
     "C4": "Troque três conectivos repetidos do último texto. Justifique.",
     "C5": "Escreva agente, ação, meio, efeito e detalhamento em cinco linhas.",
 }
+
+
+def resolve_dir(explicit):
+    """--dir explícito > $ENEM_WORKSPACE/series > ./meu-enem/series (se existir) > ./series."""
+    if explicit:
+        return Path(explicit)
+    ws = os.environ.get("ENEM_WORKSPACE", "").strip()
+    if ws:
+        return Path(ws).expanduser() / "series"
+    if Path(WORKSPACE_DEFAULT).is_dir():
+        return Path(WORKSPACE_DEFAULT) / "series"
+    return Path("series")
+
+
+def where(d):
+    return str(d.resolve())
 
 
 def die(msg):
@@ -90,6 +112,7 @@ def add_redacao(a, d):
     row = dict(zip(RED_COLS, [a.data, a.tema, a.modo, *c, sum(c), a.margem, a.notas]))
     line = append_row(d / "redacao.csv", RED_COLS, row)
     print(f"Registrado. Total central {sum(c)}.\nREGISTRO redacao.csv: {line}")
+    print(f"Pasta da série: {where(d)}")
 
 
 def parse_erros(s):
@@ -115,6 +138,7 @@ def add_simulado(a, d):
                               ";".join(f"{h}:{t}" for h, t in erros), a.dificuldade or ""]))
     line = append_row(d / "simulado.csv", SIM_COLS, row)
     print(f"Registrado. Acerto {a.acertos}/{a.n} ({100*a.acertos/a.n:.0f}%).\nREGISTRO simulado.csv: {line}")
+    print(f"Pasta da série: {where(d)}")
 
 
 # ---------- análise ----------
@@ -194,6 +218,7 @@ def mentor(a, d):
 
     if not red_all and not sim:
         print("CARTÃO MENTOR\nSem registros. Use add-redacao ou add-simulado.")
+        print(f"Pasta da série: {where(d)}")
         return
 
     heads, lines_exp, lines_app = [], [], []
@@ -282,6 +307,7 @@ def mentor(a, d):
     if recall:
         print(f"Autoteste: {recall}")
     print(f"Dados: {len(red_all)} redações, {len(sim)} simulados. Regras [PRJ] em mentoria.md.")
+    print(f"Pasta da série: {where(d)}")
     print("\n5 CONCLUSÃO")
     print("Valores centrais; cada texto tem sua faixa. Estimativa pedagógica, não nota oficial.")
     print("Tema e dificuldade diferentes podem explicar a variação.")
@@ -314,7 +340,8 @@ def validate(a, d):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--dir", default="series")
+    p.add_argument("--dir", default=None,
+                   help="pasta dos CSV (padrão: $ENEM_WORKSPACE/series, ./meu-enem/series ou ./series)")
     sp = p.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("add-redacao")
     r.add_argument("--data", required=True); r.add_argument("--tema", required=True)
@@ -330,7 +357,7 @@ def main():
     m.add_argument("--so", choices=["redacao", "simulado"]); m.add_argument("--area", choices=sorted(AREAS))
     sp.add_parser("validate")
     a = p.parse_args()
-    d = Path(a.dir)
+    d = resolve_dir(a.dir)
     {"add-redacao": add_redacao, "add-simulado": add_simulado, "show": show,
      "mentor": mentor, "validate": validate}[a.cmd](a, d)
 

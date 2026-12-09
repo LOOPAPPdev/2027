@@ -6,7 +6,7 @@ Objetivo: o aluno vê dados de progresso e sabe se está subindo, oscilando ou p
 
 | Ambiente | Dados | Como |
 |---|---|---|
-| Claude Code ou Agent SDK | `series/redacao.csv` e `series/simulado.csv` | `python3 scripts/series.py --dir series ...` |
+| Claude Code ou Agent SDK | `$ENEM_WORKSPACE/series/`, senão `./meu-enem/series/`, senão `./series/` | `python3 scripts/series.py ...` |
 | Claude.ai Project (sem arquivos persistentes) | Linhas `REGISTRO` coladas pelo aluno | O aluno cola o histórico na conversa. Grave num arquivo temporário e rode o script. Sem execução de código, aplique a seção 3 à mão |
 
 Cada cartão termina com uma linha `REGISTRO`. O aluno a guarda (notas do Project ou arquivo). Sem esse hábito, não há série. Diga isso uma vez, na primeira correção.

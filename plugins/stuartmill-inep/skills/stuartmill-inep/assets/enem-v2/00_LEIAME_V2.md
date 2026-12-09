@@ -1,7 +1,13 @@
+<!-- Modelo copiado para o workspace do aluno por scripts/scaffold.sh. A fonte da verdade sobre o comportamento do agente é a SKILL.md da skill stuartmill-inep e a pasta references/; em conflito, vale a SKILL.md. -->
+
 # ENEM Agent V2 — mapa das camadas
 
+> **O que são estes arquivos.** As camadas A, B, C e D são **modelos**. O `scripts/scaffold.sh` (chamado por `/stuartmill-inep:iniciar`) os copia para o workspace do aluno (padrão `./meu-enem`).
+> **Fonte da verdade.** O comportamento do agente é definido pela `SKILL.md` da skill `stuartmill-inep` e pela pasta `references/` dela. Estes modelos repetem parte dessas regras para funcionar fora do plugin (Claude Code sem a skill, API, Claude.ai).
+> **Em conflito, vale a `SKILL.md`.** Ao mudar uma regra, mude primeiro a `SKILL.md` ou `references/` e depois traga a mudança para cá.
+
 Data: 06/12/2026. Substitui o "protocolo v2" de 06/12/2026 (correção de redação) e estende o escopo para geração de simulados.
-Modalidade das regras: MUST / SHOULD / MAY conforme RFC 2119.
+Cada regra descreve o resultado esperado e, quando não é óbvio, o motivo. Os invariantes `INV-*` são os únicos itens sem exceção.
 
 ## 1. Quatro camadas complementares
 
@@ -18,12 +24,12 @@ Cada regra mora em uma camada.
 
 | Tipo de conteúdo | Camada |
 |---|---|
-| Texto normativo completo, tabelas oficiais, exemplos de prova | A (nunca copiado para B, C ou D) |
+| Texto normativo completo, tabelas oficiais, exemplos de prova | A (fica só em A: cópias em B, C ou D envelhecem sem aviso) |
 | Idioma, modalidade RFC 2119, vocabulário de status, disciplina de fontes | B |
 | Pipeline, rubrica operacional, esquemas de saída, comandos | C |
 | Ferramenta de recuperação, contrato JSON, comportamento sem arquivos | D |
 
-Duplicação intencional única: os invariantes `INV-01` a `INV-12` aparecem em C e em D, porque o Claude Code carrega C e a API carrega D, nunca os dois no mesmo runtime. `scripts/check_instructions.sh` confere que os dois arquivos têm os mesmos IDs.
+Duplicação intencional única: os invariantes `INV-01` a `INV-12` aparecem em C e em D, porque o Claude Code carrega C e a API carrega D, e cada runtime carrega só um dos dois. `scripts/check_instructions.sh` confere que os dois arquivos têm os mesmos IDs.
 
 ## 3. Precedência em conflito
 

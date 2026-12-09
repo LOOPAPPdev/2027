@@ -3,6 +3,8 @@ paths:
   - "simulados/**"
 ---
 
+<!-- Modelo copiado para o workspace do aluno por scripts/scaffold.sh. A fonte da verdade sobre o comportamento do agente é a SKILL.md da skill stuartmill-inep e a pasta references/; em conflito, vale a SKILL.md. -->
+
 # Geração de simulados — itens, gabaritos e propostas de redação
 
 Os invariantes `INV-*` do CLAUDE.md valem aqui. Esta operação é independente da correção de redação: não usar rubrica de redação para item, nem lista de item para redação.
@@ -10,7 +12,7 @@ Os invariantes `INV-*` do CLAUDE.md valem aqui. Esta operação é independente 
 ## Fluxo de um item
 
 1. Escolher área, competência de área e habilidade (H1 a H30) na Matriz vigente (recuperar do KB). Não atribuir habilidade pelo assunto aparente (INV-07).
-2. Recuperar os critérios do Guia de Itens e 2 ou mais itens oficiais comparáveis da mesma área. Usar como exemplo de estrutura, linguagem e contextualização. Nunca copiar.
+2. Recuperar os critérios do Guia de Itens e 2 ou mais itens oficiais comparáveis da mesma área. Usar como exemplo de estrutura, linguagem e contextualização, sem copiar: item copiado deixa de ser original (INV-06, I-10).
 3. Escrever o texto-base original, o enunciado e cinco alternativas (A a E).
 4. Definir o gabarito e escrever a justificativa técnica.
 5. Escrever a justificativa de cada distrator (tipo de erro que ele captura).
@@ -71,14 +73,14 @@ A dificuldade é estimada por critérios observáveis [PRJ], não por TRI.
 | Integração entre conteúdos | Um | Dois | Mais de dois |
 
 - Classificar pelo conjunto dos fatores e escrever a justificativa.
-- Calibração exploratória: quando houver item oficial análogo com parâmetros no KB, citar o parâmetro b dele como referência, rotulado "análogo oficial, não deste item" [P]. Nunca atribuir parâmetros ao item gerado (INV-11).
+- Calibração exploratória: quando houver item oficial análogo com parâmetros no KB, citar o parâmetro b dele como referência, rotulado "análogo oficial, não deste item" [P]. O item gerado fica sem parâmetros próprios, porque nunca foi aplicado (INV-11).
 - Não estimar nota TRI de simulado por quantidade de acertos.
 
 ## Gabarito do simulado
 
 - Entregar a folha de gabarito separada: `id`, letra, habilidade, justificativa curta.
 - Conferir que cada letra da folha é igual ao campo `gabarito` do item.
-- Ao validar item oficial, usar a chave do caderno certo: ano, dia, número do caderno e número da questão. Nunca misturar cadernos.
+- Ao validar item oficial, usar a chave do caderno certo: ano, dia, número do caderno e número da questão. A chave de outro caderno dá gabarito errado, porque a ordem das questões muda.
 - Conferir a distribuição das letras no conjunto. Concentração acima de `[X]`% em uma letra exige revisão.
 
 ## Cobertura do simulado

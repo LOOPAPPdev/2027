@@ -87,3 +87,41 @@ Each step should be done with the Anthropic plugin named, then checked with `qui
 11. **R2:** replace `anthropic-plugins/` with a submodule, or rely on the marketplace configured in `.claude/settings.json`.
 
 **Done when:** all validators pass, `skill-reviewer` reports no H or M issues, each script has a passing test, and `/plugin marketplace add LOOPAPPdev/2027` installs both plugins.
+
+## 5. Status after the fix run (2026-12-09)
+
+Three subagents applied the plan in parallel, each on its own files. The repo-level items were done separately.
+
+| Finding | Status |
+|---|---|
+| S1–S8 | Fixed. The skill is now `plugins/systemic-analysis`, and its validator reads the JSON schema (with a fallback when `jsonschema` is missing). It has an example case and 12 tests. |
+| P1 | Fixed. 19 command files now exist, matching the SKILL.md table. |
+| P2 | Fixed. Commands use `${CLAUDE_PLUGIN_ROOT}` and declare `allowed-tools`. |
+| P3, P9 | Fixed. Descriptions are third person with routing clauses (557 and 489 characters). |
+| P4 | Partly fixed. Each asset file has a header saying SKILL.md wins in a conflict. The duplicated content remains, and 8 known conflicts are listed below. |
+| P5 | Fixed. `series.py` and `kb_ingest.py` choose the data folder in this order: `--dir`/`--kb`, then `$ENEM_WORKSPACE`, then `./meu-enem`, then the current dir. |
+| P6 | Fixed. The source documents moved to `docs/fontes-originais/` with space-free names. |
+| P7, S6 | Fixed. 20 stuartmill tests and 12 systemic-analysis tests, run by CI. |
+| P8 | Fixed. `plugin.json` is now v2.1.0 with license, homepage and repository. |
+| P10 | Fixed in references and assets. The user-level RFC 2119 convention in layer B is intentionally kept. |
+| R1 | Fixed. `.claude-plugin/marketplace.json` (`loop-2027`) passes `claude plugin validate .`. |
+| R2 | Fixed. `anthropic-plugins/` is now a git submodule pinned to `97d4867`. |
+
+**Validation:**
+- `claude plugin validate` passes for the marketplace and both plugins.
+- `validate-frontmatter.ts`: 0 errors.
+- `quick_validate.py`: all 3 skills are valid.
+- Unit tests: 32/32 pass.
+
+### Open: conflicts between `assets/enem-v2` and SKILL.md / references
+
+1. **Default output.** Layer D, `redacao.md` and the C CLAUDE.md make the 12-section report the default. SKILL.md makes the 5-block card the default.
+2. **C1 modes.** `redacao.md` §5 and D say C1 is scored "in both modes". SKILL.md and `lacunas.md` say mode (a) by default.
+3. **Evidence balance.** `redacao.md` requires for/against evidence on every correction. `response_standard.md` keeps that for `/relatorio-completo` only.
+4. **Series fields.** `redacao.md` says to record `ano` and a band per competency. `series.py` stores central values plus one margin.
+5. **Command list.** The C CLAUDE.md table is missing `/mapa`, `/zero20` and `/lacunas`.
+6. **claude.ai usage.** The C CLAUDE.md says to paste three instruction files. SKILL.md says the skill loads them.
+7. **Workspace layout.** The C CLAUDE.md "Estrutura" section doesn't match what `iniciar.md` copies.
+8. **Correction flow.** Step 1 of the SKILL.md correction flow doesn't collect the C1 mode, which `redacao.md` and D require.
+
+**Next step:** align the assets with SKILL.md using `skill-development`, then run the `skill-reviewer` agent. Items 1, 2 and 4 are content decisions for the plugin's owner.
