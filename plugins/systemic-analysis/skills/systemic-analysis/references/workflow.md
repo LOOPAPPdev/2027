@@ -11,22 +11,31 @@
 | **G2 · Causas** | Iceberg, evidências | Identificar variáveis, relações causais, sinais `+/-/unknown`, possíveis atrasos e fronteiras de causalidade. | Grafo com IDs únicos e referência de evidência por relação. Relações hipotéticas identificadas. |
 | **G3 · Loops e arquétipos** | Grafo causal | Procurar ciclos fechados, calcular polaridade estrutural e procurar padrões de arquétipos. | Loops fechados e consistentes. Arquétipos só quando há estrutura e hipótese refutável. |
 | **G4 · Comportamento** | Loops, histórico disponível | Formular hipóteses de comportamento ao longo do tempo e condições de refutação. | Hipóteses temporais qualitativas. Sem previsão quantitativa automática. |
-| **G4S · Simulação opcional** | Modelo formal + dados | Somente se houver equações/regras, unidades, condições iniciais, calibração/validação e análise de sensibilidade adequadas. | Simulação documentada ou `not_performed`. Nunca confundir resultados hipotéticos com medições reais. |
+| **G4S · Simulação opcional** | Modelo formal + dados | Somente se houver equações/regras, unidades, condições iniciais, calibração/validação e análise de sensibilidade adequadas. | Simulação documentada ou `not_performed`. Resultados hipotéticos não se confundem com medições reais. |
 | **G5 · Alavancagem** | Estruturas e loops | Identificar variáveis e regras cuja alteração possa mudar o comportamento. Comparar mecanismo, evidência, riscos e viabilidade. | Candidatos rastreáveis; nenhuma classificação de alto impacto sem justificativa. |
 | **G6 · Intervenção** | Pontos de alavancagem | Criar roadmap de ações com responsável, indicador, checkpoint, riscos, reversibilidade e critério de paragem. | Plano executável, sem aplicar mudanças no mundo real. |
 | **G7 · Verificação** | Caso completo | Validar integridade JSON, IDs, links, loops, citações e incertezas. Submeter a especialista/decisor para validação externa quando necessário. | `analysis.md` e `handoff.md`, com status `draft`, `review_ready` ou `externally_validated` apenas com evidência real. |
 
-## Regras THEN/IF obrigatórias
+## Situações frequentes e resposta esperada
 
-- **WHEN** o problema não tiver comportamento temporal ou relações relevantes **THEN** assinalar `METHOD_FIT: LOW` e não inventar um loop.
-- **IF** não houver histórico **THEN** descrever os padrões como hipóteses, nunca como fatos estabelecidos.
-- **IF** uma relação não estiver documentada **THEN** usar `status: hypothesis` e registrar o que a refutaria.
-- **IF** uma ligação tiver polaridade desconhecida **THEN** a classificação automática do loop MUST ser `undetermined`.
-- **IF** um loop não fechar **THEN** não tratá-lo como loop; retornar ao G2.
-- **IF** não existirem medições/equações suficientes **THEN** a simulação deve manter-se `not_performed`.
-- **WHEN** uma ação real afetar pessoas, orçamento ou sistemas externos **THEN** obter aprovação humana explícita antes de agir.
-- **IF** um resultado for gerado apenas por valores ilustrativos **THEN** assinalá-lo como demonstração, não evidência empírica.
-- **WHEN** o agente mudar de contexto **THEN** preservar `case.json`, gates concluídos, evidências e o próximo passo no handoff.
+Estas situações repetem-se; a resposta indicada mantém a análise honesta sobre o que sabe.
+
+- **Sem comportamento temporal nem relações relevantes:** assinalar `METHOD_FIT: LOW` em vez de inventar um loop, porque um loop forçado dá falsa aparência de rigor.
+- **Sem histórico:** descrever os padrões como hipóteses, não como factos; um padrão exige observações ao longo do tempo.
+- **Relação não documentada:** `status: hypothesis` e registo do que a refutaria, para que o utilizador saiba o que medir.
+- **Polaridade desconhecida num elo:** o loop que o contém fica `undetermined`, já que o tipo depende do produto de todos os sinais.
+- **Circuito que não fecha:** não é um loop; voltar ao G2 e rever as ligações.
+- **Sem medições ou equações suficientes:** a simulação fica `not_performed`; resultados hipotéticos não se confundem com medições.
+- **Ação real que afeta pessoas, orçamento ou sistemas externos:** apresentar e pedir aprovação humana explícita antes de agir.
+- **Resultado gerado só com valores ilustrativos:** assinalá-lo como demonstração, não evidência empírica.
+- **Mudança de contexto ou de sessão:** preservar `case.json`, gates concluídos, evidências e o próximo passo no handoff.
+
+## Comandos
+
+- Criar caso: `python3 ${CLAUDE_SKILL_DIR}/scripts/new_case.py --id CASE-001 --name "…" --problem "…" --objective "…" --output case.json`
+- Validar: `python3 ${CLAUDE_SKILL_DIR}/scripts/validate_case.py case.json --strict`
+- Diagrama: `python3 ${CLAUDE_SKILL_DIR}/scripts/render_mermaid.py case.json --output diagram.mmd`
+- Exemplo completo: `${CLAUDE_SKILL_DIR}/examples/complete-case.json`
 
 ## Testes de aceitação (Gherkin)
 

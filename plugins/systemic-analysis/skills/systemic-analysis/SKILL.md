@@ -1,21 +1,17 @@
 ---
 name: systemic-analysis
-description: Analisar qualquer sistema delimitado mediante o pensamento sistémico; produzir iceberg, relações causais, loops, arquétipos, comportamento temporal, alavancagem, roadmap e verificação, distinguindo hipótese de evidência. Usar sempre que o utilizador pedir para analisar um sistema ou problema complexo, compreender causas recorrentes, mapear feedback loops ou diagramas causais (CLD), identificar arquétipos sistémicos, pontos de alavancagem ou roadmap de intervenção, mesmo que não diga "pensamento sistémico" nem "system dynamics".
+description: Esta skill deve ser usada quando o utilizador pede para "analisar um sistema", "perceber porque é que este problema se repete", "mapear feedback loops", "fazer um diagrama causal" ou CLD, "identificar arquétipos sistémicos", "encontrar pontos de alavancagem" ou "criar um roadmap de intervenção", mesmo que não diga "pensamento sistémico" nem "system dynamics". Produz iceberg, relações causais, loops, arquétipos, comportamento temporal, alavancagem, roadmap e verificação num case.json validado, separando hipótese de evidência.
 ---
 
 # Systemic Analysis — LOOP Dynamics
 
 Converte um problema complexo num `case.json` validado, com diagrama e relatório, onde cada afirmação aponta para evidência ou fica etiquetada como hipótese. Essa separação é o valor da skill: um diagrama causal sem ela parece conclusão quando é conjetura.
 
-## Trigger
-
-Usar quando o utilizador pedir para analisar um sistema, compreender um problema complexo, identificar causas recorrentes, mapear feedback loops, selecionar pontos de intervenção ou construir um roadmap sistémico.
-
 ## Pré-condições
 
-1. Se estiver no repositório do agente, ler `AGENTS.md`, `docs/source-extraction.md`, `docs/workflow.md` e `schemas/case.schema.json`, e usar os `scripts/` do repositório. Fora dele, usar os equivalentes desta skill: `references/agent-rules.md`, `references/source-extraction.md`, `references/workflow.md`, `schemas/case.schema.json` e `scripts/` (cópias do pacote v1.0.0).
+1. Usar os recursos desta skill: `references/agent-rules.md` (intenção e limites), `references/workflow.md` (gates G0–G7 e testes de aceitação), `references/source-extraction.md` (o que vem do curso e o que é extensão), `schemas/case.schema.json` (contrato) e `scripts/`. Para ver um caso completo que passa `--strict`, ler `examples/complete-case.json`.
 2. Confirmar nome e problema ou objetivo. Se faltarem dados, criar um caso `draft` sem valores inventados:
-   `python scripts/new_case.py --id CASE-001 --name "…" --problem "…" --objective "…" --output case.json`
+   `python3 ${CLAUDE_SKILL_DIR}/scripts/new_case.py --id CASE-001 --name "…" --problem "…" --objective "…" --output case.json`
 3. Determinar `system.method_fit` (`high|medium|low|unknown`) antes de modelar. Com `low`, dizer ao utilizador que outra abordagem é mais proporcional e não forçar loops ou arquétipos.
 
 ## Contrato de dados (`case.json` é a única fonte)
@@ -40,9 +36,9 @@ Usar exatamente estes nomes; o schema tem `additionalProperties: false`.
 - **G5** Pontos de alavancagem por mecanismo, evidência, risco e viabilidade. Não prometer impacto não medido.
 - **G6** Roadmap com `owner`, `indicator`, `checkpoint`, `stop_condition` e `approval_required`. Apresentar, não executar. Qualquer ação com efeito externo precisa de aprovação humana explícita.
 - **G7** Verificar e entregar:
-  1. `python scripts/validate_case.py case.json --strict`; corrigir erros e repetir.
-  2. `python scripts/render_mermaid.py case.json --output diagram.mmd`.
-  3. Escrever análise e handoff. Os avisos (`WARN`) medem incerteza, não falsidade, e não bloqueiam. `--strict` exige completude estrutural, não verdade empírica. A revisão externa fica pendente (`review.external_reviewer: null`) até ser realmente executada; nunca declarar `externally_validated` sem revisor e evidência.
+  1. `python3 ${CLAUDE_SKILL_DIR}/scripts/validate_case.py case.json --strict`; corrigir erros e repetir. Valida o schema (via `jsonschema`, se instalado; sem ele avisa e usa só as verificações internas) e as regras semânticas: polaridade dos loops, evidência, gates.
+  2. `python3 ${CLAUDE_SKILL_DIR}/scripts/render_mermaid.py case.json --output diagram.mmd`.
+  3. Escrever análise e handoff. Os avisos (`WARN`) medem incerteza, não falsidade, e não bloqueiam. `--strict` exige completude estrutural, não verdade empírica. A revisão externa fica pendente (`review.external_reviewer: null`) até ser realmente executada; `externally_validated` só com revisor e evidência reais.
 
 ## Entregas
 
@@ -57,4 +53,4 @@ Não alegar previsão, causalidade confirmada ou efeito quantitativo. Produzir a
 
 Atribuição: a ordem G0–G7, os campos JSON, gates e G4S são extensões de engenharia do pacote LOOP, não conteúdo do curso do Insper (ver `references/source-extraction.md`). Não os apresentar como metodologia oficial do Insper.
 
-Responder no idioma do utilizador (pt-BR por defeito no repositório); manter IDs e chaves JSON como no schema.
+Responder no idioma do utilizador (pt-PT por defeito); manter IDs e chaves JSON como no schema.

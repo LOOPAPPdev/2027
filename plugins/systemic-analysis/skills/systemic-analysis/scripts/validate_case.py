@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
 """Validador determinístico de integridade da análise LOOP.
 
-Não prova a veracidade empírica das relações causais. Nenhuma dependência externa.
+1. Valida o caso contra ../schemas/case.schema.json (fonte única do contrato).
+   Usa `jsonschema` quando está instalado; sem ele, emite um aviso e aplica um
+   subconjunto interno do schema (tipos, enum, required, additionalProperties...).
+2. Aplica as regras semânticas que o schema não exprime: referências entre IDs,
+   circuitos fechados, polaridade dos loops, regras de evidência e modo --strict.
+
+Não prova a veracidade empírica das relações causais.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
+
+try:
+    import jsonschema
+except ImportError:  # dependência opcional
+    jsonschema = None
+
+SCHEMA_PATH = Path(__file__).resolve().parent.parent / 'schemas' / 'case.schema.json'
 
 EXPECTED_SECTIONS = (
     'workflow_version', 'case_id', 'status', 'system', 'evidence', 'iceberg',
@@ -18,8 +32,100 @@ ID_COLLECTIONS = ('evidence', 'variables', 'links', 'loops', 'archetypes',
                   'behavior_hypotheses', 'leverage_points', 'roadmap')
 
 
-def validate(case, strict=False):
+def load_schema(path=SCHEMA_PATH):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def _fmt_path(parts):
+    out = ''
+    for part in parts:
+        out += f'[{part}]' if isinstance(part, int) else (f'.{part}' if out else str(part))
+    return out or '(raiz)'
+
+
+_TYPES = {
+    'object': lambda v: isinstance(v, dict),
+    'array': lambda v: isinstance(v, list),
+    'string': lambda v: isinstance(v, str),
+    'boolean': lambda v: isinstance(v, bool),
+    'null': lambda v: v is None,
+    'integer': lambda v: isinstance(v, int) and not isinstance(v, bool),
+    'number': lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+}
+
+
+def _mini_validate(value, schema, root, path, out):
+    """Subconjunto do JSON Schema usado por case.schema.json (fallback sem jsonschema)."""
+    if '$ref' in schema:
+        ref = schema['$ref']
+        if not ref.startswith('#/'):
+            return
+        target = root
+        for key in ref[2:].split('/'):
+            target = target[key]
+        _mini_validate(value, target, root, path, out)
+        return
+    where = _fmt_path(path)
+    if 'const' in schema and value != schema['const']:
+        out.append(f'{where}: esperado {schema["const"]!r}')
+        return
+    if 'enum' in schema and value not in schema['enum']:
+        out.append(f'{where}: {value!r} não está em {schema["enum"]}')
+        return
+    if 'type' in schema:
+        types = schema['type'] if isinstance(schema['type'], list) else [schema['type']]
+        if not any(_TYPES[t](value) for t in types):
+            out.append(f'{where}: tipo inválido, esperado {"|".join(types)}')
+            return
+    if isinstance(value, str):
+        if len(value) < schema.get('minLength', 0):
+            out.append(f'{where}: texto demasiado curto')
+        if 'pattern' in schema and not re.search(schema['pattern'], value):
+            out.append(f'{where}: {value!r} não corresponde a {schema["pattern"]}')
+    if isinstance(value, list):
+        if len(value) < schema.get('minItems', 0):
+            out.append(f'{where}: mínimo {schema["minItems"]} elemento(s)')
+        if schema.get('uniqueItems') and len({json.dumps(v, sort_keys=True) for v in value}) != len(value):
+            out.append(f'{where}: elementos repetidos')
+        if 'items' in schema:
+            for idx, item in enumerate(value):
+                _mini_validate(item, schema['items'], root, path + [idx], out)
+    if isinstance(value, dict):
+        props = schema.get('properties', {})
+        for key in schema.get('required', []):
+            if key not in value:
+                out.append(f'{where}: campo obrigatório ausente {key!r}')
+        if schema.get('additionalProperties') is False:
+            for key in value:
+                if key not in props:
+                    out.append(f'{where}: propriedade não permitida {key!r}')
+        for key, sub in props.items():
+            if key in value:
+                _mini_validate(value[key], sub, root, path + [key], out)
+
+
+def schema_errors(case, schema):
+    """Devolve (erros, avisos) da validação contra o schema."""
+    if jsonschema is not None:
+        cls = jsonschema.validators.validator_for(schema)
+        validator = cls(schema)
+        found = sorted(validator.iter_errors(case), key=lambda e: list(e.absolute_path).__repr__())
+        return [f'{_fmt_path(list(e.absolute_path))}: {e.message}' for e in found], []
+    out = []
+    _mini_validate(case, schema, schema, [], out)
+    return out, ['jsonschema não instalado: schema verificado só com o subconjunto interno (pip install jsonschema para validação completa)']
+
+
+def validate(case, strict=False, schema=None):
     errors, warnings = [], []
+    if schema is None:
+        schema = load_schema()
+    found, notes = schema_errors(case, schema)
+    warnings.extend(notes)
+    if found:
+        errors.extend(f'schema: {msg}' for msg in found)
+        warnings.append('Verificações semânticas omitidas até o caso cumprir o schema')
+        return errors, warnings
     if not isinstance(case, dict):
         return ['Raiz: esperado objeto JSON'], warnings
     for key in EXPECTED_SECTIONS:

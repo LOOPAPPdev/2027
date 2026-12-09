@@ -1,0 +1,10 @@
+{
+  "name": "systemic-analysis",
+  "version": "1.1.0",
+  "description": "Análise de sistemas com pensamento sistémico: iceberg, diagramas causais (CLD), feedback loops, arquétipos, pontos de alavancagem e roadmap, num case.json validado que separa evidência de hipótese.",
+  "author": {
+    "name": "LOOP"
+  },
+  "license": "MIT",
+  "keywords": ["systems-thinking", "pensamento-sistemico", "causal-loop-diagram", "feedback-loops", "archetypes", "leverage-points"]
+}

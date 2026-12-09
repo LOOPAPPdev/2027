@@ -1,0 +1,85 @@
+{
+  "workflow_version": "1.0.0",
+  "case_id": "EXAMPLE-BURNOUT-001",
+  "status": "review_ready",
+  "system": {
+    "name": "Equipa de suporte de software (caso ilustrativo)",
+    "problem": "O backlog volta a crescer poucas semanas depois de cada ronda de horas extra, e duas pessoas saíram em seis meses.",
+    "objective": "Perceber que estrutura mantém o backlog alto e escolher uma intervenção que reduza a exaustão sem perder entregas.",
+    "horizon": "12 meses",
+    "boundary_included": ["equipa de suporte (8 pessoas)", "fila de tickets", "política de horas extra", "contratação e saídas"],
+    "boundary_excluded": ["roadmap de produto", "orçamento da empresa", "equipas de engenharia"],
+    "stakeholders": ["equipa de suporte", "líder de equipa", "direção de operações", "clientes"],
+    "method_fit": "high"
+  },
+  "evidence": [
+    {"id": "EV-001", "kind": "measurement", "statement": "As horas extra sobem nas semanas em que o backlog passa de 120 tickets.", "status": "verified", "source": "Exportação do registo de horas e da fila de tickets, jan–set (anexo A do caso ilustrativo)"},
+    {"id": "EV-002", "kind": "measurement", "statement": "A taxa de tickets reabertos acompanha o volume de retrabalho que volta à fila.", "status": "verified", "source": "Relatório mensal de tickets reabertos, jan–set (anexo B do caso ilustrativo)"},
+    {"id": "EV-003", "kind": "interview", "statement": "Três pessoas relatam cansaço acumulado e mais erros depois de semanas com horas extra.", "status": "unverified", "source": "Entrevistas informais do líder de equipa, sem guião nem registo"},
+    {"id": "EV-004", "kind": "document", "statement": "Duas saídas voluntárias no semestre; uma entrevista de saída cita a carga de trabalho.", "status": "verified", "source": "Registos de RH, entrevistas de saída (anexo C do caso ilustrativo)"},
+    {"id": "EV-005", "kind": "assumption", "statement": "A direção assume que horas extra são temporárias e resolvem o pico.", "status": "unverified", "source": null}
+  ],
+  "iceberg": {
+    "events": [
+      {"text": "Ronda de horas extra em março e outra em julho.", "evidence_ids": ["EV-001"]},
+      {"text": "Duas saídas voluntárias no semestre.", "evidence_ids": ["EV-004"]}
+    ],
+    "patterns": [
+      {"text": "O backlog cai após cada ronda de horas extra e volta a subir 3–5 semanas depois.", "evidence_ids": ["EV-001"]}
+    ],
+    "structures": [
+      {"text": "Horas extra são a única resposta ao backlog; não há regra de capacidade nem de prioridade.", "evidence_ids": ["EV-001", "EV-003"]}
+    ],
+    "mental_models": [
+      {"text": "\"O pico é temporário; com um esforço extra resolve-se.\"", "evidence_ids": ["EV-005"]}
+    ]
+  },
+  "variables": [
+    {"id": "V1", "name": "Backlog de tickets", "kind": "stock", "unit": "tickets", "evidence_ids": ["EV-001"]},
+    {"id": "V2", "name": "Horas extra", "kind": "flow", "unit": "horas/semana", "evidence_ids": ["EV-001"]},
+    {"id": "V3", "name": "Exaustão da equipa", "kind": "stock", "unit": "índice 0–10 (inquérito por criar)", "evidence_ids": ["EV-003"]},
+    {"id": "V4", "name": "Erros e retrabalho", "kind": "flow", "unit": "tickets reabertos/semana", "evidence_ids": ["EV-002"]},
+    {"id": "V5", "name": "Saídas voluntárias", "kind": "flow", "unit": "pessoas/trimestre", "evidence_ids": ["EV-004"]},
+    {"id": "V6", "name": "Capacidade da equipa", "kind": "stock", "unit": "pessoas a tempo inteiro", "evidence_ids": ["EV-004"]}
+  ],
+  "links": [
+    {"id": "L1", "source": "V1", "target": "V2", "polarity": "+", "delay": "none", "status": "supported", "evidence_ids": ["EV-001"], "disconfirmation_test": "Semanas com backlog acima de 120 sem aumento de horas extra."},
+    {"id": "L2", "source": "V2", "target": "V1", "polarity": "-", "delay": "none", "status": "hypothesis", "evidence_ids": ["EV-001"], "disconfirmation_test": "Backlog não desce nas duas semanas seguintes a uma ronda de horas extra."},
+    {"id": "L3", "source": "V2", "target": "V3", "polarity": "+", "delay": "possible", "status": "hypothesis", "evidence_ids": ["EV-003"], "disconfirmation_test": "Inquérito de exaustão estável entre períodos com e sem horas extra."},
+    {"id": "L4", "source": "V3", "target": "V4", "polarity": "+", "delay": "possible", "status": "hypothesis", "evidence_ids": ["EV-003"], "disconfirmation_test": "Taxa de reabertura não correlaciona com o índice de exaustão ao longo de 3 meses."},
+    {"id": "L5", "source": "V4", "target": "V1", "polarity": "+", "delay": "none", "status": "supported", "evidence_ids": ["EV-002"], "disconfirmation_test": "Tickets reabertos deixam de entrar na fila principal."},
+    {"id": "L6", "source": "V3", "target": "V5", "polarity": "+", "delay": "confirmed", "status": "hypothesis", "evidence_ids": ["EV-004"], "disconfirmation_test": "Entrevistas de saída futuras não citam carga nem cansaço."},
+    {"id": "L7", "source": "V5", "target": "V6", "polarity": "-", "delay": "none", "status": "hypothesis", "evidence_ids": [], "disconfirmation_test": "Saídas são compensadas por contratação em menos de 4 semanas."},
+    {"id": "L8", "source": "V6", "target": "V1", "polarity": "-", "delay": "possible", "status": "hypothesis", "evidence_ids": [], "disconfirmation_test": "Backlog não varia com o número de pessoas a tempo inteiro."}
+  ],
+  "loops": [
+    {"id": "B1", "link_ids": ["L1", "L2"], "classification": "balancing", "status": "hypothesis"},
+    {"id": "R1", "link_ids": ["L1", "L3", "L4", "L5"], "classification": "reinforcing", "status": "hypothesis"},
+    {"id": "R2", "link_ids": ["L1", "L3", "L6", "L7", "L8"], "classification": "reinforcing", "status": "hypothesis"}
+  ],
+  "archetypes": [
+    {"id": "A1", "name": "Fixes that Fail (soluções que falham)", "status": "hypothesis", "loop_ids": ["B1", "R1", "R2"], "disconfirmation_test": "Exaustão e reaberturas não sobem nas semanas seguintes às horas extra; o alívio do backlog mantém-se."}
+  ],
+  "behavior_hypotheses": [
+    {"id": "H1", "statement": "Se as horas extra continuarem a ser a única resposta, o backlog oscila com amplitude crescente e a capacidade da equipa diminui.", "time_horizon": "6–12 meses", "disconfirmation_test": "Picos de backlog estáveis ou decrescentes e nenhuma nova saída em 6 meses mantendo a política atual.", "evidence_ids": ["EV-001", "EV-004"]}
+  ],
+  "leverage_points": [
+    {"id": "LP1", "variable_ids": ["V2", "V1"], "hypothesized_mechanism": "Limitar horas extra e introduzir triagem por prioridade enfraquece R1 e R2 sem eliminar o alívio de B1.", "evidence_ids": ["EV-001", "EV-003"], "risks": ["Tempo de resposta piora no curto prazo", "Clientes de baixa prioridade esperam mais"], "priority": "high"},
+    {"id": "LP2", "variable_ids": ["V3"], "hypothesized_mechanism": "Medir a exaustão torna visível o custo atrasado das horas extra e muda o modelo mental da direção.", "evidence_ids": ["EV-005"], "risks": ["Inquérito visto como formalidade se não houver ação"], "priority": "medium"}
+  ],
+  "roadmap": [
+    {"id": "I1", "leverage_point_id": "LP2", "action": "Inquérito quinzenal de exaustão (3 perguntas, anónimo) durante 8 semanas.", "owner": "Líder de equipa", "indicator": "Índice médio de exaustão e taxa de resposta", "checkpoint": "Semana 8", "stop_condition": "Taxa de resposta abaixo de 50% em duas rondas seguidas", "approval_required": false},
+    {"id": "I2", "leverage_point_id": "LP1", "action": "Teto de 4 horas extra/semana por pessoa e triagem diária por prioridade, em piloto de 2 meses.", "owner": "Direção de operações", "indicator": "Backlog, tickets reabertos/semana e índice de exaustão", "checkpoint": "Fim do mês 1 e do mês 2", "stop_condition": "Tickets críticos fora do SLA durante duas semanas seguidas", "approval_required": true}
+  ],
+  "simulation": {"status": "not_performed", "model_type": null, "validation_evidence_ids": [], "results": []},
+  "review": {
+    "external_reviewer": null,
+    "external_evidence": null,
+    "limitations": [
+      "Caso ilustrativo: os anexos citados são fictícios e servem para mostrar o formato.",
+      "L3, L4 e L6 assentam em entrevistas informais não verificadas.",
+      "Ainda não existe medição de exaustão (V3)."
+    ],
+    "next_gate": "G7: revisão externa pelo líder de equipa e direção após 8 semanas de inquérito (I1)."
+  }
+}
