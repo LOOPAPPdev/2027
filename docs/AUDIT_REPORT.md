@@ -1,0 +1,89 @@
+# Health and quality audit of the skills (2026-12-09)
+
+**Baseline used:** Anthropic's `plugin-dev` guidance (the `skill-development` and `plugin-structure` skills and the `skill-reviewer` agent's checklist), `skill-creator`, and the official repository's CI checks (`validate-frontmatter.ts`). I also applied the 2027 practices from the notes you uploaded: progressive disclosure, describing outcomes rather than rigid rules, and a minimal CLAUDE.md.
+
+**Scope:** `skills/systemic-analysis`, `plugins/stuartmill-inep` (skills `stuartmill-inep` and `enem-redacao-zero20`, plus 5 commands).
+
+## 1. What was run
+
+| Check | systemic-analysis | stuartmill-inep | enem-redacao-zero20 |
+|---|---|---|---|
+| `quick_validate.py` (skill-creator) | PASS | PASS | PASS |
+| `validate-frontmatter.ts` (Anthropic CI) | n/a: the skill isn't inside a plugin | PASS (7 files, 0 errors) | PASS |
+| SKILL.md size (target ≤ 2,000 words) | 763 words, 60 lines | 1,222 words, 97 lines | 1,154 words, 96 lines |
+| Description length (limit 1,024 characters) | 561 | 888 (close to the limit) | 405 |
+| Scripts run end to end | `new_case`, `validate_case` (normal and `--strict`) and `render_mermaid` all ran and gave the expected results | `series.py` (add, mentor), `check_style.py`, `kb_ingest.py` (`--list`, `--check`), `scaffold.sh` and `check_instructions.sh` all ran and gave the expected results | `dashboard.py` ran and gave the expected results |
+| Generated `case.json` checked against the JSON schema with `jsonschema` | 0 errors | n/a | n/a |
+| `plugin.json` | n/a (none exists) | Valid JSON. Has name, version, description, author and keywords | n/a |
+
+No script crashed. Every failure seen was a deliberate check firing: `--strict` on a draft case, and `kb_ingest --check` while documents are pending.
+
+## 2. Findings
+
+Severity: **H** = breaks or misleads the user, **M** = architecture or maintenance risk, **L** = style.
+
+### systemic-analysis
+
+| # | Sev | Finding | Where |
+|---|---|---|---|
+| S1 | H | Claude Code can't install or discover the skill here. It has no plugin manifest and isn't under `.claude/skills/` or inside any plugin. | `skills/systemic-analysis/` |
+| S2 | M | Precondition 1 points to an "agent repository" (`AGENTS.md`, `docs/workflow.md`) that doesn't exist, so the first step always takes a dead branch. | SKILL.md:16 |
+| S3 | M | Script calls use bare relative paths (`python scripts/...`). They break when the working directory isn't the skill folder. Use `python3 ${CLAUDE_SKILL_DIR}/scripts/...`. | SKILL.md:18,43,44 |
+| S4 | M | `validate_case.py` repeats the schema's rules in hand-written code instead of loading `case.schema.json`, so the two can drift apart. | `scripts/validate_case.py` |
+| S5 | M | `agent-rules.md` holds 13 MUST rules and still uses the old `docs/` paths. That is rule-heavy wording, which Anthropic advises against, and the paths are inconsistent. | `references/agent-rules.md` |
+| S6 | M | There is no complete example case and no tests, so the `--strict` pass path is never exercised. | n/a |
+| S7 | L | The description isn't written in the third person with quoted trigger phrases, which is what `plugin-dev` prefers. It's acceptable under `skill-creator`. | frontmatter |
+| S8 | L | The language is mixed: the text is pt-PT, but it says "pt-BR por defeito". | SKILL.md:60 |
+
+### stuartmill-inep plugin
+
+| # | Sev | Finding | Where |
+|---|---|---|---|
+| P1 | H | The SKILL.md advertises 17 slash commands, but only `/mentor` and `/registrar` match a command file (and `/zero` doesn't match `zero20`). In Claude Code, typing `/corrigir` returns "unknown command". | `skills/stuartmill-inep/SKILL.md:30-55`, `commands/` |
+| P2 | H | Commands use a `<SKILL>` placeholder with a `find / …` fallback. That is fragile and slow (it scans the whole filesystem). Use `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep` directly, as `zero20.md` already does. | `commands/{registrar,ingerir,mentor,iniciar}.md` |
+| P3 | M | The two skills overlap on triggers ("redação", "nota 1000", "dashboard"), and the README admits Claude may pick the wrong one. The descriptions need explicit negative triggers, which the ZERO-20 skill partly has. | both descriptions |
+| P4 | M | `assets/enem-v2/` holds a second copy of the instructions (its own CLAUDE.md, system prompt and RAG layers A–D). They duplicate the SKILL.md and can drift from it. | `assets/enem-v2/` |
+| P5 | M | `series.py` writes to `./series` in whatever folder Claude is running from, so student data scatters across folders. Default it to the workspace that `iniciar` creates. | `scripts/series.py` |
+| P6 | M | About 270 KB of source documents (`docs/fontes-originais`) ship with the plugin. The filenames contain spaces, which broke `xargs` during this audit. | `docs/fontes-originais/` |
+| P7 | M | There are no tests or CI for the 5 scripts. | n/a |
+| P8 | L | `plugin.json` has no `license`, `repository` or `homepage`. | `.claude-plugin/plugin.json` |
+| P9 | L | The `stuartmill-inep` description is 888 characters: long, and close to the limit. | frontmatter |
+| P10 | L | Rigid NUNCA/SEMPRE/MUST wording appears in the asset layers and in `raw-schema.md`. | assets, references |
+
+### Repository architecture
+
+| # | Sev | Finding |
+|---|---|---|
+| R1 | M | There is no root `.claude-plugin/marketplace.json`, so `/plugin marketplace add LOOPAPPdev/2027` doesn't work. |
+| R2 | L | `anthropic-plugins/` is a vendored snapshot (about 23 MB) that will go out of date. A git submodule, or relying only on the marketplace, would keep it current. |
+
+## 3. Health score
+
+| Item | Structure | Triggering | Progressive disclosure | Runtime | Overall |
+|---|---|---|---|---|---|
+| systemic-analysis | 2/5 (S1) | 4/5 | 5/5 | 5/5 | **B** |
+| stuartmill-inep | 4/5 | 3/5 (P3, P9) | 4/5 (P4) | 4/5 (P1, P2, P5) | **B-** |
+| enem-redacao-zero20 | 4/5 | 4/5 | 4/5 | 5/5 | **B+** |
+
+## 4. Correction plan (upstream)
+
+Each step should be done with the Anthropic plugin named, then checked with `quick_validate.py`, `validate-frontmatter.ts`, and the `skill-reviewer` and `plugin-validator` agents.
+
+**Phase 1: blockers (H)**
+1. **S1 + R1:** wrap the skill as `plugins/systemic-analysis/` with a `.claude-plugin/plugin.json` and `skills/systemic-analysis/`. Add a root `.claude-plugin/marketplace.json` listing both plugins. *(plugin-dev: plugin-structure)*
+2. **P1:** either create the missing commands (15 of them: `ficha`, `corrigir`, `ancora`, `contestar`, `auditar`, `reescrever`, `serie`, `simulado`, `validar-item`, `proposta`, `plano`, `relatorio-completo`, `lacunas`, `mapa`, plus renaming `zero20` to `zero` or the reverse), or rewrite the table as natural-language triggers and keep only the real commands. *(plugin-dev: command-development)*
+3. **P2:** replace `<SKILL>` and the `find /` fallback with `${CLAUDE_PLUGIN_ROOT}/skills/stuartmill-inep` in all 4 commands.
+
+**Phase 2: architecture (M)**
+4. **S2, S3, S5:** remove the dead "agent repository" branch, switch the script calls to `${CLAUDE_SKILL_DIR}`, rewrite `agent-rules.md` as outcomes instead of MUST rules, and fix its paths. *(skill-development)*
+5. **S4:** make `validate_case.py` load `case.schema.json` and use `jsonschema` when it's available, keeping the semantic checks (loop polarity, evidence) on top.
+6. **P3, P9:** rewrite both ENEM descriptions with quoted trigger phrases and "do not use for…" clauses, and bring `stuartmill-inep` under 600 characters. Test with `skill-creator`'s triggering evals.
+7. **P4:** make SKILL.md and `references/` the single source of truth, and generate or slim `assets/enem-v2` from them. Move `docs/fontes-originais` out of the plugin into the repo's `docs/`, with renamed files (no spaces).
+8. **P5:** give `series.py` an `ENEM_WORKSPACE` environment variable, falling back to `./meu-enem/series`.
+9. **S6, P7:** add `tests/` with one complete sample case, golden outputs for each script, and a GitHub workflow that mirrors Anthropic's `validate-plugins.yml`.
+
+**Phase 3: polish (L)**
+10. **S7, S8, P8, P10:** third-person descriptions, a consistent language note, the missing `plugin.json` metadata, and softer wording in place of NUNCA/SEMPRE.
+11. **R2:** replace `anthropic-plugins/` with a submodule, or rely on the marketplace configured in `.claude/settings.json`.
+
+**Done when:** all validators pass, `skill-reviewer` reports no H or M issues, each script has a passing test, and `/plugin marketplace add LOOPAPPdev/2027` installs both plugins.
