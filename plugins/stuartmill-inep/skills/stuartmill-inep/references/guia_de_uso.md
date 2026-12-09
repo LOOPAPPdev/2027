@@ -51,6 +51,7 @@ Para criar a pasta do projeto no Claude Code: `/stuartmill-inep:iniciar` (roda `
 | `/plano` | `/plano` | Plano de 7 dias intercalado, com datas de revisão |
 | `/mapa` | `/mapa SUS` | Diagrama do recorte e dos argumentos |
 | `/relatorio-completo` | `/relatorio-completo` | Relatório de 12 seções. Libera frases de até 20 palavras |
+| `/zero20` | `/zero20 Tema: ... [texto]` | Pipeline ZERO-20; nota no cartão; A–J só com `/relatorio-completo` |
 | `/lacunas` | `/lacunas` | Estado das fontes e dos itens `[X]` |
 
 Você também pode escrever em linguagem natural. "Corrija minha redação" e "acertei 28 de 45" funcionam.
