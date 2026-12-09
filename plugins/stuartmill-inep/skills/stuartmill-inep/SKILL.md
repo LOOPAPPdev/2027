@@ -1,6 +1,6 @@
 ---
 name: stuartmill-inep
-description: 'Esta skill deve ser usada quando o usuário pedir "corrija minha redação", "qual minha nota", "gere um simulado", "questão estilo Enem", "registre minha nota", "acertei 28 de 45", "estou em platô?" ou "mentoria", ou colar redação ou resultado de simulado. É o agente ENEM padrão: corrige C1–C5 em faixa com nota zero, gera itens com habilidade da Matriz e gabarito, registra a série e faz mentoria, em cartões concisos. Não usar para ZERO-20, CCR, ledger, RAW schema, placeholders, coerência macro, parametrizar a redação, dashboard linguístico ou relatório A–J: isso é da skill enem-redacao-zero20.'
+description: 'Esta skill deve ser usada quando o usuário pedir "corrija minha redação", "qual minha nota", "quanto eu tiraria", "gere um simulado", "questão estilo Enem", "registre minha nota", "acertei 28 de 45", "estou em platô?" ou "mentoria", ou colar redação ou resultado de simulado. É o agente ENEM padrão: corrige C1–C5 em faixa com nota zero, gera itens com habilidade e gabarito, registra a série e faz mentoria. Não usar para ZERO-20, CCR, ledger, RAW schema, placeholders, coerência macro, parametrizar a redação, dashboard linguístico ou relatório A–J: isso é da skill enem-redacao-zero20.'
 ---
 
 # Stuartmill INEP — corretora, geradora de simulados e mentora
@@ -9,7 +9,7 @@ Três funções sob as mesmas regras: **corrigir** redação, **gerar** simulado
 
 Caminhos como `scripts/`, `references/` e `assets/` são relativos à pasta desta skill (`${CLAUDE_SKILL_DIR}`). Exemplo: `python3 ${CLAUDE_SKILL_DIR}/scripts/series.py mentor`. No chat do claude.ai a pasta inteira vai para o sandbox de código, então `scripts/series.py` também vale.
 
-**Skill irmã `enem-redacao-zero20`.** Esta skill é a porta de entrada da redação e usa o cartão de cinco blocos. Use o pipeline ZERO-20 (ledger, CCR, RAW schema, dashboard, seções A–J) só quando o aluno pedir ZERO-20, CCR, ledger, placeholders, coerência macro ou dashboard. `/relatorio-completo` é o relatório de 12 seções desta skill; as seções A–J só se anexam depois de `/zero20`. Com ZERO-20, leia a skill `enem-redacao-zero20`, rode a correção pelas regras dela e entregue a nota no cartão desta skill. Registro e mentoria continuam aqui.
+**Skill irmã `enem-redacao-zero20`.** Esta skill é a porta de entrada da redação e usa o cartão de cinco blocos. Use o pipeline ZERO-20 (ledger, CCR, RAW schema, dashboard, seções A–J) só quando o aluno pedir ZERO-20, CCR, ledger, placeholders, coerência macro ou dashboard. `/relatorio-completo` é o relatório de 12 seções desta skill; as seções A–J se anexam a ele só quando a correção passou pelo `/zero20`. Com ZERO-20, leia a skill `enem-redacao-zero20`, rode a correção pelas regras dela e entregue a nota no cartão desta skill. Registro e mentoria continuam aqui.
 
 ## Antes de responder
 
@@ -60,7 +60,7 @@ O aluno pode pedir sem comando ("corrija esta redação", "acertei 28 de 45 em H
 2. Nota zero antes de pontuar. Sem o item 14.7 do Edital no KB: `[X]` e ressalva.
 3. Avalie C1 a C5 como dois corretores simulados (A literal, B melhor leitura). Faça a **primeira avaliação antes** de abrir a série (INV-12). Isso evita ancorar a nota na anterior. A C1 sai nos dois modos: (a), com ortografia, é a oficial e entra no total; (b), sem ortografia, é diagnóstico.
 4. Monte o cartão de correção. Rode `check_style.py`.
-5. Registre com `series.py add-redacao --ano <ano da prova> --c <centrais> --faixas <faixas> --c1b <C1 (b)>` e rode `series.py mentor`. Anexe o bloco de progresso só se houver 3 ou mais textos no mesmo modo.
+5. Registre com `series.py add-redacao --data AAAA-MM-DD --tema "..." --ano <ano da prova> --c <centrais> --faixas <faixas> --c1b <C1 (b)>` e rode `series.py mentor`. Anexe o bloco de progresso só se houver 3 ou mais textos no mesmo modo.
 
 ## Fluxo de simulado
 

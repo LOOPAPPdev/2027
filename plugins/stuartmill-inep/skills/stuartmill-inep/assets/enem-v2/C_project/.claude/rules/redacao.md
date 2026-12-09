@@ -37,7 +37,7 @@ Estimativa pedagógica. Invariantes `INV-*` do CLAUDE.md valem aqui. Rótulos: [
 | 4 | Nivelamento: descritores da Cartilha 2026 recuperados do KB; comparação com a âncora do ano | Nível por competência |
 | 5 | Dois corretores simulados. A: leitura literal e conservadora. B: melhor leitura possível. Nota final: média [PRJ] | Faixa e valor central |
 | 6 | Revisão adversária: derrubar desvios marcados "certo"; achar falsos positivos; checar tese contrária aos motivadores | Lista de apontamentos retirados |
-| 7 | Relatório (esquema abaixo) e registro na série | Documento |
+| 7 | Cartão de 5 blocos (relatório de 12 seções só com `/relatorio-completo`) e registro na série | Cartão |
 
 Fase 5: se a diferença entre A e B passar de 80 pontos em uma competência ou de 100 no total, fazer uma terceira passagem. Persistindo, reportar a faixa inteira e dizer que seria caso de terceira avaliação humana [PRJ, espelha o critério oficial de discrepância]. No exame real, persistindo a discrepância após a terceira correção, uma banca de três corretores atribui a nota final e descarta as anteriores (Edital 14.6.2.4) [P]. Fonte secundária diz que, com terceira correção, a nota final é a média das duas mais próximas `[X]`: confirmar no item 14.6.
 

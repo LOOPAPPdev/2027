@@ -7,7 +7,7 @@ Conteúdo: 1 Âncora A1 · 2 Falhas observadas · 3 Auditoria de calibração ·
 ## 1. Âncora A1 — redação nota 1000, ENEM 2023
 
 - **Tema:** "Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil" `[P]` caderno da prova 2023, 1º dia, azul.
-- **Texto:** `evals/ancora-nota-1000-2023/files/redacao.txt` (353 palavras, 4 parágrafos, transcrição digitada com a ortografia do aluno).
+- **Texto:** `evals/ancora-nota-1000-2023/files/redacao.txt` (353 palavras, 4 parágrafos, transcrição digitada com a ortografia do aluno). Arquivo ainda não incluído no pacote: sem ele, peça a transcrição ao aluno.
 - **Proveniência:** o usuário informou divulgação pelo INEP. Busca confirmou que as frases de abertura (Djamila Ribeiro) e de fechamento do texto constam em lista de redações nota 1000 de 2023 de portal de preparação `[S]` (Estratégia Vestibulares). Autoria não identificada nesta verificação. 60 candidatos tiraram 1000 em 2023 `[S]`.
 - **Gabarito oficial:** C1 200 · C2 200 · C3 200 · C4 200 · C5 200 = 1000.
 

@@ -140,6 +140,8 @@ Gargalo: C3 (120). Maior ganho: C5 (+40).
 | C4 | 160 | 120–200 | alta |
 | C5 | 140 | 100–180 | baixa |
 
+C1 (b), sem ortografia: 200. Diagnóstico; não entra no total.
+
 > "A saúde é um problema, então o governo deve agir."
 
 C3 contra: salto causal, sem dado nem exemplo. [P] INEP-CARTILHA-RED-2026, C3, nível 120.

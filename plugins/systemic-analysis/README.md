@@ -6,8 +6,10 @@ Plugin com a skill `systemic-analysis` (LOOP Dynamics): analisa um sistema delim
 
 ```
 /plugin marketplace add LOOPAPPdev/2027
-/plugin install systemic-analysis@<marketplace>
+/plugin install systemic-analysis@loop-2027
 ```
+
+No Claude Code 2.1.275 ou mais recente, um só passo também funciona: `/plugin install systemic-analysis --marketplace LOOPAPPdev/2027`.
 
 A skill ativa-se sozinha quando se pede, por exemplo, para "analisar um sistema", "mapear feedback loops" ou "encontrar pontos de alavancagem".
 
@@ -34,9 +36,3 @@ python3 -m unittest discover -s plugins/systemic-analysis/tests -v
 `--strict` verifica completude estrutural, não verdade empírica. O diagrama é qualitativo, não um modelo de simulação calibrado. A ordem G0–G7 e os campos JSON são extensões do pacote LOOP, não metodologia oficial do Insper.
 
 Licença: MIT.
-
-## Instalar pelo marketplace
-
-```
-/plugin install systemic-analysis --marketplace LOOPAPPdev/2027
-```

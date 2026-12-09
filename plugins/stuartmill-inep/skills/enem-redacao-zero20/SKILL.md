@@ -5,7 +5,7 @@ description: 'Esta skill deve ser usada só quando o usuário pedir explicitamen
 
 # ENEM Redação — Pipeline ZERO-20 calibrado
 
-**Quando usar (gatilhos completos):** Corrige e analisa redações do ENEM pelo pipeline único ZERO-20 — preserva o original, converte em RAW SCHEMA (placeholders funcionais), audita compromissos discursivos (ledger −1/+1 por ID), mede a coerência macro (CCR, seis ligações), gera o dashboard linguístico e estima C1–C5 em faixa calibrada contra redações nota 1000 do INEP. Use quando o usuário pedir "ZERO-20", "CCR", "ledger", "−1 +1", "placeholders", "RAW schema", "parametrizar", "coerência macro", "dashboard linguístico", "relatório A–J", "relatório ZERO-20" ou calibrar contra nota 1000. Correção simples, simulado, registro e mentoria ficam com a skill `stuartmill-inep`. Também não serve para questões objetivas nem para escrever a redação pelo aluno.
+Corrige e analisa redações do ENEM pelo pipeline único ZERO-20: preserva o original, converte em RAW SCHEMA, audita compromissos discursivos (ledger −1/+1 por ID), mede a coerência macro (CCR, seis ligações), gera o dashboard linguístico e estima C1–C5 em faixa calibrada contra redações nota 1000 do INEP.
 
 Um agente. Uma sequência fixa. Quatro resultados que nunca se misturam:
 
@@ -20,16 +20,16 @@ A mistura desses quatro é o erro que mais engana o aluno. Um texto pode ter CCR
 
 ## Antes de responder
 
-1. Identifique o objetivo (tabela abaixo). Sem objetivo claro, use `correcao_completa`.
+1. Identifique o objetivo (tabela abaixo). Pedido de "ZERO-20" ou `/zero20` sem outro objetivo é `correcao_completa`. O objetivo `zero20` (ficha de bolso) só vale para "revisão em 20 min" ou "ficha de bolso".
 2. Leia o arquivo de referência do objetivo. Não responda de memória: as regras mudam a cada cartilha.
 3. Leia `references/calibracao.md` em toda correção com nota. É ele que impede os erros de rigor errado (para cima e para baixo).
 4. Com shell, rode `${CLAUDE_SKILL_DIR}/scripts/dashboard.py` (ou `scripts/dashboard.py` no chat) para as contagens. Sem shell, conte à mão e marque `ESTIMATIVA`.
 
 | Objetivo | Leia | Entrega |
 |---|---|---|
-| `correcao_completa` (padrão) | `references/pipeline.md`, `references/competencias.md`, `references/zero-ccr.md`, `references/raw-schema.md`, `references/calibracao.md` | Seções A–J |
+| `correcao_completa` (padrão) | `references/pipeline.md`, `references/competencias.md`, `references/zero-ccr.md`, `references/raw-schema.md`, `references/calibracao.md` | Nota no cartão; A–J com `/relatorio-completo` |
 | `nota` (só C1–C5) | `references/competencias.md`, `references/calibracao.md` | A, H, J |
-| `zero20` (revisão em 20 min) | `references/zero-ccr.md` | Ficha de bolso + CCR |
+| `zero20` (revisão em 20 min, ficha de bolso) | `references/zero-ccr.md` | Ficha de bolso + CCR |
 | `placeholders` | `references/raw-schema.md` | A, B, C |
 | `dashboard` | `scripts/dashboard.py` | G |
 | `contestar` (aluno discorda) | `references/calibracao.md` §Contestação | Reavaliação com motivo |
@@ -66,25 +66,22 @@ Estas regras nasceram de um erro real. Uma redação nota 1000 divulgada pelo IN
 
 Nota 1000 existe e é possível: a âncora em `references/calibracao.md` mostra uma. Se sua correção de uma âncora ficar longe do gabarito, a calibração falhou. Revise o rigor, não o texto.
 
-## Proibições
+## Limites do método
 
-- Não altere o original. Sugestões ficam em camada própria.
-- Não invente citação, dado, contagem, fonte ou percentual. O que falta é `[X]`.
-- Não conte conectivo sem ler a relação que ele constrói no contexto.
-- Não trate mais palavras, verbos, citações ou conectivos como mais qualidade.
-- Não dê `+1` sem evidência de desenvolvimento. Não compense um ID com outro.
-- Não dê `−1` automático ao ponto final nem à vírgula.
-- Não converta CCR ou CPM em nota. Não use `nota = 1000 × CPM`.
-- Não declare avaliação temática completa sem o tema.
-- Não apresente a nota como oficial. Ela é `NOTA PEDAGÓGICA ESTIMADA`.
+- O original fica intacto; sugestões vão em camada própria. Assim o aluno vê o que escreveu e o que mudaria.
+- Citação, dado, contagem, fonte ou percentual só entram se existirem. O que falta vira `[X]`, para o aluno saber o que conferir.
+- Conectivo conta pela relação que constrói no contexto, não pela presença. Volume (palavras, verbos, citações) não mede qualidade.
+- `+1` exige evidência de desenvolvimento, e cada ID se avalia sozinho. Pontuação comum (ponto final, vírgula) não gera `−1` automático.
+- CCR e CPM descrevem o texto; não viram nota (nada de `nota = 1000 × CPM`). A nota vem só de C1–C5.
+- Avaliação temática completa exige o tema. A nota é `NOTA PEDAGÓGICA ESTIMADA`, nunca oficial.
 
 ## Nota como faixa
 
-Cada competência vai de 0 a 200, em degraus de 40 (0, 40, 80, 120, 160, 200). Entregue o valor estimado, a confiança (alta, média, baixa) e, se a confiança não for alta, a faixa plausível. Não simule a média de dois corretores como se fosse a oficial. O total é a soma, com ressalva e recomendação de validação humana.
+Cada competência vai de 0 a 200, em degraus de 40 (0, 40, 80, 120, 160, 200). Entregue o valor estimado, a confiança (alta, média, baixa) e a faixa plausível. No cartão da `stuartmill-inep`, esse valor é o central e a faixa segue `response_standard.md` (mínimo ±40). A C1 sai nos dois modos: (a), com ortografia, é a oficial e entra no total; (b), sem ortografia, é diagnóstico. Não simule a média de dois corretores como se fosse a oficial. O total é a soma, com ressalva e recomendação de validação humana.
 
 ## Formato de saída
 
-Seções A–J, nesta ordem: A Integridade · B Original · C Parametrizado · D Mapa · E Ledger ZERO · F Matriz CCR · G Dashboard · H C1–C5 · I CPM · J Prioridades. Frases curtas, uma ideia por parágrafo, tabelas onde houver comparação. Gabarito completo em `references/pipeline.md`.
+A nota C1–C5 sai sempre no cartão de 5 blocos da skill `stuartmill-inep` (`references/response_standard.md` dela), com a C1 nos dois modos. ZERO, CCR e CPM entram no bloco 2 como leitura, sem virar nota. As seções A–J se anexam ao cartão quando o aluno pede `/relatorio-completo`, nesta ordem: A Integridade · B Original · C Parametrizado · D Mapa · E Ledger ZERO · F Matriz CCR · G Dashboard · H C1–C5 · I CPM · J Prioridades. Frases curtas, uma ideia por parágrafo, tabelas onde houver comparação. Gabarito completo em `references/pipeline.md`.
 
 Cada afirmação traz o trecho literal e o rótulo de fonte: `[P]` primária (cartilha, matriz, prova), `[S]` secundária (portais, relatórios), `[PRJ]` regra do projeto, `[X]` não verificado. Separe observação, inferência, hipótese e recomendação.
 

@@ -34,4 +34,4 @@ Converter um sistema e um problema definidos pelo utilizador numa análise sist�
 
 ## Quando o método não se aplica
 
-Se o problema não envolve relações, interdependências ou comportamento temporal significativo, devolver `METHOD_FIT: LOW` e explicar que outra abordagem é mais proporcional. Forçar loops ou arquétipos inexistentes dá aparência de rigor a uma análise que não a tem.
+Se o problema não envolve relações, interdependências ou comportamento temporal significativo, definir `system.method_fit: "low"` e explicar que outra abordagem é mais proporcional. Forçar loops ou arquétipos inexistentes dá aparência de rigor a uma análise que não a tem.

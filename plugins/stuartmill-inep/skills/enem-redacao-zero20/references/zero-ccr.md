@@ -6,7 +6,7 @@ Conteúdo: 1 Em três passos · 2 Regras do ledger · 3 CCR · 4 Protocolo de 20
 
 ## 1. Coerência macro em três passos
 
-Imagem do projeto: `assets/zero20-coerencia-macro-3-passos.png`.
+Imagem do projeto: `assets/zero20-coerencia-macro-3-passos.png` (ainda não incluída no pacote; o texto abaixo descreve os 3 passos).
 
 **Passo 1. Abra as promessas (introdução).**
 Identifique a tese e as duas causas que o texto vai provar. Cada `−1` é uma obrigação de explicar.

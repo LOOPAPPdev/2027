@@ -27,10 +27,10 @@ Se o Claude escolher a errada, diga "use a skill ZERO-20" ou "use a Stuartmill".
 
 ## 3. Instalar
 
-1. claude.ai: **Customize > Plugins > Add > Upload plugin** e escolha `stuartmill-inep-v2.zip`.
+1. claude.ai: **Customize > Plugins > Add > Upload plugin** e escolha o `.zip` da pasta `plugins/stuartmill-inep`.
 2. Pergunte: "quais skills você tem dos plugins?". Devem aparecer `stuartmill-inep` e `enem-redacao-zero20`.
 3. Peça: "corrija esta redação" e cole o texto.
-4. Claude Code, teste local: `claude --plugin-dir ./stuartmill-inep-v2` (aceita também o `.zip`).
+4. Claude Code, teste local: `claude --plugin-dir plugins/stuartmill-inep` (aceita também o `.zip`).
 
 No Cowork e no Claude Code os comandos têm o formato `/stuartmill-inep:registrar`. No chat do claude.ai os comandos viram skills: escreva o que quer ("registre minha nota").
 
@@ -54,7 +54,7 @@ Comandos completos e resultados esperados: `skills/stuartmill-inep/references/gu
 |---|---|
 | Com shell (Claude Code, Cowork) | `series/redacao.csv` e `series/simulado.csv` na pasta de trabalho. Os scripts rodam sozinhos |
 | Chat do claude.ai | O sandbox não guarda arquivos entre conversas. Cada registro devolve uma linha `REGISTRO`. Guarde. Cole no início da próxima sessão |
-| API sem arquivos | Use `assets/enem-v2/D_system_prompt_v2.md` como `system` |
+| API sem arquivos | Use `skills/stuartmill-inep/assets/enem-v2/D_system_prompt_v2.md` como `system` |
 
 ## 6. Comandos do plugin
 
@@ -111,6 +111,13 @@ Notas só aceitam degraus 0, 40, 80, 120, 160, 200. Áreas do simulado: LC, CH, 
 Histórico da integração: `docs/INTEGRACAO_V2.md`. Fontes originais: `docs/fontes-originais/` na raiz do repositório.
 
 ## Instalar pelo marketplace
+
+```
+/plugin marketplace add LOOPAPPdev/2027
+/plugin install stuartmill-inep@loop-2027
+```
+
+No Claude Code 2.1.275 ou mais novo, um passo só também funciona:
 
 ```
 /plugin install stuartmill-inep --marketplace LOOPAPPdev/2027

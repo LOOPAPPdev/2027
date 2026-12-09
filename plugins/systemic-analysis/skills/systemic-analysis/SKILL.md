@@ -20,10 +20,10 @@ Usar exatamente estes nomes; o schema tem `additionalProperties: false`.
 
 - Raiz: `workflow_version` ("1.0.0"), `case_id`, `status` (`draft|review_ready|externally_validated`), `system`, `evidence`, `iceberg`, `variables`, `links`, `loops`, `archetypes`, `behavior_hypotheses`, `leverage_points`, `roadmap`, `simulation`, `review`.
 - `evidence[]`: `id` (`EV-…`), `kind` (`observation|measurement|document|interview|assumption`), `statement`, `status` (`verified|unverified`), `source`. Só marcar `verified` com fonte; uma `assumption` nunca é `verified`.
-- `variables[]`: `id` `V1…`, `kind` (`stock|flow|auxiliary|exogenous|unknown`), `unit`, `evidence_ids`.
+- `variables[]`: `id` `V1…`, `name`, `kind` (`stock|flow|auxiliary|exogenous|unknown`), `unit`, `evidence_ids`.
 - `links[]`: `id` `L1…`, `source`, `target`, `polarity` (`+|-|unknown`), `delay` (`none|possible|confirmed|unknown`), `status` (`hypothesis|supported`), `evidence_ids`, `disconfirmation_test`. `supported` exige evidência `verified`.
 - `loops[]`: `id` `R1…`/`B1…`/`U1…`, `link_ids` (ordem do ciclo, mínimo 2), `classification` (`reinforcing|balancing|undetermined`), `status`.
-- `archetypes[]`, `behavior_hypotheses[]`, `leverage_points[]`, `roadmap[]`: ver `schemas/case.schema.json` para os campos; todos exigem condição de refutação ou critério de paragem.
+- `archetypes[]` e `behavior_hypotheses[]` exigem `disconfirmation_test`; `leverage_points[]` exige `hypothesized_mechanism`, `risks` e `priority`; `roadmap[]` exige `stop_condition` e `approval_required`. Campos completos em `schemas/case.schema.json`.
 
 ## Execução (G0–G7, por ordem; detalhe em `references/workflow.md`)
 

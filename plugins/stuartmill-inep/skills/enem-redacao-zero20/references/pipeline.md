@@ -108,6 +108,7 @@ Saída de `dashboard.py` mais as linhas manuais (conectivos por função, refer�
 
 **H. Avaliação C1–C5**
 | Comp. | Estimativa | Faixa | Evidência (trecho) | Teste de simetria (↑ / ↓) | Problema principal | Confiança |
+C1 em duas linhas: C1 (a), com ortografia, oficial e no total; C1 (b), sem ortografia, diagnóstico fora do total.
 Total pedagógico estimado, com ressalva. Verifique antes as condições de nota zero e de tangenciamento (`competencias.md`).
 
 **I. CPM**

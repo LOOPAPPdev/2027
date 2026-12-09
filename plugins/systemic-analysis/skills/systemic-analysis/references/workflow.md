@@ -6,7 +6,7 @@
 
 | Gate | Entrada | Ação do agente | Saída e critério de avanço |
 |---|---|---|---|
-| **G0 · Delimitar** | Nome, problema, objetivo | Verificar se há interdependência e dinâmica no tempo. Declarar fronteiras, período e stakeholders. | Declaração do sistema e `METHOD_FIT`. `STOP` quando não existe adequação mínima. |
+| **G0 · Delimitar** | Nome, problema, objetivo | Verificar se há interdependência e dinâmica no tempo. Declarar fronteiras, período e stakeholders. | Declaração do sistema e `system.method_fit`. `STOP` quando não existe adequação mínima. |
 | **G1 · Iceberg** | Problema delimitado, dados | Separar eventos observáveis, padrões, estruturas geradoras e modelos mentais. Ligar cada afirmação à fonte ou rotular hipótese. | Quatro camadas com lacunas visíveis. Sem alegar padrão sem observações longitudinais. |
 | **G2 · Causas** | Iceberg, evidências | Identificar variáveis, relações causais, sinais `+/-/unknown`, possíveis atrasos e fronteiras de causalidade. | Grafo com IDs únicos e referência de evidência por relação. Relações hipotéticas identificadas. |
 | **G3 · Loops e arquétipos** | Grafo causal | Procurar ciclos fechados, calcular polaridade estrutural e procurar padrões de arquétipos. | Loops fechados e consistentes. Arquétipos só quando há estrutura e hipótese refutável. |
@@ -14,13 +14,13 @@
 | **G4S · Simulação opcional** | Modelo formal + dados | Somente se houver equações/regras, unidades, condições iniciais, calibração/validação e análise de sensibilidade adequadas. | Simulação documentada ou `not_performed`. Resultados hipotéticos não se confundem com medições reais. |
 | **G5 · Alavancagem** | Estruturas e loops | Identificar variáveis e regras cuja alteração possa mudar o comportamento. Comparar mecanismo, evidência, riscos e viabilidade. | Candidatos rastreáveis; nenhuma classificação de alto impacto sem justificativa. |
 | **G6 · Intervenção** | Pontos de alavancagem | Criar roadmap de ações com responsável, indicador, checkpoint, riscos, reversibilidade e critério de paragem. | Plano executável, sem aplicar mudanças no mundo real. |
-| **G7 · Verificação** | Caso completo | Validar integridade JSON, IDs, links, loops, citações e incertezas. Submeter a especialista/decisor para validação externa quando necessário. | `analysis.md` e `handoff.md`, com status `draft`, `review_ready` ou `externally_validated` apenas com evidência real. |
+| **G7 · Verificação** | Caso completo | Validar integridade JSON, IDs, links, loops, citações e incertezas. Submeter a especialista/decisor para validação externa quando necessário. | Relatório `01_CONTEXT`–`08_VALIDATION_AND_HANDOFF` (o handoff é a secção 08), com status `draft`, `review_ready` ou `externally_validated` apenas com evidência real. |
 
 ## Situações frequentes e resposta esperada
 
 Estas situações repetem-se; a resposta indicada mantém a análise honesta sobre o que sabe.
 
-- **Sem comportamento temporal nem relações relevantes:** assinalar `METHOD_FIT: LOW` em vez de inventar um loop, porque um loop forçado dá falsa aparência de rigor.
+- **Sem comportamento temporal nem relações relevantes:** definir `system.method_fit: "low"` em vez de inventar um loop, porque um loop forçado dá falsa aparência de rigor.
 - **Sem histórico:** descrever os padrões como hipóteses, não como factos; um padrão exige observações ao longo do tempo.
 - **Relação não documentada:** `status: hypothesis` e registo do que a refutaria, para que o utilizador saiba o que medir.
 - **Polaridade desconhecida num elo:** o loop que o contém fica `undetermined`, já que o tipo depende do produto de todos os sinais.
