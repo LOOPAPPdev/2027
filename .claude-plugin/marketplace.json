@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "loop-2027",
+  "description": "LOOP skills and plugins: systems-thinking analysis and the ENEM agent.",
+  "owner": { "name": "LOOP" },
+  "plugins": [
+    {
+      "name": "systemic-analysis",
+      "description": "Systems-thinking analysis: iceberg, causal loops, archetypes, leverage points and roadmap, with a validated case.json.",
+      "source": "./plugins/systemic-analysis",
+      "category": "productivity"
+    },
+    {
+      "name": "stuartmill-inep",
+      "description": "ENEM agent: essay scoring (C1–C5), original practice tests, score tracking and mentoring, plus the ZERO-20 pipeline.",
+      "source": "./plugins/stuartmill-inep",
+      "category": "education"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Validate plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@latest
+
+      - name: Validate marketplace and plugins
+        run: |
+          set -euo pipefail
+          claude plugin validate .
+          for p in plugins/*/; do claude plugin validate "$p"; done
+
+      - name: Validate skill frontmatter (skill-creator quick_validate)
+        run: |
+          set -euo pipefail
+          pip install pyyaml
+          cd anthropic-plugins/plugins/skill-creator/skills/skill-creator/scripts
+          for s in "$GITHUB_WORKSPACE"/plugins/*/skills/*/; do python3 quick_validate.py "$s"; done
+
+      - name: Unit tests
+        run: |
+          set -euo pipefail
+          pip install jsonschema
+          for t in plugins/*/tests; do python3 -m unittest discover -s "$t" -v; done
