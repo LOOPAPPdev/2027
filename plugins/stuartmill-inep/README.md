@@ -1,4 +1,4 @@
-# Stuartmill INEP — plugin v2.0.0
+# Stuartmill INEP — plugin v2.1.0
 
 Corrige redação, gera simulados originais, registra notas e faz mentoria. Tudo roda na conversa. O plugin não envia dados para serviços externos e não usa conectores.
 
@@ -13,15 +13,15 @@ Corrige redação, gera simulados originais, registra notas e faz mentoria. Tudo
 | `skills/stuartmill-inep/scripts/kb_ingest.py` | Registra PDFs oficiais no KB com sha256 (fontes em `references/kb_sources.tsv`) |
 | `skills/enem-redacao-zero20/scripts/dashboard.py` | Contagens mecânicas da redação |
 | `skills/stuartmill-inep/assets/enem-v2/` | Camadas A, B, C, D, `scaffold.sh`, `check_instructions.sh`. A pasta `C_project/.claude/rules` é oculta |
-| `commands/` | `iniciar`, `registrar`, `mentor`, `ingerir`, `zero20` |
-| `docs/fontes-originais/` | Relatórios e pipelines de origem. Não são carregados sozinhos |
+| `commands/` | 19 comandos: os 17 da tabela da skill (`ficha`, `corrigir`, `ancora`, `contestar`, `auditar`, `reescrever`, `serie`, `simulado`, `validar-item`, `proposta`, `registrar`, `mentor`, `plano`, `mapa`, `zero20`, `relatorio-completo`, `lacunas`) mais `iniciar` e `ingerir` |
+| `docs/fontes-originais/` (na raiz do repositório) | Relatórios e pipelines de origem, com nomes sem espaço. Não são carregados sozinhos nem vão no zip do plugin |
 
 ## 2. Qual skill responde
 
 | Pedido | Skill |
 |---|---|
-| "Corrija", "nota", `/corrigir`, simulado, registro, mentor | `stuartmill-inep` |
-| "ZERO-20", "CCR", "ledger", "placeholders", "RAW schema", "dashboard", `/zero20` | `enem-redacao-zero20` |
+| "Corrija", "nota", `/corrigir`, simulado, registro, mentor (padrão) | `stuartmill-inep` |
+| Só pedido explícito: "ZERO-20", "CCR", "ledger", "placeholders", "RAW schema", "dashboard linguístico", seções A–J, `/zero20` | `enem-redacao-zero20` |
 
 Se o Claude escolher a errada, diga "use a skill ZERO-20" ou "use a Stuartmill". A nota final sempre sai no cartão da `stuartmill-inep`.
 
@@ -59,13 +59,31 @@ Comandos completos e resultados esperados: `skills/stuartmill-inep/references/gu
 
 ## 6. Comandos do plugin
 
+No Claude Code e no Cowork, todos têm o prefixo `/stuartmill-inep:`. No chat do claude.ai, escreva o pedido em linguagem natural.
+
 | Comando | O que faz |
 |---|---|
-| `/stuartmill-inep:iniciar` | Cria o workspace e confere os invariantes |
+| `/stuartmill-inep:iniciar` | Cria o workspace (`./meu-enem`) e confere os invariantes |
+| `/stuartmill-inep:ingerir` | Recebe o PDF e roda `kb_ingest.py --id ... --local ...` e `--check` |
+| `/stuartmill-inep:ficha` | Mostra a ficha de entrada e o que falta |
+| `/stuartmill-inep:corrigir` | Corrige C1–C5 em faixa, registra e roda o mentor. `sem-ortografia` acrescenta o modo (b) |
+| `/stuartmill-inep:contestar` | Aplica a política de contestação a um ponto |
+| `/stuartmill-inep:auditar` | Revisão adversária da última correção |
+| `/stuartmill-inep:reescrever` | Reescrita guiada que preserva tese e voz |
+| `/stuartmill-inep:ancora` | Compara com a redação nota 1000 do ano, em paráfrase |
+| `/stuartmill-inep:relatorio-completo` | Relatório de 12 seções (libera frases de até 20 palavras) |
+| `/stuartmill-inep:zero20` | Roda o pipeline ZERO-20 e entrega a nota no cartão |
+| `/stuartmill-inep:mapa` | Diagrama do recorte e dos argumentos |
+| `/stuartmill-inep:simulado` | Gera itens originais com habilidade, gabarito e justificativas |
+| `/stuartmill-inep:validar-item` | Lista I-01 a I-12 num item |
+| `/stuartmill-inep:proposta` | Proposta de redação original |
 | `/stuartmill-inep:registrar` | Pede os dados e roda `series.py add-redacao` ou `add-simulado` |
 | `/stuartmill-inep:mentor` | Roda `series.py mentor` e monta o cartão |
-| `/stuartmill-inep:ingerir` | Recebe o PDF e roda `kb_ingest.py --id ... --local ...` e `--check` |
-| `/stuartmill-inep:zero20` | Roda o pipeline ZERO-20 e entrega a nota no cartão |
+| `/stuartmill-inep:serie` | Tabela da série (`series.py show`) |
+| `/stuartmill-inep:plano` | Plano de 7 dias intercalado |
+| `/stuartmill-inep:lacunas` | Estado das fontes e dos `[X]` (`kb_ingest.py --check`) |
+
+A série fica em `ENEM_WORKSPACE`, se definida. Sem ela, em `./meu-enem/series` (se existir) ou `./series`.
 
 Notas só aceitam degraus 0, 40, 80, 120, 160, 200. Áreas do simulado: LC, CH, CN, MT.
 
@@ -91,4 +109,4 @@ Notas só aceitam degraus 0, 40, 80, 120, 160, 200. Áreas do simulado: LC, CH, 
 3. Se mexeu em `CLAUDE.md` ou `rules/`, rode `check_instructions.sh`.
 4. Gere o zip de novo, com o conteúdo na raiz, e reinstale.
 
-Histórico da integração: `docs/INTEGRACAO_V2.md`.
+Histórico da integração: `docs/INTEGRACAO_V2.md`. Fontes originais: `docs/fontes-originais/` na raiz do repositório.

@@ -33,7 +33,7 @@ Execute nesta ordem:
 | Redação | Pare. Peça o texto. |
 | Tema | Analise estrutura, coesão e argumentação. C2 e aderência: `NÃO AVALIÁVEL INTEGRALMENTE`. |
 | Textos motivadores | Não presuma o conteúdo deles. |
-| Palavra ilegível em imagem | `[LEITURA INCERTA: …]`. Nunca adivinhe. |
+| Palavra ilegível em imagem | `[LEITURA INCERTA: …]`. Palpite vira falso desvio. |
 | Texto incompleto | Analise o trecho. Não simule nota total confiável. |
 | Corpus auditado | `CPM = NÃO CALIBRADO`. |
 | Etiquetador morfossintático | Classes gramaticais `N/D` ou `ESTIMATIVA MANUAL`. |
@@ -48,7 +48,7 @@ Ordem de autoridade (a norma oficial vence qualquer regra experimental):
 3. Corpus de referência com origem e nota rastreáveis.
 4. Taxonomias linguísticas e argumentativas do RAG.
 5. Métricas experimentais ZERO, CCR e CPM.
-6. Inferências do agente (sempre rotuladas como inferência).
+6. Inferências do agente, rotuladas como inferência para o aluno separá-las do que leu.
 
 Decisões que os documentos-base deixaram em aberto:
 
@@ -60,7 +60,7 @@ Decisões que os documentos-base deixaram em aberto:
 
 **Micro:** sintaxe, extensão de frases, concordância, regência, pontuação, ortografia, vocabulário, paralelismo. Quantidade não é qualidade.
 
-**Meso:** conectores (adição, oposição, concessão, causa, consequência, conclusão, explicação, exemplificação), referenciação (anáfora, catáfora, dêixis, substituição, elipse), retomada lexical, ponte entre repertório, tese e argumento. Para cada ocorrência relevante registre: expressão, referente, função, local, avaliação, evidência. Determine a relação **no contexto**, nunca pelo conectivo isolado.
+**Meso:** conectores (adição, oposição, concessão, causa, consequência, conclusão, explicação, exemplificação), referenciação (anáfora, catáfora, dêixis, substituição, elipse), retomada lexical, ponte entre repertório, tese e argumento. Para cada ocorrência relevante registre: expressão, referente, função, local, avaliação, evidência. Determine a relação **no contexto**: o mesmo conectivo muda de função conforme a frase.
 
 **Macro:** tema e recorte, tese, função de cada parágrafo, argumentos, causas, mecanismos, evidências, garantias, consequências, intervenções, retomada. A arquitetura-padrão é introdução, dois desenvolvimentos e conclusão. Avalie a função real dos parágrafos. Não penalize outra organização que cumpra o gênero.
 

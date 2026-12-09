@@ -19,7 +19,7 @@ Cópia dos textos motivadores: as linhas copiadas são desconsideradas na contag
 
 **Tangenciamento** é abordar o tema só em parte. Não anula o texto, mas limita C2, C3 e C5 a 40 pontos cada `[S]`.
 
-Teste termo a termo (obrigatório antes de declarar tangenciamento):
+Teste termo a termo (faça antes de declarar tangenciamento, porque ele limita três competências):
 
 1. Quebre a frase temática em termos essenciais. Exemplo (ENEM 2023): *desafios* · *enfrentamento* · *invisibilidade* · *trabalho de cuidado* · *mulher* · *Brasil*.
 2. Para cada termo, cite o trecho da redação que o trata.
@@ -109,7 +109,7 @@ Quando há duas propostas, avalie o conjunto. Um elemento pode estar numa das pr
 
 Cai de 200: proposta que só constata o problema; agente ausente ou vago ao ponto de não ser identificável; ação desligada da causa; nenhum detalhamento.
 
-## 7. Teste de simetria (obrigatório em cada competência)
+## 7. Teste de simetria (em cada competência, contra rigor e inflação)
 
 Antes de fixar o valor, escreva duas linhas:
 

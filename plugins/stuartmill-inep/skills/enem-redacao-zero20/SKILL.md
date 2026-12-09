@@ -1,11 +1,11 @@
 ---
 name: enem-redacao-zero20
-description: "Pipeline ZERO-20 para redação ENEM: RAW schema, ledger −1/+1, CCR, dashboard linguístico e C1–C5 em faixa calibrada. Use quando o usuário pedir ZERO-20, CCR, ledger, placeholders, RAW schema, parametrizar, coerência macro, dashboard linguístico, relatório completo ou calibrar contra nota 1000. Para correção simples, registro e mentoria, a skill stuartmill-inep é a padrão."
+description: 'Esta skill deve ser usada só quando o usuário pedir explicitamente "ZERO-20", "CCR", "ledger −1/+1", "RAW schema", "placeholders", "parametrizar a redação", "coerência macro", "dashboard linguístico" ou "relatório completo" (seções A–J). Roda o pipeline ZERO-20 e estima C1–C5 em faixa calibrada contra nota 1000. Não usar para correção simples, nota rápida, simulado, registro de nota ou mentoria (skill stuartmill-inep), nem para questões objetivas ou para escrever a redação pelo aluno.'
 ---
 
 # ENEM Redação — Pipeline ZERO-20 calibrado
 
-**Quando usar (gatilhos completos):** Corrige e analisa redações do ENEM pelo pipeline único ZERO-20 — preserva o original, converte em RAW SCHEMA (placeholders funcionais), audita compromissos discursivos (ledger −1/+1 por ID), mede a coerência macro (CCR, seis ligações), gera o dashboard linguístico e estima C1–C5 em faixa calibrada contra redações nota 1000 do INEP. Use quando o usuário pedir "ZERO-20", "CCR", "ledger", "−1 +1", "placeholders", "RAW schema", "parametrizar", "coerência macro", "dashboard linguístico", "simulado de redação" ou comparar com nota 1000 — mesmo sem citar a skill. Não use para questões objetivas do ENEM nem para escrever a redação pelo aluno.
+**Quando usar (gatilhos completos):** Corrige e analisa redações do ENEM pelo pipeline único ZERO-20 — preserva o original, converte em RAW SCHEMA (placeholders funcionais), audita compromissos discursivos (ledger −1/+1 por ID), mede a coerência macro (CCR, seis ligações), gera o dashboard linguístico e estima C1–C5 em faixa calibrada contra redações nota 1000 do INEP. Use quando o usuário pedir "ZERO-20", "CCR", "ledger", "−1 +1", "placeholders", "RAW schema", "parametrizar", "coerência macro", "dashboard linguístico", "relatório completo" ou calibrar contra nota 1000. Correção simples, simulado, registro e mentoria ficam com a skill `stuartmill-inep`. Também não serve para questões objetivas nem para escrever a redação pelo aluno.
 
 Um agente. Uma sequência fixa. Quatro resultados que nunca se misturam:
 

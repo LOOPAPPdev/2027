@@ -88,8 +88,8 @@ Status atual de cada lacuna: `references/lacunas.md`.
 
 ## 8. Limites
 
-- Nota é estimativa pedagógica, nunca oficial. Busque revisão humana.
+- Nota é estimativa pedagógica, não oficial. Busque revisão humana.
 - Sem o KB, descritores vêm de resumos [S]. O cartão avisa.
-- Simulado nunca gera nota TRI.
+- Simulado não gera nota TRI: itens gerados não têm parâmetros calibrados.
 - O modo (a) da C1 é o padrão. Para voltar ao desenho antigo, edite `redacao.md`.
 - Memória entre conversas: só pelas linhas REGISTRO que você guarda.

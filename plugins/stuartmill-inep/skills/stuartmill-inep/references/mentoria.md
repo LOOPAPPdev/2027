@@ -15,7 +15,7 @@ Cada cartão termina com uma linha `REGISTRO`. O aluno a guarda (notas do Projec
 
 1. Conferir o dado: data, tema, modo da C1 (redação) ou área, n, acertos e erros (simulado).
 2. Rodar `series.py add-redacao` ou `add-simulado`. O script valida faixas e formatos.
-3. Redação: só registrar **depois** de concluir a primeira avaliação (INV-12). A nota vem dos corretores simulados A e B, nunca do pedido do aluno.
+3. Redação: só registrar **depois** de concluir a primeira avaliação (INV-12). A nota vem dos corretores simulados A e B, não do pedido do aluno: só assim a série mede o texto.
 4. Rodar `series.py mentor`. Pedido só sobre uma série: `--so redacao` ou `--so simulado`, e `--area` para uma área. Colar o cartão. Acrescentar no máximo 2 frases de contexto no bloco 1.
 5. Se houver menos de 3 registros: dizer "dados insuficientes" e pedir o próximo registro. Não inventar tendência.
 
@@ -34,7 +34,7 @@ Erros de simulado entram como `H<1-30>:<tipo>`. Tipos: `interpretacao`, `conteud
 | Simulado: platô | Mínimo de 3 simulados na área e mudança dentro do ruído | Poder estatístico baixo: tratar como indício |
 | Habilidade recorrente | Erro em 2 ou mais simulados distintos. A contagem de erros soma cada item errado, mesmo repetindo a habilidade no mesmo simulado | Um erro isolado é acaso provável |
 | Revisão espaçada | 1, 3, 7, 14 e 30 dias após o último erro. O script lista as datas ainda por vir | Repetição espaçada |
-| Simulado e TRI | Nunca estimar nota TRI por acertos (INV-11) | Itens têm parâmetros próprios |
+| Simulado e TRI | Não estimar nota TRI por acertos (INV-11) | Itens têm parâmetros próprios |
 
 Constantes ajustáveis em `series.py`: `NOISE`, `Z`, `REVIEW_DAYS`. Mudar uma delas exige motivo escrito no registro de mudanças.
 
@@ -55,7 +55,7 @@ Platô descreve o dado. A causa é hipótese. Rotule cada causa como **hipótese
 | Área parada, erro dominante `tempo` | Ritmo | Simulado cronometrado por bloco |
 | Área parada, erro dominante `chute` | Palpite sem eliminação | Eliminar duas alternativas por escrito |
 
-Sempre avise: tema e dificuldade diferentes podem explicar a variação. Um tema difícil derruba a nota sem mudar a habilidade.
+Avise em toda leitura de série: tema e dificuldade diferentes podem explicar a variação. Um tema difícil derruba a nota sem mudar a habilidade.
 
 ## 5. Insights: formato
 

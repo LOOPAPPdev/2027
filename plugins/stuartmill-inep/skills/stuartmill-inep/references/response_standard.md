@@ -2,7 +2,7 @@
 
 Base: *Protocolo Global de Comunicação, Linguística e Aprendizagem* (anexo do usuário). Este arquivo transforma o protocolo em cartões fixos. Todo retorno da skill usa um cartão. O motivo: o aluno compara respostas entre semanas, e formato estável torna a comparação possível.
 
-## 1. Limites obrigatórios
+## 1. Limites
 
 | Regra | Limite | Como conferir |
 |---|---|---|
@@ -75,7 +75,7 @@ Regras de preenchimento:
 - Total: central = soma. Faixa = central ± raiz da soma dos quadrados das margens, arredondada a 10. Com margem 40 em todas: ±90. [PRJ, hipótese de erros independentes; calibrar com corretor humano.]
 - Uma evidência decisiva por competência: a que mais move a faixa. Prefira a evidência contra quando a central é menor que 200. Evidência sem trecho, regra e fonte não entra (INV-03). As demais, e o equilíbrio de a favor e contra, vão ao `/relatorio-completo`.
 - Notas de A e B em níveis de 40; a central é a média, em múltiplos de 20.
-- A e B divergem acima do limite (mais de 80 numa competência ou mais de 100 no total): faça uma terceira leitura e declare a divergência. Nunca ajuste A ou B para evitá-la. Média das duas mais próximas: `[X]`, a confirmar no Edital 14.6.
+- A e B divergem acima do limite (mais de 80 numa competência ou mais de 100 no total): faça uma terceira leitura e declare a divergência. Não ajuste A ou B para escondê-la: a divergência informa a incerteza da nota. Média das duas mais próximas: `[X]`, a confirmar no Edital 14.6.
 - Nota zero é verificada antes de qualquer pontuação. Sem o item 14.7 do Edital no KB: `[X]` e ressalva.
 - A série (`series.py mentor`) é consultada só depois da primeira avaliação (INV-12).
 
@@ -186,4 +186,4 @@ REGISTRO: series.py add-redacao --data 2026-12-06 --tema "Tema fictício" --modo
 1. Invariantes INV-01 a INV-12.
 2. Pedido expresso do usuário (formato, extensão).
 3. Limites de 12 e 60 palavras.
-4. Estrutura didática. Ela se adapta aos limites, nunca o contrário.
+4. Estrutura didática. Ela se adapta aos limites, e não o contrário.

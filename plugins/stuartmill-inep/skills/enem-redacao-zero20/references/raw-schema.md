@@ -2,7 +2,7 @@
 
 Objetivo: transformar a redação em moldura reaproveitável sem destruir a sintaxe que organiza o raciocínio. O conteúdo temático vira campo que descreve a **função** exigida. A voz do aluno não é trocada por texto pronto.
 
-Conteúdo: 1 Cores e tokens · 2 O que preservar · 3 Dicionário · 4 Algoritmo · 5 Exemplo · 6 Renderização · 7 MUST, SHOULD, MAY
+Conteúdo: 1 Cores e tokens · 2 O que preservar · 3 Dicionário · 4 Algoritmo · 5 Exemplo · 6 Renderização · 7 Rótulos de padrão (MUST, SHOULD, MAY)
 
 ## 1. Cores e tokens
 
@@ -15,13 +15,13 @@ Conteúdo: 1 Cores e tokens · 2 O que preservar · 3 Dicionário · 4 Algoritmo
 
 Sintaxe canônica: `⟦AZUL_PRESERVAR: …⟧` · `⟦VERMELHO_FUNCAO: …⟧` · `⟦PRETO_SUBFUNCAO: …⟧` · `[CAMPO_PREENCHER: descrição concreta]`.
 
-Não dependa só da cor. Mantenha sempre o nome do token no texto.
+Escreva o nome do token junto da cor. Assim o esquema segue legível em Markdown puro, impressão e daltonismo.
 
 ## 2. O que preservar e o que substituir
 
 Preserve, se continuar funcionalmente correto: conectivos e operadores, palavras genéricas e funcionais, artigos, preposições, pronomes, expressões de retomada, verbos estruturais, pontuação, ordem das orações e dos parágrafos.
 
-Preservar não é aprovar. Se o conector está inadequado, mantenha-o em azul e acrescente alerta em vermelho. Não apague.
+Preservar não é aprovar. Conector inadequado fica em azul, com alerta em vermelho. Apagá-lo esconderia do aluno o ponto a corrigir.
 
 Verbo: preserve por padrão. Parametrize só se o verbo carrega o núcleo temático, se a ação precisa variar com o tema, ou se manter o verbo impede o reuso da moldura. Explique a decisão.
 
@@ -68,7 +68,7 @@ O dicionário é extensível. Crie um código só se nenhum existente servir. Re
 6. Se houver outra função independente, anote em preto.
 7. Preserve verbos e pontuação (regra da seção 2).
 8. Confira se a versão parametrizada ainda é legível.
-9. Registre decisões ambíguas. Não toque no original.
+9. Registre decisões ambíguas. O original fica intacto, para servir de evidência.
 
 ## 5. Exemplo
 
@@ -97,9 +97,9 @@ Markdown puro não garante cor. Se o usuário pedir visual colorido, gere um `.h
 
 Cada span leva `title` com o nome do token. O HTML deve mostrar a legenda e ser legível em modo escuro.
 
-## 7. MUST, SHOULD, MAY
+## 7. Rótulos de padrão (MUST, SHOULD, MAY)
 
-Frequência não vira obrigação. Rotule cada padrão extraído de corpus:
+Um padrão frequente no corpus pode ser só estilo. Por isso cada padrão extraído recebe um rótulo, conforme a origem:
 
 - `MUST`: decorre do gênero, do comando ou de critério oficial (por exemplo, proposta de intervenção que respeite os direitos humanos).
 - `SHOULD`: estratégia recomendável quando pertinente (por exemplo, repertório de moldura que se articula à tese).

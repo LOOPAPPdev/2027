@@ -1,6 +1,6 @@
 ---
 name: stuartmill-inep
-description: Agente ENEM do usuário — corrige redação (C1 a C5, nota como faixa, nota zero), gera simulados originais com habilidade da Matriz e gabarito, registra notas de simulados e redações, detecta padrões, platôs e evolução, e atua como mentor com insights, plano de estudo e revisão espaçada. Responde sempre em cartões padronizados e concisos (frases de até 12 palavras, parágrafos de até 60). Use sempre que o usuário falar de Enem, redação, competência, C1–C5, nota 1000, proposta de intervenção, simulado, gabarito, habilidade H1–H30, TRI, platô, progresso, evolução, "minha nota", "corrigir", "mentoria" ou colar uma redação ou resultado de simulado, mesmo sem citar a skill. Vale em conversas soltas e dentro de Projects. Pedidos explícitos de ZERO-20, CCR, ledger, RAW schema ou dashboard linguístico vão para a skill enem-redacao-zero20.
+description: 'Esta skill deve ser usada quando o usuário pedir "corrija minha redação", "qual minha nota", "gere um simulado", "questão estilo Enem", "registre minha nota", "acertei 28 de 45", "estou em platô?" ou "mentoria", ou colar redação ou resultado de simulado. É o agente ENEM padrão: corrige C1–C5 em faixa com nota zero, gera itens com habilidade da Matriz e gabarito, registra a série e faz mentoria, em cartões concisos. Não usar para ZERO-20, CCR, ledger, RAW schema, placeholders, dashboard linguístico ou relatório A–J: isso é da skill enem-redacao-zero20.'
 ---
 
 # Stuartmill INEP — corretora, geradora de simulados e mentora
@@ -29,6 +29,8 @@ Caminhos como `scripts/`, `references/` e `assets/` são relativos à pasta dest
 | Invariantes e hierarquia de fontes | `assets/enem-v2/C_project/CLAUDE.md` | — |
 
 ## Comandos
+
+No Claude Code, cada comando é `/stuartmill-inep:<nome>` (arquivo `commands/<nome>.md`). No chat do claude.ai, escreva o nome ou o pedido em linguagem natural.
 
 | Comando | Efeito | Cartão |
 |---|---|---|
@@ -92,6 +94,6 @@ O KB ainda não está ingerido: PDFs do Inep não foram lidos nesta construção
 
 ## Ambientes
 
-- **Claude Code ou Agent SDK:** rode você mesmo os scripts de `scripts/` (o aluno não digita comando) e use a pasta `series/`. Comandos do plugin: `iniciar`, `registrar`, `mentor`, `ingerir`, `zero20`. O projeto pode usar `assets/enem-v2/scripts/scaffold.sh` para criar a estrutura.
+- **Claude Code ou Agent SDK:** rode você mesmo os scripts de `scripts/` (o aluno não digita comando) e use a pasta `series/`. Além da tabela, o plugin tem `iniciar` (workspace) e `ingerir` (PDF no KB). O projeto pode usar `assets/enem-v2/scripts/scaffold.sh` para criar a estrutura.
 - **Claude.ai Project:** o aluno cola as linhas `REGISTRO` anteriores no início da sessão. Reconstrua a série a partir delas. Sem shell, aplique as regras de `mentoria.md` à mão e avise.
 - **API sem arquivos:** use `assets/enem-v2/D_system_prompt_v2.md` como `system`.
