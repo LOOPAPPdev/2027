@@ -2,7 +2,13 @@
 """Registro e análise de progresso (redação e simulados). Só biblioteca padrão.
 
 Uso:
-  series.py add-redacao  --data 2026-12-06 --tema "..." --modo a --c 160,120,120,160,120 [--margem 40] [--notas ""]
+  series.py add-redacao  --data 2026-12-06 --tema "..." --ano 2025 --c 160,120,120,160,120
+                         [--faixas 120-200,80-160,80-160,120-200,80-160 | --margem 40]
+                         [--c1b 160] [--modo a] [--notas ""]
+                         (--c: valores centrais com a C1 no modo (a), o oficial; --c1b: C1 no modo (b),
+                          diagnóstico sem ortografia; --faixas: faixa por competência, mín-máx;
+                          sem --faixas, a faixa é o valor central ± margem, limitada a 0–200;
+                          --ano: ano da prova/proposta, padrão = ano de --data)
   series.py add-simulado --data 2026-12-06 --id SIM01 --area CH --n 45 --acertos 28 [--tempo 150]
                          [--erros H12:interpretacao,H5:conteudo] [--dificuldade media]
                          (erros: separe por vírgula; cada item errado conta uma vez, mesmo repetindo a habilidade)
@@ -30,7 +36,10 @@ from pathlib import Path
 
 AREAS = {"LC": "Linguagens", "CH": "Humanas", "CN": "Natureza", "MT": "Matemática"}
 TIPOS = {"interpretacao", "conteudo", "calculo", "atencao", "tempo", "chute", "outro"}
-RED_COLS = ["data", "tema", "modo_c1", "c1", "c2", "c3", "c4", "c5", "total", "margem", "notas"]
+RED_COLS = ["data", "tema", "ano", "modo_c1", "c1", "c2", "c3", "c4", "c5", "total", "margem",
+            "faixas", "c1_b", "notas"]
+RED_COLS_V1 = ["data", "tema", "modo_c1", "c1", "c2", "c3", "c4", "c5", "total", "margem", "notas"]
+NEW_RED_COLS = [c for c in RED_COLS if c not in RED_COLS_V1]  # ausentes em séries antigas
 SIM_COLS = ["data", "sim_id", "area", "n", "acertos", "tempo_min", "erros", "dificuldade"]
 WORKSPACE_DEFAULT = "meu-enem"  # destino padrão de scaffold.sh em /stuartmill-inep:iniciar
 NOISE = 40
@@ -79,6 +88,9 @@ def read_rows(path, cols):
     with path.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for i, r in enumerate(rows, start=2):
+        if cols is RED_COLS:
+            for c in NEW_RED_COLS:  # série v1: colunas novas ficam vazias
+                r.setdefault(c, "")
         if set(cols) - set(r):
             die(f"{path.name} linha {i}: colunas ausentes {sorted(set(cols) - set(r))}")
     rows.sort(key=lambda r: r["data"])
@@ -87,6 +99,18 @@ def read_rows(path, cols):
 
 def append_row(path, cols, row):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            header = next(csv.reader(f), [])
+        if header and header != cols:
+            if set(header) - set(cols):
+                die(f"{path.name}: cabeçalho desconhecido {header}")
+            old = read_rows(path, cols)  # preenche colunas novas com ""
+            with path.open("w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=cols)
+                w.writeheader()
+                w.writerows({c: r.get(c, "") for c in cols} for r in old)
+            print(f"Série migrada para o formato novo: {path.name} ({len(old)} registros mantidos).")
     new = not path.exists()
     with path.open("a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
@@ -109,10 +133,42 @@ def add_redacao(a, d):
         die("--c exige cinco valores centrais de 0 a 200, múltiplos de 20 (média de A e B)")
     if a.margem < 0 or a.margem > 80:
         die("margem fora de 0 a 80 (por competência)")
-    row = dict(zip(RED_COLS, [a.data, a.tema, a.modo, *c, sum(c), a.margem, a.notas]))
+    ano = a.ano if a.ano is not None else parse_date(a.data).year
+    if not 1998 <= ano <= 2100:
+        die("--ano fora de 1998 a 2100 (ano da prova ou da proposta)")
+    faixas = parse_faixas(a.faixas, c) if a.faixas else [
+        (max(0, x - a.margem), min(200, x + a.margem)) for x in c]
+    c1b = ""
+    if a.c1b is not None:
+        if a.c1b < 0 or a.c1b > 200 or a.c1b % 20:
+            die("--c1b exige um valor de 0 a 200, múltiplo de 20")
+        c1b = a.c1b
+    row = dict(zip(RED_COLS, [a.data, a.tema, ano, a.modo, *c, sum(c), a.margem,
+                              fmt_faixas(faixas), c1b, a.notas]))
     line = append_row(d / "redacao.csv", RED_COLS, row)
-    print(f"Registrado. Total central {sum(c)}.\nREGISTRO redacao.csv: {line}")
+    lo, hi = sum(f[0] for f in faixas), sum(f[1] for f in faixas)
+    print(f"Registrado. Total central {sum(c)} (faixa {lo}–{hi}).\nREGISTRO redacao.csv: {line}")
     print(f"Pasta da série: {where(d)}")
+
+
+def parse_faixas(s, centrais=None):
+    """'120-200,80-160,...' -> [(120, 200), ...]; cada faixa contém o valor central."""
+    try:
+        fx = [tuple(int(v) for v in item.split("-")) for item in s.replace(";", ",").split(",")]
+    except ValueError:
+        die("--faixas exige cinco pares mín-máx separados por vírgula, ex.: 120-160,80-120,...")
+    if len(fx) != 5 or any(len(f) != 2 for f in fx):
+        die("--faixas exige cinco pares mín-máx, um por competência")
+    for i, (lo, hi) in enumerate(fx, start=1):
+        if not (0 <= lo <= hi <= 200) or lo % 20 or hi % 20:
+            die(f"faixa da C{i} inválida: {lo}-{hi} (0 a 200, múltiplos de 20, mín ≤ máx)")
+        if centrais and not lo <= centrais[i - 1] <= hi:
+            die(f"faixa da C{i} ({lo}-{hi}) não contém o valor central {centrais[i - 1]}")
+    return fx
+
+
+def fmt_faixas(fx):
+    return ";".join(f"{lo}-{hi}" for lo, hi in fx)
 
 
 def parse_erros(s):
@@ -229,6 +285,15 @@ def mentor(a, d):
         lab, det = trend(tot)
         heads.append(head("Redação", lab))
         lines_exp.append(f"Redação, modo ({modo}), n={len(red)}. Último total: {tot[-1]}.")
+        fx = red[-1].get("faixas", "")
+        if fx:
+            pares = [tuple(int(v) for v in p.split("-")) for p in fx.split(";")]
+            lines_exp.append(f"Faixa do último texto: {sum(p[0] for p in pares)}–{sum(p[1] for p in pares)} "
+                             f"({red[-1].get('ano') or 'ano não registrado'}).")
+        gap = [int(r["c1"]) - int(r["c1_b"]) for r in red if r.get("c1_b")]
+        if gap:
+            lines_exp.append(f"C1 (a) − C1 (b), média de {len(gap)} texto(s): {sum(gap) / len(gap):.0f} pontos "
+                             "(custo da ortografia e da digitação; diagnóstico).")
         if other:
             lines_exp.append(f"{other} texto(s) em outro modo ficaram fora da tendência.")
         lines_exp += ["", "| Competência | Média dos 3 últimos | Série | Status | Detalhe |", "|---|---|---|---|---|"]
@@ -330,6 +395,8 @@ def validate(a, d):
         c = [int(r[f"c{i}"]) for i in range(1, 6)]
         if sum(c) != int(r["total"]) or r["modo_c1"] not in ("a", "b"):
             die(f"redacao {r['data']}: total ou modo inconsistente")
+        if r.get("faixas"):
+            parse_faixas(r["faixas"], c)
     for r in read_rows(d / "simulado.csv", SIM_COLS):
         n += 1
         if r["area"] not in AREAS or int(r["acertos"]) > int(r["n"]):
@@ -347,6 +414,7 @@ def main():
     r.add_argument("--data", required=True); r.add_argument("--tema", required=True)
     r.add_argument("--modo", default="a"); r.add_argument("--c", required=True)
     r.add_argument("--margem", type=int, default=40); r.add_argument("--notas", default="")
+    r.add_argument("--ano", type=int); r.add_argument("--faixas"); r.add_argument("--c1b", type=int)
     s = sp.add_parser("add-simulado")
     s.add_argument("--data", required=True); s.add_argument("--id", required=True)
     s.add_argument("--area", required=True); s.add_argument("--n", type=int, required=True)

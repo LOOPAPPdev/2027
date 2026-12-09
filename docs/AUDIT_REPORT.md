@@ -125,3 +125,16 @@ Three subagents applied the plan in parallel, each on its own files. The repo-le
 8. **Correction flow.** Step 1 of the SKILL.md correction flow doesn't collect the C1 mode, which `redacao.md` and D require.
 
 **Next step:** align the assets with SKILL.md using `skill-development`, then run the `skill-reviewer` agent. Items 1, 2 and 4 are content decisions for the plugin's owner.
+
+### Conflicts resolved (2026-12-09, user decisions)
+
+| # | Resolution |
+|---|---|
+| 1 | The 5-block card is the default output everywhere. The 12-section report is produced only on `/relatorio-completo` (redacao.md, D, C CLAUDE.md). |
+| 2 | C1 is scored in both modes by default. (a), with spelling, is official and counts in the total; (b), without spelling, is a diagnostic line. `/corrigir sem-ortografia` was removed because it's redundant. |
+| 3 | The for/against evidence balance applies only to `/relatorio-completo`. The card keeps one decisive piece of evidence per competency. |
+| 4 | `series.py` records `ano`, per-competency `faixas` and `c1_b` (`--ano`, `--faixas`, `--c1b`). Old CSVs are migrated automatically the next time a row is added, and 3 new tests cover this. |
+| 5 | `/mapa`, `/zero20` and `/lacunas` were added to the C CLAUDE.md command table. |
+| 6 | claude.ai usage now says the skill loads the rules and the student pastes only the `REGISTRO` lines. |
+| 7 | The workspace "Estrutura" section now lists the scripts and `references/` that `/iniciar` copies. |
+| 8 | The SKILL.md correction flow collects the C1 mode in the ficha (default: both). |

@@ -41,7 +41,6 @@ Comandos completos e resultados esperados: `skills/stuartmill-inep/references/gu
 | Quero | Digito |
 |---|---|
 | Corrigir | `/corrigir` e cole tema, ano e texto |
-| Diagnóstico sem ortografia (modo b) | `/corrigir sem-ortografia` |
 | Pipeline ZERO-20 | `/zero20` |
 | Discordar de um ponto | `/contestar <ponto>` |
 | Gerar itens | `/simulado CH 10 H12` |
@@ -66,7 +65,7 @@ No Claude Code e no Cowork, todos têm o prefixo `/stuartmill-inep:`. No chat do
 | `/stuartmill-inep:iniciar` | Cria o workspace (`./meu-enem`) e confere os invariantes |
 | `/stuartmill-inep:ingerir` | Recebe o PDF e roda `kb_ingest.py --id ... --local ...` e `--check` |
 | `/stuartmill-inep:ficha` | Mostra a ficha de entrada e o que falta |
-| `/stuartmill-inep:corrigir` | Corrige C1–C5 em faixa, registra e roda o mentor. `sem-ortografia` acrescenta o modo (b) |
+| `/stuartmill-inep:corrigir` | Corrige C1–C5 em faixa, com a C1 nos dois modos, registra e roda o mentor |
 | `/stuartmill-inep:contestar` | Aplica a política de contestação a um ponto |
 | `/stuartmill-inep:auditar` | Revisão adversária da última correção |
 | `/stuartmill-inep:reescrever` | Reescrita guiada que preserva tese e voz |

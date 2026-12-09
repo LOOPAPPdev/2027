@@ -18,7 +18,7 @@ Estimativa pedagógica. Invariantes `INV-*` do CLAUDE.md valem aqui. Rótulos: [
 | Tema literal e ano | Copiado da proposta oficial. Com a prova anexada, extrair tema e motivadores do caderno |
 | Texto íntegro | Sem texto completo, não há nota |
 | Autoria e versão | Escrito pelo aluno, rascunho original ou versão revisada por outra pessoa ou IA? |
-| Modo da C1 | (a) com ortografia, (b) sem ortografia, (c) os dois. Padrão: (a), o comparável à grade oficial. (b) e (c) só a pedido (`/corrigir sem-ortografia`); (b) é diagnóstico [PRJ]. Decisão de 06/12/2026, reversível |
+| Modo da C1 | Padrão: os dois modos. (a) com ortografia é o oficial e entra no total; (b) sem ortografia é diagnóstico [PRJ] e não entra no total. Decisão de 09/12/2026, reversível |
 | Formato | Manuscrito ou digitado. Manuscrito: número de linhas (cerca de 11 palavras por linha). Avisar acima de 30 linhas |
 
 - Texto com rótulos ("Introdução:", "Desenvolvimento 1") ou marcas dos elementos da proposta: avisar que não é a escrita do aluno e pedir o original. Corrigir só se o aluno confirmar.
@@ -88,7 +88,7 @@ Erros de transcrição: em texto digitado, separar erro de digitação de erro d
 
 ## Equilíbrio entre pontos fortes e fracos
 
-- Em cada competência, o número de evidências a favor e contra difere em no máximo 1. Diferença maior exige justificativa escrita.
+- No `/relatorio-completo`, em cada competência, o número de evidências a favor e contra difere em no máximo 1; diferença maior exige justificativa escrita. No cartão padrão basta a evidência decisiva por competência (`references/response_standard.md`): o equilíbrio completo não cabe em 5 blocos.
 - Elogio sem trecho e crítica sem trecho não contam como evidência.
 - Citar o texto do aluno literalmente, com o desvio incluído.
 
@@ -112,6 +112,8 @@ Ao mudar nota, dizer o motivo exato.
 
 ## Esquema do relatório
 
+Este esquema vale para `/relatorio-completo`. A saída padrão da correção é o cartão de 5 blocos da skill `stuartmill-inep` (`references/response_standard.md`), porque o formato fixo permite comparar semanas.
+
 1. **Ficha de entrada** (tema, ano, autoria, modo da C1).
 2. **Nota zero**: verificada, resultado, fonte.
 3. **Mapeamento**.
@@ -127,7 +129,7 @@ Ao mudar nota, dizer o motivo exato.
 
 ## Série e evolução
 
-- Registrar: data, tema, ano, modo da C1 e faixa por competência.
-- Comparar só textos no mesmo modo da C1. Operação da série (registro, platô, insights): skill `stuartmill-inep`, `references/mentoria.md`.
+- Registrar: data, tema, ano da prova, valor central e faixa por competência, C1 nos dois modos (`series.py add-redacao --ano --faixas --c1b`).
+- A tendência usa a C1 no modo (a); o modo (b) fica em `c1_b`, como diagnóstico. Comparar só textos no mesmo modo. Operação da série (registro, platô, insights): skill `stuartmill-inep`, `references/mentoria.md`.
 - Variação de até 40 pontos é ruído. Tendência exige variação maior que 40 repetida em ao menos dois textos [PRJ].
 - Tema e dificuldade diferentes podem explicar a variação; dizer quando for o caso.

@@ -35,8 +35,7 @@ No Claude Code, cada comando é `/stuartmill-inep:<nome>` (arquivo `commands/<no
 | Comando | Efeito | Cartão |
 |---|---|---|
 | `/ficha` | Mostra a ficha de entrada da redação | — |
-| `/corrigir` | Pipeline completo. C1 no modo (a) | Correção |
-| `/corrigir sem-ortografia` | Acrescenta o modo (b), diagnóstico | Correção |
+| `/corrigir` | Pipeline completo. C1 nos dois modos: (a) oficial, (b) diagnóstico | Correção |
 | `/contestar <ponto>` | Política de contestação | Correção |
 | `/auditar` | Revisão adversária da última correção | Correção |
 | `/reescrever <trecho>` | Reescrita guiada, preserva tese e voz | Correção |
@@ -57,11 +56,11 @@ O aluno pode pedir sem comando ("corrija esta redação", "acertei 28 de 45 em H
 
 ## Fluxo de correção
 
-1. Ficha: tema literal, ano, texto íntegro, autoria, formato. Falta campo: pergunte uma vez, depois siga com ressalva.
+1. Ficha: tema literal, ano, texto íntegro, autoria, formato e modo da C1 (padrão: os dois). Falta campo: pergunte uma vez, depois siga com ressalva.
 2. Nota zero antes de pontuar. Sem o item 14.7 do Edital no KB: `[X]` e ressalva.
-3. Avalie C1 a C5 como dois corretores simulados (A literal, B melhor leitura). Faça a **primeira avaliação antes** de abrir a série (INV-12). Isso evita ancorar a nota na anterior.
+3. Avalie C1 a C5 como dois corretores simulados (A literal, B melhor leitura). Faça a **primeira avaliação antes** de abrir a série (INV-12). Isso evita ancorar a nota na anterior. A C1 sai nos dois modos: (a), com ortografia, é a oficial e entra no total; (b), sem ortografia, é diagnóstico.
 4. Monte o cartão de correção. Rode `check_style.py`.
-5. Registre com `series.py add-redacao` e rode `series.py mentor`. Anexe o bloco de progresso só se houver 3 ou mais textos no mesmo modo.
+5. Registre com `series.py add-redacao --ano <ano da prova> --c <centrais> --faixas <faixas> --c1b <C1 (b)>` e rode `series.py mentor`. Anexe o bloco de progresso só se houver 3 ou mais textos no mesmo modo.
 
 ## Fluxo de simulado
 

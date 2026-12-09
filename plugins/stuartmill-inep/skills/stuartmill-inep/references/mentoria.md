@@ -13,7 +13,7 @@ Cada cartão termina com uma linha `REGISTRO`. O aluno a guarda (notas do Projec
 
 ## 2. Fluxo `/registrar` e `/mentor`
 
-1. Conferir o dado: data, tema, modo da C1 (redação) ou área, n, acertos e erros (simulado).
+1. Conferir o dado: data, tema, ano da prova, valor central e faixa por competência, C1 nos dois modos (redação) ou área, n, acertos e erros (simulado).
 2. Rodar `series.py add-redacao` ou `add-simulado`. O script valida faixas e formatos.
 3. Redação: só registrar **depois** de concluir a primeira avaliação (INV-12). A nota vem dos corretores simulados A e B, não do pedido do aluno: só assim a série mede o texto.
 4. Rodar `series.py mentor`. Pedido só sobre uma série: `--so redacao` ou `--so simulado`, e `--area` para uma área. Colar o cartão. Acrescentar no máximo 2 frases de contexto no bloco 1.
@@ -25,7 +25,7 @@ Erros de simulado entram como `H<1-30>:<tipo>`. Tipos: `interpretacao`, `conteud
 
 | Tema | Regra | Motivo |
 |---|---|---|
-| Comparabilidade | Série de redação só no mesmo modo da C1. Padrão: modo (a) | Só o (a) é comparável à grade oficial |
+| Comparabilidade | A tendência usa a C1 no modo (a); o (b) fica em `c1_b` e mostra o custo da ortografia | Só o (a) é comparável à grade oficial |
 | Ruído da redação | Variação de até 40 pontos é ruído | Margem de 40 a 80 por competência |
 | Tendência (alta ou queda) | Duas variações seguidas, mesmo sinal, cada uma acima de 40 | Uma variação isolada pode ser acaso |
 | Indício | Três valores monótonos com variação líquida acima de 40, passos pequenos | Sinal fraco. Pedir mais um texto |

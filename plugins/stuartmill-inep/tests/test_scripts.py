@@ -126,6 +126,55 @@ class SeriesTest(TmpCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue((self.tmp / "series" / "redacao.csv").exists())
 
+    def red_v2(self, d, data, c, *opts):
+        return py(SERIES, "--dir", str(d), "add-redacao", "--data", data, "--tema", "T",
+                  "--c", c, *opts, cwd=self.tmp)
+
+    def test_ano_faixas_c1b_recorded(self):
+        d = self.tmp / "s"
+        r = self.red_v2(d, "2026-12-01", "160,160,120,160,120", "--ano", "2025", "--c1b", "200",
+                        "--faixas", "120-200,120-200,80-160,120-200,80-160")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("faixa 520–920", r.stdout)
+        lines = (d / "redacao.csv").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[0], "data,tema,ano,modo_c1,c1,c2,c3,c4,c5,total,margem,faixas,c1_b,notas")
+        self.assertIn(",2025,a,", lines[1])
+        self.assertIn("120-200;120-200;80-160;120-200;80-160,200,", lines[1])
+        # sem --faixas: valor central ± margem, limitado a 0–200; sem --ano: ano de --data
+        r = self.red_v2(d, "2026-12-08", "200,160,160,160,0", "--margem", "40")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(",2026,a,", r.stdout)
+        self.assertIn("160-200;120-200;120-200;120-200;0-40", r.stdout)
+        self.assertEqual(py(SERIES, "--dir", str(d), "validate", cwd=self.tmp).returncode, 0)
+        m = py(SERIES, "--dir", str(d), "mentor", cwd=self.tmp)
+        self.assertIn("Faixa do último texto:", m.stdout)
+        self.assertIn("C1 (a) − C1 (b)", m.stdout)
+
+    def test_invalid_faixas_rejected(self):
+        d = self.tmp / "s"
+        for opts in (["--faixas", "200-200,120-160,120-160,120-160,80-120"],  # não contém o central
+                     ["--faixas", "120-160,120-160"],                          # só duas
+                     ["--faixas", "130-170,120-160,120-160,120-160,80-120"],   # não múltiplo de 20
+                     ["--c1b", "150"], ["--ano", "1990"]):
+            r = self.red_v2(d, "2026-12-01", "160,160,160,160,120", *opts)
+            self.assertNotEqual(r.returncode, 0, opts)
+
+    def test_v1_series_migrated(self):
+        d = self.tmp / "s"
+        d.mkdir()
+        (d / "redacao.csv").write_text(
+            "data,tema,modo_c1,c1,c2,c3,c4,c5,total,margem,notas\n"
+            "2026-11-01,Antigo,a,120,120,120,120,120,600,40,\n", encoding="utf-8")
+        self.assertEqual(py(SERIES, "--dir", str(d), "validate", cwd=self.tmp).returncode, 0)
+        r = self.red_v2(d, "2026-12-01", "160,160,160,160,120")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Série migrada", r.stdout)
+        lines = (d / "redacao.csv").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(lines), 3)
+        self.assertTrue(lines[0].startswith("data,tema,ano,"))
+        self.assertEqual(lines[1], "2026-11-01,Antigo,,a,120,120,120,120,120,600,40,,,")
+        self.assertEqual(py(SERIES, "--dir", str(d), "validate", cwd=self.tmp).returncode, 0)
+
 
 class CheckStyleTest(TmpCase):
     def test_pass(self):

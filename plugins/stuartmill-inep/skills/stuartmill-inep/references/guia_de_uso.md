@@ -36,7 +36,6 @@ Para criar a pasta do projeto no Claude Code: `bash ~/.claude/skills/stuartmill-
 | Comando | Exemplo | Resultado esperado |
 |---|---|---|
 | `/corrigir` | `/corrigir Tema: ... [texto]` | Cartão: faixa total, 5 competências, 5 evidências, ações, autoteste |
-| `/corrigir sem-ortografia` | idem | Modo (b) a mais, rotulado como diagnóstico |
 | `/ficha` | `/ficha` | Campos de entrada que faltam |
 | `/contestar` | `/contestar C3 nível 160` | Reanálise com argumento novo. Insistência não muda nota |
 | `/auditar` | `/auditar` | Revisão adversária. Lista apontamentos retirados |
@@ -91,5 +90,5 @@ Status atual de cada lacuna: `references/lacunas.md`.
 - Nota é estimativa pedagógica, não oficial. Busque revisão humana.
 - Sem o KB, descritores vêm de resumos [S]. O cartão avisa.
 - Simulado não gera nota TRI: itens gerados não têm parâmetros calibrados.
-- O modo (a) da C1 é o padrão. Para voltar ao desenho antigo, edite `redacao.md`.
+- A C1 sai nos dois modos: (a) oficial, entra no total; (b) diagnóstico. Para mudar, edite a linha "Modo da C1" em `redacao.md`.
 - Memória entre conversas: só pelas linhas REGISTRO que você guarda.

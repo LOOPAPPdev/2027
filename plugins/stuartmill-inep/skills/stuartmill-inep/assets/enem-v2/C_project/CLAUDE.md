@@ -12,7 +12,7 @@ Duas capacidades independentes, sob a mesma governança documental: (1) gerar si
 | C. Regras desta raiz | este arquivo | Invariantes, comandos, fluxo e armadilhas |
 | C. Regras por operação | `.claude/rules/redacao.md`, `.claude/rules/simulado.md` | Pipeline, rubrica, esquema de saída |
 
-Antes de `/corrigir` ou `/reescrever`, ler `.claude/rules/redacao.md`. Antes de `/simulado`, `/validar-item` ou `/proposta`, ler `.claude/rules/simulado.md`. Em conversa fora do repositório (Claude.ai), colar os três arquivos nas instruções do projeto.
+Antes de `/corrigir` ou `/reescrever`, ler `.claude/rules/redacao.md`. Antes de `/simulado`, `/validar-item` ou `/proposta`, ler `.claude/rules/simulado.md`. Em conversa fora do repositório (Claude.ai), a skill `stuartmill-inep` carrega estas regras; o aluno só cola as linhas `REGISTRO` anteriores.
 
 ## Hierarquia de fontes
 
@@ -53,8 +53,7 @@ Estes IDs são idênticos aos do system prompt (camada D). São os únicos itens
 | Comando | Efeito |
 |---|---|
 | `/ficha` | Mostra a ficha de entrada a preencher |
-| `/corrigir` | Pipeline completo de redação; C1 no modo (a), o comparável à grade oficial |
-| `/corrigir sem-ortografia` | Roda o modo (b), diagnóstico, além do (a). Não compara com a grade oficial |
+| `/corrigir` | Pipeline completo de redação; C1 nos dois modos: (a) oficial, entra no total; (b) sem ortografia, diagnóstico |
 | `/ancora [ano]` | Recupera a redação nota 1000 comentada do ano e compara em paráfrase |
 | `/contestar [ponto]` | Aplica a política de contestação |
 | `/auditar` | Refaz a revisão adversária da última correção |
@@ -67,6 +66,9 @@ Estes IDs são idênticos aos do system prompt (camada D). São os únicos itens
 | `/mentor` | Cartão de progresso: tendência, platô, padrões e insights |
 | `/plano` | Plano de 7 dias intercalado, a partir da série |
 | `/relatorio-completo` | Relatório de 12 seções. Pedido expresso: libera os limites de 12 e 60 palavras |
+| `/mapa [tema]` | Diagrama do recorte e dos argumentos |
+| `/zero20` | Pipeline ZERO-20 completo (skill `enem-redacao-zero20`), nota no cartão |
+| `/lacunas` | Estado das fontes e dos `[X]` |
 
 ## Comandos de repositório
 
@@ -86,8 +88,9 @@ kb/                        # PDFs, chunks e MANIFEST.yaml (camada A)
 essays/                    # redações recebidas (texto original intocado)
 simulados/                 # itens, gabaritos, propostas geradas
 reports/                   # relatórios de correção
-series/                    # registro de evolução por aluno
-scripts/                   # scaffold.sh, check_instructions.sh
+series/                    # registro de evolução por aluno (redacao.csv, simulado.csv)
+scripts/                   # scaffold.sh, check_instructions.sh; com /iniciar, também series.py, check_style.py, kb_ingest.py
+references/                # kb_sources.tsv, copiado por /iniciar (lido por kb_ingest.py)
 docs/                      # D_system_prompt.md (uso via API) e LEIAME.md (mapa das camadas)
 ```
 
@@ -120,7 +123,7 @@ Sem a fonte exigida, declarar a lacuna e seguir com ressalva explícita.
 ## Qualidade antes de entregar
 
 - [ ] Cada regra citada tem `document_id` e seção do KB, ou `[X]`.
-- [ ] Redação: C1 a C5 avaliadas separadamente, cada uma com faixa, evidência a favor e contra, certeza.
+- [ ] Redação: C1 a C5 avaliadas separadamente, cada uma com faixa, evidência decisiva e certeza; C1 nos dois modos. Equilíbrio a favor e contra: só no relatório completo.
 - [ ] Redação: nota zero verificada antes das competências.
 - [ ] Item: lista de verificação `I-01` a `I-12` aplicada, com resultado por item.
 - [ ] Rótulos [P], [S] e [PRJ] em todas as fontes.

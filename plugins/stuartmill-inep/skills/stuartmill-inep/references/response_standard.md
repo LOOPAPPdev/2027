@@ -56,6 +56,7 @@ Nota zero: <nenhum gatilho | gatilho>. Fonte: <rótulo> <document_id>, <seção>
 Gargalo: <C#> (<nota>). Maior ganho: <C#> (+<n>).
 2 EXPLICAÇÃO
 | Comp. | Central | Faixa | Certeza |
+C1 (b), sem ortografia: <nota>. Diagnóstico; não entra no total.
 Evidências decisivas (uma por competência):
 > "<trecho literal>"
 <C#> <a favor|contra>: <regra em até 12 palavras>. <rótulo> <document_id>, <seção>.
@@ -67,10 +68,11 @@ Autoteste: <pergunta de recuperação ativa>
 5 CONCLUSÃO
 Limites: <o que não foi verificado>. Estimativa pedagógica, não nota oficial do Inep.
 Validação por professor humano recomendada.
-REGISTRO: series.py add-redacao --data ... --c ...
+REGISTRO: series.py add-redacao --data ... --ano ... --c ... --faixas ... --c1b ...
 ```
 
 Regras de preenchimento:
+- C1 nos dois modos: central, faixa e total usam o modo (a), o oficial. O modo (b) é uma linha de diagnóstico, registrada em `--c1b`.
 - Competência: central = média dos corretores simulados A e B. Faixa = central ± max(40, |B−A|), limitada a 0–200.
 - Total: central = soma. Faixa = central ± raiz da soma dos quadrados das margens, arredondada a 10. Com margem 40 em todas: ±90. [PRJ, hipótese de erros independentes; calibrar com corretor humano.]
 - Uma evidência decisiva por competência: a que mais move a faixa. Prefira a evidência contra quando a central é menor que 200. Evidência sem trecho, regra e fonte não entra (INV-03). As demais, e o equilíbrio de a favor e contra, vão ao `/relatorio-completo`.
@@ -124,7 +126,7 @@ CARTÃO DE CORREÇÃO — Tema fictício, 2026-12-06
 ```
 
 **1 IDEIA CENTRAL**
-Estimativa: faixa 610–790, central 700. Modo C1 (a).
+Estimativa: faixa 610–790, central 700. C1 nos dois modos: total pelo (a).
 Nota zero: nenhum gatilho. Fonte: [S] lista secundária; item 14.7 [X] ausente do KB.
 Gargalo: C3 (120). Maior ganho: C5 (+40).
 
@@ -160,7 +162,7 @@ Limites: PDF da Cartilha não ingerido; descritores conferidos só por resumo [S
 Estimativa pedagógica, não nota oficial do Inep. Validação por professor humano recomendada.
 
 ```
-REGISTRO: series.py add-redacao --data 2026-12-06 --tema "Tema fictício" --modo a --c 160,120,120,160,140
+REGISTRO: series.py add-redacao --data 2026-12-06 --tema "Tema fictício" --ano 2025 --c 160,120,120,160,140 --faixas 120-200,80-160,80-160,120-200,100-180 --c1b 200
 ```
 
 ## 6. Estratégias de aprendizagem: onde entram
