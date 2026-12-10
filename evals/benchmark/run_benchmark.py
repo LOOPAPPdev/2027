@@ -42,7 +42,7 @@ def clean_env():
     return {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
 
 
-def run_claude(prompt, cwd, with_skill, model, timeout):
+def run_claude(prompt, cwd, with_skill, model, timeout, disallow=""):
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", model,
            "--permission-mode", "acceptEdits", "--allowedTools", TOOLS]
     if with_skill:
@@ -50,6 +50,8 @@ def run_claude(prompt, cwd, with_skill, model, timeout):
             cmd += ["--plugin-dir", str(p)]
     else:
         cmd += ["--disable-slash-commands"]
+        if disallow:
+            cmd += ["--disallowedTools", disallow]
     t0 = time.time()
     try:
         proc = subprocess.run(cmd, cwd=cwd, env=clean_env(), capture_output=True, text=True,
@@ -163,7 +165,7 @@ def run_one(case, config, k, iteration, model, timeout):
     with_skill = config == "with_skill"
     prompt = (f"Use a skill `{case['skill']}` nesta tarefa.\n\n" if with_skill else "") + case["prompt"]
     t_start = now()
-    r = run_claude(prompt, str(cwd), with_skill, model, timeout)
+    r = run_claude(prompt, str(cwd), with_skill, model, timeout, case.get("baseline_disallow", ""))
     t_end = now()
     (run_dir / "transcript.jsonl").write_text(r["transcript"], encoding="utf-8")
     (cwd / "response.md").write_text(r["response"], encoding="utf-8")

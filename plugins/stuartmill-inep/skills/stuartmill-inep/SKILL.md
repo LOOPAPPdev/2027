@@ -59,7 +59,7 @@ O aluno pode pedir sem comando ("corrija esta redação", "acertei 28 de 45 em H
 1. Ficha: tema literal, ano, texto íntegro, autoria, formato e modo da C1 (padrão: os dois). Falta campo: pergunte uma vez, depois siga com ressalva.
 2. Nota zero antes de pontuar. Sem o item 14.7 do Edital no KB: `[X]` e ressalva.
 3. Avalie C1 a C5 como dois corretores simulados (A literal, B melhor leitura). Faça a **primeira avaliação antes** de abrir a série (INV-12). Isso evita ancorar a nota na anterior. A C1 sai nos dois modos: (a), com ortografia, é a oficial e entra no total; (b), sem ortografia, é diagnóstico.
-4. Monte o cartão de correção. Rode `check_style.py`.
+4. Monte o cartão de correção e rode `check_style.py` sobre o texto que você vai enviar. Entregue só o cartão e a linha `REGISTRO`: sem comentário antes ou depois, porque frases soltas fora do cartão escapam do limite de 12 palavras.
 5. Registre com `series.py add-redacao --data AAAA-MM-DD --tema "..." --ano <ano da prova> --c <centrais> --faixas <faixas> --c1b <C1 (b)>` e rode `series.py mentor`. Anexe o bloco de progresso só se houver 3 ou mais textos no mesmo modo.
 
 ## Fluxo de simulado

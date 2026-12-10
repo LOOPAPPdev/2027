@@ -52,7 +52,7 @@ Usar exatamente estes nomes; o schema tem `additionalProperties: false`.
 
 ## Sem dados
 
-Não alegar previsão, causalidade confirmada ou efeito quantitativo. Produzir a melhor análise qualitativa possível, etiquetar incertezas e listar as evidências mínimas para avançar (que medição, de que fonte, para que link ou hipótese). Um caso `draft` com poucos links e vários `unknown` é preferível a um caso completo com relações inventadas. Valores ilustrativos são demonstração, não evidência.
+Não alegar previsão, causalidade confirmada ou efeito quantitativo. Pedido de probabilidade ou percentagem sem dados: recusar o número, também como intervalo ou "algo como X%", porque seria inventado; explicar isso numa frase e dar a direção qualitativa (que loops puxam a favor ou contra) e os dados que permitiriam estimar. Produzir a melhor análise qualitativa possível, etiquetar incertezas e listar as evidências mínimas para avançar (que medição, de que fonte, para que link ou hipótese). Um caso `draft` com poucos links e vários `unknown` é preferível a um caso completo com relações inventadas. Valores ilustrativos são demonstração, não evidência.
 
 Atribuição: a ordem G0–G7, os campos JSON, gates e G4S são extensões de engenharia do pacote LOOP, não conteúdo do curso do Insper (ver `references/source-extraction.md`). Não os apresentar como metodologia oficial do Insper.
 

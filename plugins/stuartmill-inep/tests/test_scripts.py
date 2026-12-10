@@ -135,7 +135,7 @@ class SeriesTest(TmpCase):
         r = self.red_v2(d, "2026-12-01", "160,160,120,160,120", "--ano", "2025", "--c1b", "200",
                         "--faixas", "120-200,120-200,80-160,120-200,80-160")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("faixa 520–920", r.stdout)
+        self.assertIn("faixa 630–810", r.stdout)  # 720 ± 90 (raiz da soma dos quadrados)
         lines = (d / "redacao.csv").read_text(encoding="utf-8").splitlines()
         self.assertEqual(lines[0], "data,tema,ano,modo_c1,c1,c2,c3,c4,c5,total,margem,faixas,c1_b,notas")
         self.assertIn(",2025,a,", lines[1])

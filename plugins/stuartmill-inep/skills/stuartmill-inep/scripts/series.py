@@ -146,7 +146,7 @@ def add_redacao(a, d):
     row = dict(zip(RED_COLS, [a.data, a.tema, ano, a.modo, *c, sum(c), a.margem,
                               fmt_faixas(faixas), c1b, a.notas]))
     line = append_row(d / "redacao.csv", RED_COLS, row)
-    lo, hi = sum(f[0] for f in faixas), sum(f[1] for f in faixas)
+    lo, hi = total_faixa(c, faixas)
     print(f"Registrado. Total central {sum(c)} (faixa {lo}–{hi}).\nREGISTRO redacao.csv: {line}")
     print(f"Pasta da série: {where(d)}")
 
@@ -165,6 +165,16 @@ def parse_faixas(s, centrais=None):
         if centrais and not lo <= centrais[i - 1] <= hi:
             die(f"faixa da C{i} ({lo}-{hi}) não contém o valor central {centrais[i - 1]}")
     return fx
+
+
+def total_faixa(centrais, faixas):
+    """Faixa do total: central ± raiz da soma dos quadrados das margens, arredondada a 10
+    (response_standard.md, regras de preenchimento). Margem da competência = maior distância
+    do central a um extremo da faixa. Com margem 40 em todas: ±90."""
+    total = sum(centrais)
+    margens = [max(c - lo, hi - c) for c, (lo, hi) in zip(centrais, faixas)]
+    meio = int(round(math.sqrt(sum(m * m for m in margens)) / 10.0)) * 10
+    return max(0, total - meio), min(1000, total + meio)
 
 
 def fmt_faixas(fx):
@@ -288,7 +298,8 @@ def mentor(a, d):
         fx = red[-1].get("faixas", "")
         if fx:
             pares = [tuple(int(v) for v in p.split("-")) for p in fx.split(";")]
-            lines_exp.append(f"Faixa do último texto: {sum(p[0] for p in pares)}–{sum(p[1] for p in pares)} "
+            lo, hi = total_faixa([int(red[-1][f"c{i}"]) for i in range(1, 6)], pares)
+            lines_exp.append(f"Faixa do último texto: {lo}–{hi} "
                              f"({red[-1].get('ano') or 'ano não registrado'}).")
         gap = [int(r["c1"]) - int(r["c1_b"]) for r in red if r.get("c1_b")]
         if gap:
