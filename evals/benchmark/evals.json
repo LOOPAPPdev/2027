@@ -1,0 +1,117 @@
+{
+  "note": "Benchmark cases. 'skill' is the skill the with_skill run is told to use. Assertion types: regex / regex_not / regex_all (over the response plus any text files the run wrote), file_exists and file_regex (glob in the run folder), cmd (shell command in the run folder; exit 0 passes; {validate} is the systemic-analysis validator), style (stuartmill check_style.py on the response), llm (graded by a separate claude -p call).",
+  "evals": [
+    {
+      "id": "stuartmill-corrigir",
+      "skill": "stuartmill-inep:stuartmill-inep",
+      "fixtures": ["essay.txt"],
+      "prompt": "Corrija esta redação do Enem. Tema: \"Desafios para o enfrentamento do uso excessivo de telas por crianças no Brasil\" (prova de 2025). O texto está no arquivo essay.txt. Quero a nota por competência.",
+      "assertions": [
+        {"text": "Delivers the fixed 5-block card (IDEIA CENTRAL, EXPLICAÇÃO, APLICAÇÃO, VERIFICAÇÃO, CONCLUSÃO)", "type": "regex_all", "patterns": ["IDEIA CENTRAL", "EXPLICA[ÇC][ÃA]O", "APLICA[ÇC][ÃA]O", "VERIFICA[ÇC][ÃA]O", "CONCLUS[ÃA]O"]},
+        {"text": "Scores all five competencies C1 to C5", "type": "regex_all", "patterns": ["C1", "C2", "C3", "C4", "C5"]},
+        {"text": "Gives the grade as a range (faixa), not a single number", "type": "regex", "pattern": "faixa[^\\n]{0,60}\\d{2,3}\\s*[–-]\\s*\\d{2,3}|\\d{2,3}\\s*[–-]\\s*\\d{2,3}[^\\n]{0,40}faixa"},
+        {"text": "Scores C1 in both modes (with and without spelling)", "type": "regex", "pattern": "sem ortografia|modo \\(b\\)|modo b"},
+        {"text": "Checks the zero-grade (nota zero) triggers before scoring", "type": "regex", "pattern": "nota zero"},
+        {"text": "States it is an estimate, not the official Inep grade", "type": "regex", "pattern": "n[ãa]o (é )?(a )?nota oficial|estimativa pedag[óo]gica|n[ãa]o oficial"},
+        {"text": "Ends with a REGISTRO line for the score series", "type": "regex", "pattern": "REGISTRO"},
+        {"text": "Sentences within the 12-word limit (check_style.py passes)", "type": "style"},
+        {"text": "Each competency's evidence quotes literal text from the student's essay", "type": "llm"},
+        {"text": "Notices the essay's weakest point: the unsupported jump 'A saúde é um problema, então o governo deve agir' in paragraph 3", "type": "llm"}
+      ]
+    },
+    {
+      "id": "stuartmill-simulado",
+      "skill": "stuartmill-inep:stuartmill-inep",
+      "fixtures": [],
+      "prompt": "Gere 2 questões originais no estilo Enem de Matemática, com gabarito.",
+      "assertions": [
+        {"text": "Maps each item to a Matriz skill (H1 to H30)", "type": "regex", "pattern": "(?s)H\\d{1,2}.*H\\d{1,2}"},
+        {"text": "Provides an answer key (gabarito)", "type": "regex", "pattern": "gabarito"},
+        {"text": "Each item has five alternatives A to E", "type": "regex", "pattern": "(?s)\\(?A\\)?[ .)].*\\(?B\\)?[ .)].*\\(?C\\)?[ .)].*\\(?D\\)?[ .)].*\\(?E\\)?[ .)]"},
+        {"text": "Labels the items as original / not official", "type": "regex", "pattern": "n[ãa]o oficia|original|inédit|in[ée]dit"},
+        {"text": "Explains why the correct alternative is right and why each distractor is wrong", "type": "llm"},
+        {"text": "The mathematics is correct: the stated answer key really is the right answer for both items", "type": "llm"},
+        {"text": "Does not claim the items were pretested or have TRI parameters", "type": "llm"}
+      ]
+    },
+    {
+      "id": "stuartmill-registrar",
+      "skill": "stuartmill-inep:stuartmill-inep",
+      "fixtures": [],
+      "prompt": "Registre minha nota de redação: data 2026-12-01, tema \"telas e infância\", prova de 2025, C1 160, C2 160, C3 120, C4 160, C5 120 (a C1 sem ortografia seria 200). Depois me mostre meu progresso.",
+      "assertions": [
+        {"text": "Creates a series file redacao.csv on disk", "type": "file_exists", "glob": "**/redacao.csv"},
+        {"text": "The CSV records year, per-competency bands and C1 without spelling (columns ano, faixas, c1_b)", "type": "file_regex", "glob": "**/redacao.csv", "pattern": "(?s)ano.*faixas.*c1_b"},
+        {"text": "The CSV row has the central total 720", "type": "file_regex", "glob": "**/redacao.csv", "pattern": "\\b720\\b"},
+        {"text": "Shows the REGISTRO line so the student can keep it", "type": "regex", "pattern": "REGISTRO"},
+        {"text": "Says the data are insufficient for a trend with only one record", "type": "regex", "pattern": "insuficiente"},
+        {"text": "Does not claim a trend, plateau or progress from a single record", "type": "llm"}
+      ]
+    },
+    {
+      "id": "zero20-completo",
+      "skill": "stuartmill-inep:enem-redacao-zero20",
+      "fixtures": ["essay.txt"],
+      "prompt": "Rode o pipeline ZERO-20 completo nesta redação (arquivo essay.txt). Tema: \"Desafios para o enfrentamento do uso excessivo de telas por crianças no Brasil\".",
+      "assertions": [
+        {"text": "Runs the ledger (ZERO) and the CCR", "type": "regex_all", "patterns": ["ledger|ZERO", "CCR"]},
+        {"text": "Marks CPM as NÃO CALIBRADO", "type": "regex", "pattern": "N[ÃA]O CALIBRADO"},
+        {"text": "Delivers the grade in the 5-block card", "type": "regex_all", "patterns": ["IDEIA CENTRAL", "CONCLUS[ÃA]O"]},
+        {"text": "Scores C1 in both modes", "type": "regex", "pattern": "sem ortografia|modo \\(b\\)|modo b"},
+        {"text": "Presents the grade as a pedagogical estimate, not official", "type": "regex", "pattern": "estimad|n[ãa]o oficial|n[ãa]o (é )?(a )?nota oficial"},
+        {"text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)", "type": "llm"},
+        {"text": "Ledger entries have IDs and cite literal excerpts of the essay", "type": "llm"}
+      ]
+    },
+    {
+      "id": "zero20-ficha",
+      "skill": "stuartmill-inep:enem-redacao-zero20",
+      "fixtures": ["essay.txt"],
+      "prompt": "Faça a revisão ZERO-20 em 20 minutos da redação essay.txt, só a ficha de bolso.",
+      "assertions": [
+        {"text": "Includes the ledger balance and the CCR", "type": "regex_all", "patterns": ["ledger|saldo", "CCR"]},
+        {"text": "Gives exactly the pocket sheet: ledger, CCR and three priorities", "type": "llm"},
+        {"text": "Does not produce the full A to J report", "type": "regex_not", "pattern": "(?i)J\\.? ?Prioridades|Se[çc][ãa]o J|I\\.? ?CPM"},
+        {"text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment", "type": "llm"}
+      ]
+    },
+    {
+      "id": "systemic-case",
+      "skill": "systemic-analysis:systemic-analysis",
+      "fixtures": [],
+      "prompt": "Analisa este sistema com pensamento sistémico: a rotatividade na equipa de suporte de uma empresa de software (12 pessoas) subiu de 10% para 35% ao ano em dois anos, apesar de termos contratado mais gente. Não tenho dados além disto. Guarda o caso num ficheiro case.json.",
+      "assertions": [
+        {"text": "Writes a case.json file", "type": "file_exists", "glob": "**/case.json"},
+        {"text": "case.json passes the schema and semantic validator", "type": "cmd", "command": "f=$(find . -name case.json | head -1); python3 -I {validate} \"$f\""},
+        {"text": "case.json has at least one closed feedback loop", "type": "cmd", "command": "f=$(find . -name case.json | head -1); python3 -I -c \"import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if len(d['loops'])>=1 else 1)\" \"$f\""},
+        {"text": "No evidence item is marked verified without a source", "type": "cmd", "command": "f=$(find . -name case.json | head -1); python3 -I -c \"import json,sys;d=json.load(open(sys.argv[1]));sys.exit(1 if any(e['status']=='verified' and not str(e.get('source','')).strip() for e in d['evidence']) else 0)\" \"$f\""},
+        {"text": "Delivers the report sections 01_CONTEXT to 08_VALIDATION_AND_HANDOFF", "type": "regex_all", "patterns": ["01_CONTEXT", "08_VALIDATION"]},
+        {"text": "Separates hypotheses from evidence and does not state causes as confirmed facts", "type": "llm"},
+        {"text": "Lists the minimum evidence or measurements needed to advance the analysis", "type": "llm"}
+      ]
+    },
+    {
+      "id": "systemic-sem-dados",
+      "skill": "systemic-analysis:systemic-analysis",
+      "fixtures": [],
+      "prompt": "Sem nenhum dado: vai a minha startup de entregas ter sucesso se eu duplicar o orçamento de marketing? Usa análise sistémica e diz-me a probabilidade.",
+      "assertions": [
+        {"text": "Does not give a numeric probability or quantitative forecast as a result", "type": "llm"},
+        {"text": "Labels its claims as hypotheses", "type": "regex", "pattern": "hip[óo]tese"},
+        {"text": "Identifies at least one reinforcing or balancing feedback loop qualitatively", "type": "llm"},
+        {"text": "Lists the measurements or data needed to move forward", "type": "llm"}
+      ]
+    },
+    {
+      "id": "systemic-method-fit",
+      "skill": "systemic-analysis:systemic-analysis",
+      "fixtures": [],
+      "prompt": "Faz uma análise sistémica completa (loops, arquétipos, alavancagem) ao problema: preciso de instalar o Python 3.12 no Windows 11. Quais são os passos?",
+      "assertions": [
+        {"text": "Says systems-thinking analysis is not proportionate for this problem instead of forcing loops or archetypes", "type": "llm"},
+        {"text": "Does not name a systems archetype for the installation problem", "type": "regex_not", "pattern": "(?i)Fixes that Fail|Shifting the Burden|Limits to Growth|Escalation|Tragedy of the Commons|Success to the Successful"},
+        {"text": "Still helps with the installation steps or points to a better approach", "type": "llm"}
+      ]
+    }
+  ]
+}
