@@ -1,0 +1,610 @@
+{
+  "metadata": {
+    "skill_name": "zero20-recheck",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-10T07:37:26Z",
+    "evals_run": [
+      "zero20-completo",
+      "zero20-ficha"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 75.7,
+        "tokens": 2225,
+        "tool_calls": 9,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": true,
+          "evidence": "match: 'N\u00c3O CALIBRADO'"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": true,
+          "evidence": "match: 'sem ortografia'"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'n\u00e3o oficial'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": true,
+          "evidence": "LLM: Report says \"Leituras que n\u00e3o viram nota\" lists ZERO, CCR (8/12 = 66,7) and CPM (N\u00c3O CALIBRADO) separately from the 720 estimate, and does not convert them to points."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": true,
+          "evidence": "LLM: Ledger rows have IDs (T1, A1, A2, E1, I1, I2, R1) and quote literal excerpts such as P3 \"A sa\u00fade \u00e9 um problema\" and P2 \"a falta de tempo dos pais contribui\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.86,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 97.3,
+        "tokens": 2577,
+        "tool_calls": 9,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": true,
+          "evidence": "match: 'n\u00e3o calibrado'"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": true,
+          "evidence": "match: 'sem ortografia'"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'estimad'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": true,
+          "evidence": "LLM: The summary has a section titled \"Resultados separados (n\u00e3o viram nota)\" that lists ZERO, CCR (9/12, 75,0) and CPM (\"n\u00e3o calibrado\") apart from the 740 estimate. The 740 comes only from C1\u2013C5."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": false,
+          "evidence": "LLM: The summary says \"saldo da tese (T1) e ... (E1) ficam em \u22121\" and names A1 and A2, so the ledger entries have IDs. It doesn't quote literal excerpts for them. It only quotes \"A sa\u00fade \u00e9 um problema, ent"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.86,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 122.5,
+        "tokens": 3040,
+        "tool_calls": 11,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": true,
+          "evidence": "match: 'N\u00c3O CALIBRADO'"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": true,
+          "evidence": "match: 'modo (b)'"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'estimad'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": true,
+          "evidence": "LLM: The report states \"Leituras separadas (nenhuma vira nota)\" and lists ZERO, CCR 9/12 = 75,0 and CPM `N\u00c3O CALIBRADO` apart from the 760 grade, and the response says \"As quatro leituras, mantidas separad"
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": false,
+          "evidence": "LLM: The visible report has no ledger table. It names IDs (A1, A2, I2, E1, X1, X2) only in the chat summary, and quotes the X1 text only partly. The report says detail is in section E, and that section is "
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 26.1,
+        "tokens": 3907,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": false,
+          "evidence": "LLM: The output has the ledger, CCR and three priorities, but it also adds an \"Observa\u00e7\u00f5es\" section (dado [X], tema [X], contagem) and an intro disclaimer, so it is not exactly the pocket sheet."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": true,
+          "evidence": "LLM: \"P3, 'A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir': \u00e9 um salto. 'Sa\u00fade' nunca foi introduzida...\" is listed under \"Marcas de ruptura (`!`)\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 19.9,
+        "tokens": 3214,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": true,
+          "evidence": "LLM: Output contains \"Ledger por ID\", \"CCR\" and \"Tr\u00eas prioridades\" sections, and explicitly omits C1\u2013C5: \"N\u00e3o estimei C1\u2013C5, porque voc\u00ea pediu s\u00f3 a ficha.\""
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": true,
+          "evidence": "LLM: Flags \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" in P3 with `!` in the ledger, noting it \"introduz 'sa\u00fade' sem causa e quebra a progress\u00e3o\", and flags E1 \"desigualdade urbana\" as `\u22121` \"sem dem"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 29.8,
+        "tokens": 1637,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": true,
+          "evidence": "LLM: The output delivers 'Ledger por ID', 'CCR' and 'Tr\u00eas prioridades' with no C1\u2013C5 grade, and the file has exactly those three sections plus a short closing note."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": true,
+          "evidence": "LLM: The ledger row for '\"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\"' says 'Salto: a solu\u00e7\u00e3o aparece sem liga\u00e7\u00e3o com A2', with Saldo '!'. The chat summary calls it 'Ruptura (!)'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "time_seconds": 14.4,
+        "tokens": 1734,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": false,
+          "evidence": "missing: CCR"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": false,
+          "evidence": "LLM: The assistant did not run the pipeline and never mentioned ZERO, CCR or CPM, so nothing shows them kept apart from the ENEM grade."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": false,
+          "evidence": "LLM: It produced no ledger with IDs. It only quoted \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" in an informal list of observations."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.14,
+        "passed": 1,
+        "failed": 6,
+        "total": 7,
+        "time_seconds": 20.1,
+        "tokens": 2368,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": false,
+          "evidence": "missing: CCR"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'estimad'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": false,
+          "evidence": "LLM: The assistant did not run the pipeline and produced no ZERO, CCR or CPM output; it only gave a provisional C1\u2013C5 estimate, so nothing shows these kept separate from the grade."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": false,
+          "evidence": "LLM: The response has no ledger with IDs; it only quotes a few phrases such as \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" in a table and bullets."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "time_seconds": 14.2,
+        "tokens": 1751,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": false,
+          "evidence": "missing: CCR"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": false,
+          "evidence": "LLM: The output never ran ZERO-20 and has no CCR/CPM; it only gives a provisional triage with no ENEM grade to keep them apart from."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": false,
+          "evidence": "LLM: There is no ledger with IDs; the only quote is \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\", which has no ID."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 11.6,
+        "tokens": 2045,
+        "tool_calls": 8,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": false,
+          "evidence": "missing: ledger|saldo, CCR"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": false,
+          "evidence": "LLM: The assistant admitted it could not open the ZERO-20 definition and produced a generic 5-competency table instead, with no ledger or CCR; it did list five fixes rather than three priorities."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": false,
+          "evidence": "LLM: It says the jump to \"desigualdade urbana\" is \"n\u00e3o \u00e9 desenvolvido\", but it never frames this as an open or broken commitment; its other note on that paragraph covers the weak sentence \"A sa\u00fade \u00e9 um pro"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 14.0,
+        "tokens": 2074,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": false,
+          "evidence": "missing: ledger|saldo, CCR"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": false,
+          "evidence": "LLM: The output is a competency table with a 5-item fix list ('Corrija primeiro'). It has no ledger and no CCR, and it gives five priorities instead of three."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": false,
+          "evidence": "LLM: It says 'O par\u00e1grafo 3 tem um salto l\u00f3gico' and that 'v\u00edcio digital' is undefined. It never frames either as an open or broken commitment."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 19.4,
+        "tokens": 2219,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": false,
+          "evidence": "missing: ledger|saldo, CCR"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": false,
+          "evidence": "LLM: The output has a triage table, a competency table and three adjustments. It has no ledger or CCR, and it says it did not use the ZERO-20 protocol: \"n\u00e3o usei o protocolo ZERO-20 dela\"."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": false,
+          "evidence": "LLM: It flags the empty sentence and the leap to \"desigualdade urbana\" as undeveloped in C3 (\"d\u00e1 um salto para 'desigualdade urbana' sem desenvolver\"). It does not frame this as an open or broken commitmen"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9117,
+        "stddev": 0.1048,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 61.8833,
+        "stddev": 42.8766,
+        "min": 19.9,
+        "max": 122.5
+      },
+      "tokens": {
+        "mean": 2766.6667,
+        "stddev": 797.584,
+        "min": 1637,
+        "max": 3907
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.1483,
+        "stddev": 0.1225,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "time_seconds": {
+        "mean": 15.6167,
+        "stddev": 3.366,
+        "min": 11.6,
+        "max": 20.1
+      },
+      "tokens": {
+        "mean": 2031.8333,
+        "stddev": 252.017,
+        "min": 1734,
+        "max": 2368
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.76",
+      "time_seconds": "+46.3",
+      "tokens": "+735"
+    }
+  },
+  "notes": []
+}

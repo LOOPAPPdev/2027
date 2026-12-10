@@ -152,3 +152,31 @@ Three subagents applied the plan in parallel, each on its own files. The repo-le
 - The first eval round, run before the routing fixes, showed that plugin commands such as `stuartmill-inep:simulado` are invoked instead of the skill. The runner now counts a command as the skill it belongs to.
 
 **Not covered:** the eval measures which skill is invoked, not the quality of the answers. Comparing outputs with and without a skill (skill-creator's benchmark flow) was not run.
+
+## 7. Benchmark: with skill vs without skill (2026-12-10)
+
+**Method.** 8 cases (`evals/benchmark/evals.json`): 3 for stuartmill-inep, 2 for enem-redacao-zero20, 3 for systemic-analysis. Each runs through `claude -p` on `claude-sonnet-5-5`, once with the repo's plugins (the prompt names the skill) and once with `--disable-slash-commands`. 53 assertions are checked by scripts (regex, files on disk, `validate_case.py`, `check_style.py`) or by a separate `claude -p` grader. Results are in `evals/benchmark/results/`; the runner is `evals/benchmark/run_benchmark.py`.
+
+| Iteration | With skill | Without skill | Delta | Notes |
+|---|---|---|---|---|
+| 1 (8 cases × 2 runs) | 97.2% | 37.8% | +0.59 | Two baseline runs searched the disk and found this repo's ZERO-20 files, so the baseline was not clean |
+| 2 (8 cases × 2 runs) | 96.8% | 34.2% | +0.63 | After the fixes below; ZERO-20 baselines can no longer search the disk |
+| 3 (ZERO-20 only, 3 runs) | 91.2% | 14.8% | +0.76 | After the card rule was moved to the first steps of the ZERO-20 skill |
+
+**Problems the benchmark found and fixed**
+1. `series.py` printed the total range as the sum of the per-competency bands (500–880), contradicting the card formula (central ± root of the sum of squares: 630–810). The model quoted both numbers in one answer. Fixed with `total_faixa()`; tests updated.
+2. In ZERO-20 runs, 2 of 4 answers skipped the 5-block card because the rule was at the end of the file. It is now step 4 of "Antes de responder"; 3 of 3 runs then used the card.
+3. In one run the systemic-analysis skill answered a request for a probability with "algo como 20–45%". The "Sem dados" section now says to refuse the number, also as a range.
+4. Text outside the card broke the 12-word limit. The skill now says to deliver only the card and the REGISTRO line.
+
+**Still open (small, not fixed)**
+- ZERO-20 cards summarize the ledger without quoting excerpts (2 of 3 runs in iteration 3 failed that assertion). Quoting them belongs to the full report; whether the card should carry them is a design decision.
+- With one record in the series, one run still appended the mentor block, which the skill reserves for 3 or more texts.
+- One systemic-analysis run did not use the section names 01_CONTEXT to 08_VALIDATION_AND_HANDOFF.
+- A pocket-sheet run added an extra "Observações" section.
+
+**Limits of this benchmark**
+- About half the assertions check conventions only the skill teaches (card format, REGISTRO line, CSV columns, files). That inflates the delta. 14 assertions about general quality (correct math, quoting the essay, separating hypothesis from evidence) passed in both groups, so the skills do not improve those in these tests.
+- The without-skill runs still have the tools that search the account's skill catalog (none was invoked). Only the ZERO-20 baselines were restricted from searching the disk.
+- The same model family runs and grades. Each case has 2 to 3 runs. The essay is fictional.
+- Nothing here validates the ENEM scores against a human corrector.

@@ -23,7 +23,8 @@ A mistura desses quatro é o erro que mais engana o aluno. Um texto pode ter CCR
 1. Identifique o objetivo (tabela abaixo). Pedido de "ZERO-20" ou `/zero20` sem outro objetivo é `correcao_completa`. O objetivo `zero20` (ficha de bolso) só vale para "revisão em 20 min" ou "ficha de bolso".
 2. Leia o arquivo de referência do objetivo. Não responda de memória: as regras mudam a cada cartilha.
 3. Leia `references/calibracao.md` em toda correção com nota. É ele que impede os erros de rigor errado (para cima e para baixo).
-4. Com shell, rode `${CLAUDE_SKILL_DIR}/scripts/dashboard.py` (ou `scripts/dashboard.py` no chat) para as contagens. Sem shell, conte à mão e marque `ESTIMATIVA`.
+4. Leia `${CLAUDE_SKILL_DIR}/../stuartmill-inep/references/response_standard.md` (seção 4.1). A nota C1–C5 sempre sai nesse cartão de 5 blocos (IDEIA CENTRAL, EXPLICAÇÃO, APLICAÇÃO, VERIFICAÇÃO, CONCLUSÃO), com ZERO, CCR e CPM no bloco 2. Não invente outro formato de entrega.
+5. Com shell, rode `${CLAUDE_SKILL_DIR}/scripts/dashboard.py` (ou `scripts/dashboard.py` no chat) para as contagens. Sem shell, conte à mão e marque `ESTIMATIVA`.
 
 | Objetivo | Leia | Entrega |
 |---|---|---|

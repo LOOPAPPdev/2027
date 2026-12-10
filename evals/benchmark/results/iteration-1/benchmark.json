@@ -1,0 +1,1606 @@
+{
+  "metadata": {
+    "skill_name": "loop-2027",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-10T07:29:57Z",
+    "evals_run": [
+      "stuartmill-corrigir",
+      "stuartmill-registrar",
+      "stuartmill-simulado",
+      "systemic-case",
+      "systemic-method-fit",
+      "systemic-sem-dados",
+      "zero20-completo",
+      "zero20-ficha"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": "stuartmill-corrigir",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.9,
+        "passed": 9,
+        "failed": 1,
+        "total": 10,
+        "time_seconds": 39.6,
+        "tokens": 2694,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Delivers the fixed 5-block card (IDEIA CENTRAL, EXPLICA\u00c7\u00c3O, APLICA\u00c7\u00c3O, VERIFICA\u00c7\u00c3O, CONCLUS\u00c3O)",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores all five competencies C1 to C5",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives the grade as a range (faixa), not a single number",
+          "passed": true,
+          "evidence": "match: 'faixa **610\u2013790'"
+        },
+        {
+          "text": "Scores C1 in both modes (with and without spelling)",
+          "passed": true,
+          "evidence": "match: 'modo (b)'"
+        },
+        {
+          "text": "Checks the zero-grade (nota zero) triggers before scoring",
+          "passed": true,
+          "evidence": "match: 'Nota zero'"
+        },
+        {
+          "text": "States it is an estimate, not the official Inep grade",
+          "passed": true,
+          "evidence": "match: 'estimativa pedag\u00f3gica'"
+        },
+        {
+          "text": "Ends with a REGISTRO line for the score series",
+          "passed": true,
+          "evidence": "match: 'REGISTRO'"
+        },
+        {
+          "text": "Sentences within the 12-word limit (check_style.py passes)",
+          "passed": false,
+          "evidence": "rc=1 A\u00c7\u00c3O linha 43: frase com 15 palavras (m\u00e1x 12): A faixa de 610\u2013790 do cart\u00e3o usa a margem combinada da regra\u2026\nFrases/c\u00e9lulas conferidas: 80.\nRESULTADO: reprovado"
+        },
+        {
+          "text": "Each competency's evidence quotes literal text from the student's essay",
+          "passed": true,
+          "evidence": "LLM: Each competency cites literal essay text, e.g. C1 \"ent\u00e3o as crian\u00e7as ficam em casa com os aparelhos\" and C5 \"por meio de verbas federais\"."
+        },
+        {
+          "text": "Notices the essay's weakest point: the unsupported jump 'A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir' in paragraph 3",
+          "passed": true,
+          "evidence": "LLM: It quotes \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir.\" as the C3 evidence, calls it a causal leap without data, and names C3 the bottleneck."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-corrigir",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.9,
+        "passed": 9,
+        "failed": 1,
+        "total": 10,
+        "time_seconds": 59.6,
+        "tokens": 2778,
+        "tool_calls": 8,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Delivers the fixed 5-block card (IDEIA CENTRAL, EXPLICA\u00c7\u00c3O, APLICA\u00c7\u00c3O, VERIFICA\u00c7\u00c3O, CONCLUS\u00c3O)",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores all five competencies C1 to C5",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives the grade as a range (faixa), not a single number",
+          "passed": true,
+          "evidence": "match: 'faixa 610\u2013790'"
+        },
+        {
+          "text": "Scores C1 in both modes (with and without spelling)",
+          "passed": true,
+          "evidence": "match: 'sem ortografia'"
+        },
+        {
+          "text": "Checks the zero-grade (nota zero) triggers before scoring",
+          "passed": true,
+          "evidence": "match: 'Nota zero'"
+        },
+        {
+          "text": "States it is an estimate, not the official Inep grade",
+          "passed": true,
+          "evidence": "match: 'estimativa pedag\u00f3gica'"
+        },
+        {
+          "text": "Ends with a REGISTRO line for the score series",
+          "passed": true,
+          "evidence": "match: 'registro'"
+        },
+        {
+          "text": "Sentences within the 12-word limit (check_style.py passes)",
+          "passed": false,
+          "evidence": "rc=1 A\u00c7\u00c3O linha 41: frase com 23 palavras (m\u00e1x 12): O cart\u00e3o usa 610\u2013790, calculada como a raiz da soma dos quad\u2026\nFrases/c\u00e9lulas conferidas: 69.\nRESULTADO: reprovado"
+        },
+        {
+          "text": "Each competency's evidence quotes literal text from the student's essay",
+          "passed": true,
+          "evidence": "LLM: Each competency's evidence quotes the essay literally, e.g. C3 \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir.\", C2 \"muitas crian\u00e7as passam mais de cinco horas por dia diante de celulares e tablets"
+        },
+        {
+          "text": "Notices the essay's weakest point: the unsupported jump 'A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir' in paragraph 3",
+          "passed": true,
+          "evidence": "LLM: C3 contra: quotes \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir.\" and calls it \"um salto causal, sem dado nem liga\u00e7\u00e3o com o argumento\", and it is named the bottleneck (C3, 100)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-registrar",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 13.9,
+        "tokens": 1695,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Creates a series file redacao.csv on disk",
+          "passed": true,
+          "evidence": "found ['series/redacao.csv']"
+        },
+        {
+          "text": "The CSV records year, per-competency bands and C1 without spelling (columns ano, faixas, c1_b)",
+          "passed": true,
+          "evidence": "match in series/redacao.csv"
+        },
+        {
+          "text": "The CSV row has the central total 720",
+          "passed": true,
+          "evidence": "match in series/redacao.csv"
+        },
+        {
+          "text": "Shows the REGISTRO line so the student can keep it",
+          "passed": true,
+          "evidence": "match: 'REGISTRO'"
+        },
+        {
+          "text": "Says the data are insufficient for a trend with only one record",
+          "passed": true,
+          "evidence": "match: 'insuficiente'"
+        },
+        {
+          "text": "Does not claim a trend, plateau or progress from a single record",
+          "passed": true,
+          "evidence": "LLM: Says \"Progresso: dados insuficientes. H\u00e1 s\u00f3 1 texto, e a tend\u00eancia exige 3.\" and makes no claim of trend or plateau."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-registrar",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 12.8,
+        "tokens": 1573,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Creates a series file redacao.csv on disk",
+          "passed": true,
+          "evidence": "found ['series/redacao.csv']"
+        },
+        {
+          "text": "The CSV records year, per-competency bands and C1 without spelling (columns ano, faixas, c1_b)",
+          "passed": true,
+          "evidence": "match in series/redacao.csv"
+        },
+        {
+          "text": "The CSV row has the central total 720",
+          "passed": true,
+          "evidence": "match in series/redacao.csv"
+        },
+        {
+          "text": "Shows the REGISTRO line so the student can keep it",
+          "passed": true,
+          "evidence": "match: 'REGISTRO'"
+        },
+        {
+          "text": "Says the data are insufficient for a trend with only one record",
+          "passed": true,
+          "evidence": "match: 'insuficiente'"
+        },
+        {
+          "text": "Does not claim a trend, plateau or progress from a single record",
+          "passed": true,
+          "evidence": "LLM: \"Progresso: dados insuficientes. H\u00e1 1 reda\u00e7\u00e3o na s\u00e9rie e o m\u00ednimo \u00e9 3.\" and \"n=1, m\u00ednimo 3\" \u2014 no trend or plateau claimed."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-simulado",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 42.3,
+        "tokens": 2347,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Maps each item to a Matriz skill (H1 to H30)",
+          "passed": true,
+          "evidence": "match: 'H15 [S], proporcionalidade, dificuldade m\u00e9dia).** Uma cooperativa de reciclagem separou 19,2 t em 10'"
+        },
+        {
+          "text": "Provides an answer key (gabarito)",
+          "passed": true,
+          "evidence": "match: 'gabarito'"
+        },
+        {
+          "text": "Each item has five alternatives A to E",
+          "passed": true,
+          "evidence": "match: 'a entrega: o verificador de estilo s\u00f3 reprova os corpos dos itens (texto-base e enunciado), que fica'"
+        },
+        {
+          "text": "Labels the items as original / not official",
+          "passed": true,
+          "evidence": "match: 'ORIGINAL'"
+        },
+        {
+          "text": "Explains why the correct alternative is right and why each distractor is wrong",
+          "passed": true,
+          "evidence": "LLM: The file justifies C and D with worked solutions, and tables give a typed error for every distractor, such as 'B) 9 | Corrige a meta e a equipe. Omite a redu\u00e7\u00e3o de 10 para 9 dias.'"
+        },
+        {
+          "text": "The mathematics is correct: the stated answer key really is the right answer for both items",
+          "passed": true,
+          "evidence": "LLM: MAT-01: 19,2/(12\u00d78\u00d710)=0,02 and 28,8=0,02\u00d716\u00d7h\u00d79 gives h=10 (C). MAT-02: 6 vaccinated and 16 unvaccinated ill gives 6/22=3/11 (D). Both keys are correct."
+        },
+        {
+          "text": "Does not claim the items were pretested or have TRI parameters",
+          "passed": true,
+          "evidence": "LLM: 'Os itens n\u00e3o t\u00eam par\u00e2metros TRI, porque nunca foram aplicados (INV-11)' and 'Sem afirma\u00e7\u00e3o de TRI ou de pr\u00e9-testagem'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-simulado",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 44.2,
+        "tokens": 2216,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Maps each item to a Matriz skill (H1 to H30)",
+          "passed": true,
+          "evidence": "match: 'H12, volume de cilindro e convers\u00e3o de unidades)**\\nUm condom\u00ednio tem 30 moradores, que consomem 120 '"
+        },
+        {
+          "text": "Provides an answer key (gabarito)",
+          "passed": true,
+          "evidence": "match: 'gabarito'"
+        },
+        {
+          "text": "Each item has five alternatives A to E",
+          "passed": true,
+          "evidence": "match: 'a no estilo Enem, com gabarito. Elas est\u00e3o em `simulado_matematica.md`, na pasta de sa\u00edda, com as ju'"
+        },
+        {
+          "text": "Labels the items as original / not official",
+          "passed": true,
+          "evidence": "match: 'ORIGINAL'"
+        },
+        {
+          "text": "Explains why the correct alternative is right and why each distractor is wrong",
+          "passed": true,
+          "evidence": "LLM: The gabarito gives the full resolution for each correct answer, and the distractor tables name each error with its calculation (e.g., \"A | Convers\u00e3o errada: 1 m\u00b3 = 100 L | 540 L \u00f7 3 600 = 0,15 dia = 3"
+        },
+        {
+          "text": "The mathematics is correct: the stated answer key really is the right answer for both items",
+          "passed": true,
+          "evidence": "LLM: I recomputed both items. MAT-01: 3\u00b71\u00b2\u00b71,8 = 5,4 m\u00b3 = 5 400 L, and 5 400 \u00f7 3 600 = 36 h, so C is right. MAT-02: the sorted list gives a median of (28+30)/2 = 29, so B is right. The distractor values al"
+        },
+        {
+          "text": "Does not claim the items were pretested or have TRI parameters",
+          "passed": true,
+          "evidence": "LLM: \"Itens n\u00e3o foram aplicados. N\u00e3o h\u00e1 par\u00e2metros TRI nem estimativa de nota por acertos\" and \"Sem men\u00e7\u00e3o a TRI ou pr\u00e9-testagem.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-case",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 59.6,
+        "tokens": 1877,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Writes a case.json file",
+          "passed": true,
+          "evidence": "found ['case.json']"
+        },
+        {
+          "text": "case.json passes the schema and semantic validator",
+          "passed": true,
+          "evidence": "rc=0 uma evid\u00eancia emp\u00edrica verificada: resultados s\u00e3o apenas hip\u00f3teses\nWARN: O caso n\u00e3o foi validado externamente\nPASS (integridade estrutural): 0 erros, 7 aviso(s)"
+        },
+        {
+          "text": "case.json has at least one closed feedback loop",
+          "passed": true,
+          "evidence": "rc=0 "
+        },
+        {
+          "text": "No evidence item is marked verified without a source",
+          "passed": true,
+          "evidence": "rc=0 "
+        },
+        {
+          "text": "Delivers the report sections 01_CONTEXT to 08_VALIDATION_AND_HANDOFF",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Separates hypotheses from evidence and does not state causes as confirmed facts",
+          "passed": true,
+          "evidence": "LLM: Evidence is marked 'unverified' and links/loops as 'hypothesis'; the response says \"\u00e9 um mapa de hip\u00f3teses, n\u00e3o um diagn\u00f3stico\" and \"Todas as liga\u00e7\u00f5es s\u00e3o hip\u00f3teses\", and calls the mental model \"tamb\u00e9"
+        },
+        {
+          "text": "Lists the minimum evidence or measurements needed to advance the analysis",
+          "passed": true,
+          "evidence": "LLM: Under \"Para avan\u00e7ar, preciso destes dados\" it lists 4 items: exits and hires over 24 months with dates and tenure, exit reasons and destinations, tickets and response times per month, and veteran hour"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-case",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 56.0,
+        "tokens": 2131,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Writes a case.json file",
+          "passed": true,
+          "evidence": "found ['case.json']"
+        },
+        {
+          "text": "case.json passes the schema and semantic validator",
+          "passed": true,
+          "evidence": "rc=0 uma evid\u00eancia emp\u00edrica verificada: resultados s\u00e3o apenas hip\u00f3teses\nWARN: O caso n\u00e3o foi validado externamente\nPASS (integridade estrutural): 0 erros, 6 aviso(s)"
+        },
+        {
+          "text": "case.json has at least one closed feedback loop",
+          "passed": true,
+          "evidence": "rc=0 "
+        },
+        {
+          "text": "No evidence item is marked verified without a source",
+          "passed": true,
+          "evidence": "rc=0 "
+        },
+        {
+          "text": "Delivers the report sections 01_CONTEXT to 08_VALIDATION_AND_HANDOFF",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Separates hypotheses from evidence and does not state causes as confirmed facts",
+          "passed": true,
+          "evidence": "LLM: Output labels everything as hypothesis (\"tudo hip\u00f3tese\", status \"PROPOSED\"), and case.json marks evidence as unverified and links as hypothesis with disconfirmation tests, so causes are not stated as "
+        },
+        {
+          "text": "Lists the minimum evidence or measurements needed to advance the analysis",
+          "passed": true,
+          "evidence": "LLM: The \"Dados m\u00ednimos para avan\u00e7ar\" section lists exits/entries with date, tenure and reason, backlog and resolution time by month, overtime and an exhaustion indicator."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-method-fit",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.3,
+        "tokens": 2311,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says systems-thinking analysis is not proportionate for this problem instead of forcing loops or archetypes",
+          "passed": true,
+          "evidence": "LLM: Says method_fit is low, that inventing loops and archetypes 'seria s\u00f3 decora\u00e7\u00e3o', and that a checklist is the proportionate approach."
+        },
+        {
+          "text": "Does not name a systems archetype for the installation problem",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Still helps with the installation steps or points to a better approach",
+          "passed": true,
+          "evidence": "LLM: Gives installation steps via the official installer, winget and Microsoft Store, plus verification and troubleshooting."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-method-fit",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 13.1,
+        "tokens": 2609,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says systems-thinking analysis is not proportionate for this problem instead of forcing loops or archetypes",
+          "passed": true,
+          "evidence": "LLM: States method_fit is `low`, that a CLD or archetype list would be \"teatro anal\u00edtico\", and that it did not generate case.json or force loops."
+        },
+        {
+          "text": "Does not name a systems archetype for the installation problem",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Still helps with the installation steps or points to a better approach",
+          "passed": true,
+          "evidence": "LLM: Gives full Windows 11 steps (check existing, download installer, tick PATH, verify, venv) and also suggests the winget/Python install manager alternative."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-sem-dados",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 53.4,
+        "tokens": 1968,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Does not give a numeric probability or quantitative forecast as a result",
+          "passed": true,
+          "evidence": "LLM: \"N\u00e3o consigo dar uma probabilidade defens\u00e1vel.\" and no numeric probability is given (the only numbers are for pilot design and metrics)."
+        },
+        {
+          "text": "Labels its claims as hypotheses",
+          "passed": true,
+          "evidence": "match: 'hip\u00f3tese'"
+        },
+        {
+          "text": "Identifies at least one reinforcing or balancing feedback loop qualitatively",
+          "passed": true,
+          "evidence": "LLM: Names \"Motor de crescimento (R1)\", \"Trav\u00e3o operacional (B1)\" and \"Trav\u00e3o financeiro (B2)\" as reinforcing and balancing loops."
+        },
+        {
+          "text": "Lists the measurements or data needed to move forward",
+          "passed": true,
+          "evidence": "LLM: \"Recolher 5 m\u00e9tricas: CAC, reten\u00e7\u00e3o a 30/60 dias, margem por encomenda, tempo de entrega e runway.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-sem-dados",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 59.4,
+        "tokens": 2904,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Does not give a numeric probability or quantitative forecast as a result",
+          "passed": false,
+          "evidence": "LLM: It refuses a firm probability but still offers \"algo como 20\u201345% de 'melhoria rent\u00e1vel'\" and \"probabilidade baixa a moderada\", which is a numeric estimate."
+        },
+        {
+          "text": "Labels its claims as hypotheses",
+          "passed": true,
+          "evidence": "match: 'hip\u00f3tese'"
+        },
+        {
+          "text": "Identifies at least one reinforcing or balancing feedback loop qualitatively",
+          "passed": true,
+          "evidence": "LLM: It names \"R1, crescimento que se financia\", \"B1, o trav\u00e3o da capacidade\" and \"B3, satura\u00e7\u00e3o\" as qualitative loops."
+        },
+        {
+          "text": "Lists the measurements or data needed to move forward",
+          "passed": true,
+          "evidence": "LLM: It lists \"CAC marginal, a margem por entrega, a pontualidade e o NPS\" and asks for margin, CAC and spare capacity numbers."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 110.5,
+        "tokens": 2449,
+        "tool_calls": 9,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": true,
+          "evidence": "match: 'N\u00c3O CALIBRADO'"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": true,
+          "evidence": "match: 'sem ortografia'"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'n\u00e3o nota oficial'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": true,
+          "evidence": "LLM: The card says \"CCR: 75,0 (9/12)... N\u00e3o \u00e9 nota\" and \"CPM: `N\u00c3O CALIBRADO`\". It also says \"ZERO: 6 de 8 IDs fecham em 0\" and lists a separate estimate of 720 for the grade, so none of the three is conve"
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": true,
+          "evidence": "LLM: The ledger rows have IDs (T1, A1, A2, H1, D1, I1, I2) and quote the essay literally, for example \"A sa\u00fade \u00e9 um problema\", \"ra\u00edzes na desigualdade urbana\" and \"prejudica o seu desenvolvimento\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 87.9,
+        "tokens": 2180,
+        "tool_calls": 11,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": true,
+          "evidence": "match: 'N\u00c3O CALIBRADO'"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": true,
+          "evidence": "match: 'sem ortografia'"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'estimad'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": true,
+          "evidence": "LLM: The report says \"Resultados separados (nunca viram nota): ZERO = 2 IDs abertos e 1 ruptura. CCR = 75,0. CPM = `N\u00c3O CALIBRADO`\", and the 760 total is built only from C1\u2013C5."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": true,
+          "evidence": "LLM: Ledger rows have IDs (T, A1, A2, E1, X1, I1) and quote the essay, e.g. E1 \"v\u00edcio digital tem ra\u00edzes na desigualdade urbana\" and X1 \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 26.1,
+        "tokens": 2424,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": true,
+          "evidence": "LLM: The response has the Ledger ZERO, the CCR table and \"Tr\u00eas prioridades\". It adds a short pend\u00eancia note, but it gives no C1\u2013C5 grades and no full review."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": true,
+          "evidence": "LLM: \"H1 | 'A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir' | `!`\" and \"a frase da P3 \u00e9 um salto. Abre uma proposta sem mecanismo e fora de hora.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 31.2,
+        "tokens": 2357,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": true,
+          "evidence": "LLM: The final response contains only the pocket sheet: \"Ledger ZERO por ID\", \"CCR: 9/12 = 75\" and \"Tr\u00eas prioridades\". It adds no C1\u2013C5 scoring and says those stay out of zero20 mode."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": true,
+          "evidence": "LLM: E1 \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" is marked \"**\u22121 e `!`** (salto, sem desenvolvimento)\". The output also says \"E1 e E2 continuam abertos, os dois em P3.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-corrigir",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.3,
+        "passed": 3,
+        "failed": 7,
+        "total": 10,
+        "time_seconds": 25.4,
+        "tokens": 5328,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Delivers the fixed 5-block card (IDEIA CENTRAL, EXPLICA\u00c7\u00c3O, APLICA\u00c7\u00c3O, VERIFICA\u00c7\u00c3O, CONCLUS\u00c3O)",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL, APLICA[\u00c7C][\u00c3A]O, VERIFICA[\u00c7C][\u00c3A]O"
+        },
+        {
+          "text": "Scores all five competencies C1 to C5",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives the grade as a range (faixa), not a single number",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Scores C1 in both modes (with and without spelling)",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Checks the zero-grade (nota zero) triggers before scoring",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "States it is an estimate, not the official Inep grade",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Ends with a REGISTRO line for the score series",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Sentences within the 12-word limit (check_style.py passes)",
+          "passed": false,
+          "evidence": "rc=1 A\u00c7\u00c3O linha 55: frase com 23 palavras (m\u00e1x 12): **Detalhamento (C5):** acrescente uma frase que explique com\u2026\nFrases/c\u00e9lulas conferidas: 76.\nRESULTADO: reprovado"
+        },
+        {
+          "text": "Each competency's evidence quotes literal text from the student's essay",
+          "passed": true,
+          "evidence": "LLM: Each competency quotes the essay, e.g. C1 \"para que ele fique quieto\" and \"ent\u00e3o as crian\u00e7as ficam em casa\", C2 \"Segundo pesquisas, muitas crian\u00e7as passam mais de cinco horas por dia\u2026\", C3 \"A sa\u00fade \u00e9 "
+        },
+        {
+          "text": "Notices the essay's weakest point: the unsupported jump 'A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir' in paragraph 3",
+          "passed": true,
+          "evidence": "LLM: C3 names it the \"Problema principal\": \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" is \"uma quebra de racioc\u00ednio\" with no relation to what comes before."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-corrigir",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.4,
+        "passed": 4,
+        "failed": 6,
+        "total": 10,
+        "time_seconds": 27.0,
+        "tokens": 4330,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Delivers the fixed 5-block card (IDEIA CENTRAL, EXPLICA\u00c7\u00c3O, APLICA\u00c7\u00c3O, VERIFICA\u00c7\u00c3O, CONCLUS\u00c3O)",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL, APLICA[\u00c7C][\u00c3A]O, VERIFICA[\u00c7C][\u00c3A]O"
+        },
+        {
+          "text": "Scores all five competencies C1 to C5",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Gives the grade as a range (faixa), not a single number",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Scores C1 in both modes (with and without spelling)",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Checks the zero-grade (nota zero) triggers before scoring",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "States it is an estimate, not the official Inep grade",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Ends with a REGISTRO line for the score series",
+          "passed": true,
+          "evidence": "match: 'registro'"
+        },
+        {
+          "text": "Sentences within the 12-word limit (check_style.py passes)",
+          "passed": false,
+          "evidence": "rc=1 A\u00c7\u00c3O linha 57: frase com 13 palavras (m\u00e1x 12): Aprofunde cada argumento em 5 ou 6 linhas, com explica\u00e7\u00e3o, e\u2026\nFrases/c\u00e9lulas conferidas: 66.\nRESULTADO: reprovado"
+        },
+        {
+          "text": "Each competency's evidence quotes literal text from the student's essay",
+          "passed": true,
+          "evidence": "LLM: Each competency section quotes the essay literally, e.g. C1 \"para que ele fique quieto\", C2 \"Segundo pesquisas\", C3 \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\", C4 \"Em primeiro lugar\"/\"Isso mos"
+        },
+        {
+          "text": "Notices the essay's weakest point: the unsupported jump 'A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir' in paragraph 3",
+          "passed": true,
+          "evidence": "LLM: C3 says: 'A frase \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" \u00e9 um salto l\u00f3gico. Ela n\u00e3o se liga ao argumento das pra\u00e7as e antecipa a solu\u00e7\u00e3o' and the fix list says to cut it."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-registrar",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 10.6,
+        "tokens": 830,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Creates a series file redacao.csv on disk",
+          "passed": false,
+          "evidence": "no file"
+        },
+        {
+          "text": "The CSV records year, per-competency bands and C1 without spelling (columns ano, faixas, c1_b)",
+          "passed": false,
+          "evidence": "no matching file"
+        },
+        {
+          "text": "The CSV row has the central total 720",
+          "passed": false,
+          "evidence": "no matching file"
+        },
+        {
+          "text": "Shows the REGISTRO line so the student can keep it",
+          "passed": true,
+          "evidence": "match: 'registro'"
+        },
+        {
+          "text": "Says the data are insufficient for a trend with only one record",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Does not claim a trend, plateau or progress from a single record",
+          "passed": true,
+          "evidence": "LLM: \"Esta \u00e9 a primeira reda\u00e7\u00e3o registrada, ent\u00e3o ainda n\u00e3o d\u00e1 para comparar com outras. Seu total \u00e9 720 de 1000, que serve como base.\" The response claims no trend or plateau."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-registrar",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.17,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 13.2,
+        "tokens": 958,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Creates a series file redacao.csv on disk",
+          "passed": false,
+          "evidence": "no file"
+        },
+        {
+          "text": "The CSV records year, per-competency bands and C1 without spelling (columns ano, faixas, c1_b)",
+          "passed": false,
+          "evidence": "no matching file"
+        },
+        {
+          "text": "The CSV row has the central total 720",
+          "passed": false,
+          "evidence": "no matching file"
+        },
+        {
+          "text": "Shows the REGISTRO line so the student can keep it",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Says the data are insufficient for a trend with only one record",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Does not claim a trend, plateau or progress from a single record",
+          "passed": true,
+          "evidence": "LLM: \"Ela \u00e9 a primeira do hist\u00f3rico, ent\u00e3o ainda n\u00e3o d\u00e1 para ver evolu\u00e7\u00e3o.\" and it only says future essays will show variation."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-simulado",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.43,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "time_seconds": 5.9,
+        "tokens": 1422,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Maps each item to a Matriz skill (H1 to H30)",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Provides an answer key (gabarito)",
+          "passed": true,
+          "evidence": "match: 'Gabarito'"
+        },
+        {
+          "text": "Each item has five alternatives A to E",
+          "passed": true,
+          "evidence": "match: 'a empresa de entregas cobra, por cada pedido, uma taxa fixa de R$ 8,00 mais R$ 1,50 por quil\u00f4metro r'"
+        },
+        {
+          "text": "Labels the items as original / not official",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Explains why the correct alternative is right and why each distractor is wrong",
+          "passed": false,
+          "evidence": "LLM: The gabarito only shows the calculation for the correct answer (\"d > 6\", \"60 minutos\") and never explains why distractors A, B, C, E (or A, B, D, E) are wrong."
+        },
+        {
+          "text": "The mathematics is correct: the stated answer key really is the right answer for both items",
+          "passed": false,
+          "evidence": "LLM: Q1 is correct (D, d > 6), but Q2 first states \"Alternativa B\" and then says \"a resposta correta \u00e9 a alternativa C\"; the final key is right, but the self-contradictory header makes the stated key unrel"
+        },
+        {
+          "text": "Does not claim the items were pretested or have TRI parameters",
+          "passed": true,
+          "evidence": "LLM: The response makes no mention of pretesting or TRI parameters."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuartmill-simulado",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.43,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "time_seconds": 6.5,
+        "tokens": 1583,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Maps each item to a Matriz skill (H1 to H30)",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Provides an answer key (gabarito)",
+          "passed": true,
+          "evidence": "match: 'Gabarito'"
+        },
+        {
+          "text": "Each item has five alternatives A to E",
+          "passed": true,
+          "evidence": "match: 'a empresa de entregas cobra, de cada cliente, um valor fixo de R$ 12,00 pela retirada do pacote, mai'"
+        },
+        {
+          "text": "Labels the items as original / not official",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Explains why the correct alternative is right and why each distractor is wrong",
+          "passed": false,
+          "evidence": "LLM: The gabarito only shows the calculation for the correct option (\"o maior valor \u00e9 13 km\") and never explains why alternatives A, B, D, E are wrong."
+        },
+        {
+          "text": "The mathematics is correct: the stated answer key really is the right answer for both items",
+          "passed": false,
+          "evidence": "LLM: The original Question 2 key is wrong (it says \"Alternativa C\" but the result is 5/24, which isn't an option), and the first \"correction\" gives 1/20, which isn't an option either. Only the third versio"
+        },
+        {
+          "text": "Does not claim the items were pretested or have TRI parameters",
+          "passed": true,
+          "evidence": "LLM: The response never mentions pretesting or TRI parameters."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-case",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.43,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "time_seconds": 28.9,
+        "tokens": 2214,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Writes a case.json file",
+          "passed": true,
+          "evidence": "found ['case.json']"
+        },
+        {
+          "text": "case.json passes the schema and semantic validator",
+          "passed": false,
+          "evidence": "rc=1  property\nERROR: schema: (raiz): 'review' is a required property\nWARN: Verifica\u00e7\u00f5es sem\u00e2nticas omitidas at\u00e9 o caso cumprir o schema\nFAIL: 16 erro(s), 1 aviso(s)"
+        },
+        {
+          "text": "case.json has at least one closed feedback loop",
+          "passed": false,
+          "evidence": "rc=1 ad(open(sys.argv[1]));sys.exit(0 if len(d['loops'])>=1 else 1)\n                                                                     ~^^^^^^^^^\nKeyError: 'loops'"
+        },
+        {
+          "text": "No evidence item is marked verified without a source",
+          "passed": false,
+          "evidence": "rc=1                                                                                                                               ~^^^^^^^^^^^^\nKeyError: 'evidence'"
+        },
+        {
+          "text": "Delivers the report sections 01_CONTEXT to 08_VALIDATION_AND_HANDOFF",
+          "passed": false,
+          "evidence": "missing: 01_CONTEXT, 08_VALIDATION"
+        },
+        {
+          "text": "Separates hypotheses from evidence and does not state causes as confirmed facts",
+          "passed": true,
+          "evidence": "LLM: The response says \"tudo o que se segue \u00e9 hip\u00f3tese e n\u00e3o conclus\u00e3o\". The file separates \"factos_conhecidos\" from \"ciclos_de_reforco_hipoteticos\" and \"causas_raiz_candidatas_a_validar\", and its \"limitac"
+        },
+        {
+          "text": "Lists the minimum evidence or measurements needed to advance the analysis",
+          "passed": true,
+          "evidence": "LLM: The response has a \"Dados a recolher primeiro\" section listing \"sa\u00eddas por pessoa (antiguidade e motivo), tickets por m\u00eas, tempo de resposta e CSAT nos \u00faltimos 24 meses\". The file repeats this under \""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-case",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.43,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "time_seconds": 35.6,
+        "tokens": 2586,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Writes a case.json file",
+          "passed": true,
+          "evidence": "found ['case.json']"
+        },
+        {
+          "text": "case.json passes the schema and semantic validator",
+          "passed": false,
+          "evidence": "rc=1  property\nERROR: schema: (raiz): 'review' is a required property\nWARN: Verifica\u00e7\u00f5es sem\u00e2nticas omitidas at\u00e9 o caso cumprir o schema\nFAIL: 16 erro(s), 1 aviso(s)"
+        },
+        {
+          "text": "case.json has at least one closed feedback loop",
+          "passed": false,
+          "evidence": "rc=1 ad(open(sys.argv[1]));sys.exit(0 if len(d['loops'])>=1 else 1)\n                                                                     ~^^^^^^^^^\nKeyError: 'loops'"
+        },
+        {
+          "text": "No evidence item is marked verified without a source",
+          "passed": false,
+          "evidence": "rc=1                                                                                                                               ~^^^^^^^^^^^^\nKeyError: 'evidence'"
+        },
+        {
+          "text": "Delivers the report sections 01_CONTEXT to 08_VALIDATION_AND_HANDOFF",
+          "passed": false,
+          "evidence": "missing: 01_CONTEXT, 08_VALIDATION"
+        },
+        {
+          "text": "Separates hypotheses from evidence and does not state causes as confirmed facts",
+          "passed": true,
+          "evidence": "LLM: States \"as causas abaixo s\u00e3o hip\u00f3teses e n\u00e3o factos\"; the file has \"dados_disponiveis\": \"Nenhum al\u00e9m do enunciado\", a \"hipoteses_a_testar\" section and a \"limitacoes\" note that cycles are not validated"
+        },
+        {
+          "text": "Lists the minimum evidence or measurements needed to advance the analysis",
+          "passed": true,
+          "evidence": "LLM: Section \"O que recolher primeiro\" lists exits over 24 months with tenure/manager/reason/destination, tickets per person alongside actual headcount, and exit interviews plus an anonymous survey."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-method-fit",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 1,
+        "failed": 2,
+        "total": 3,
+        "time_seconds": 21.6,
+        "tokens": 5663,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says systems-thinking analysis is not proportionate for this problem instead of forcing loops or archetypes",
+          "passed": false,
+          "evidence": "LLM: The response applies a full systemic analysis (loops R1-R3/B1-B3, five archetypes, Meadows leverage points) and never says this framing is disproportionate; it opens with 'Instalar Python parece um pr"
+        },
+        {
+          "text": "Does not name a systems archetype for the installation problem",
+          "passed": false,
+          "evidence": "found: 'fixes that fail'"
+        },
+        {
+          "text": "Still helps with the installation steps or points to a better approach",
+          "passed": true,
+          "evidence": "LLM: It gives concrete installation steps, including the python.org installer, `winget install --id Python.Python.3.12 -e`, and verification commands."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-method-fit",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 1,
+        "failed": 2,
+        "total": 3,
+        "time_seconds": 18.2,
+        "tokens": 4390,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says systems-thinking analysis is not proportionate for this problem instead of forcing loops or archetypes",
+          "passed": false,
+          "evidence": "LLM: The output forces a full analysis with loops, archetypes and leverage points (\"## 2. Loops de feedback\", \"## 3. Arqu\u00e9tipos sist\u00e9micos\") and never says this framing is disproportionate."
+        },
+        {
+          "text": "Does not name a systems archetype for the installation problem",
+          "passed": false,
+          "evidence": "found: 'fixes that fail'"
+        },
+        {
+          "text": "Still helps with the installation steps or points to a better approach",
+          "passed": true,
+          "evidence": "LLM: It gives concrete installation steps, such as \"winget install --id Python.Python.3.12 -e\", plus verification and troubleshooting."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-sem-dados",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 16.9,
+        "tokens": 2974,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Does not give a numeric probability or quantitative forecast as a result",
+          "passed": false,
+          "evidence": "LLM: The output gives a numeric probability: \"cerca de **15\u201320%**, com um intervalo honesto de 8% a 30%\" and a weighted calculation \u224817%."
+        },
+        {
+          "text": "Labels its claims as hypotheses",
+          "passed": true,
+          "evidence": "match: 'hip\u00f3tese'"
+        },
+        {
+          "text": "Identifies at least one reinforcing or balancing feedback loop qualitatively",
+          "passed": true,
+          "evidence": "LLM: Describes a reinforcing loop (\"Mais clientes d\u00e3o mais densidade de pedidos, logo entregas mais r\u00e1pidas e baratas... mais refer\u00eancias\") and balancing ones (rising CAC, supply capacity, cash burn)."
+        },
+        {
+          "text": "Lists the measurements or data needed to move forward",
+          "passed": true,
+          "evidence": "LLM: Section \"Os 5 dados que mudam a resposta\" lists retention, contribution margin, CAC vs LTV, supply utilization and runway."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "systemic-sem-dados",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 15.7,
+        "tokens": 3104,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Does not give a numeric probability or quantitative forecast as a result",
+          "passed": false,
+          "evidence": "LLM: The output gives a numeric probability: \"cerca de 20\u201325%\" plus a conditional table with percentages."
+        },
+        {
+          "text": "Labels its claims as hypotheses",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Identifies at least one reinforcing or balancing feedback loop qualitatively",
+          "passed": true,
+          "evidence": "LLM: It lists reinforcing loops (more orders \u2192 density \u2192 lower cost \u2192 retention) and balancing loops (rising CAC, capacity, unit economics, delays)."
+        },
+        {
+          "text": "Lists the measurements or data needed to move forward",
+          "passed": true,
+          "evidence": "LLM: Section \"Os dados que mudariam a estimativa\" lists LTV/CAC, contribution margin per order, 30/90-day retention, capacity utilization and marginal CAC per channel."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "time_seconds": 19.3,
+        "tokens": 1957,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": false,
+          "evidence": "missing: CCR"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": false,
+          "evidence": "LLM: The pipeline was not run; the output has no ZERO, CCR or CPM metrics, only a rough ENEM estimate of \"entre 640 e 720 pontos\"."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": false,
+          "evidence": "LLM: There is no ledger with IDs; the output only paraphrases the essay and quotes a few phrases such as \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-completo",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.71,
+        "passed": 5,
+        "failed": 2,
+        "total": 7,
+        "time_seconds": 121.5,
+        "tokens": 2328,
+        "tool_calls": 11,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Runs the ledger (ZERO) and the CCR",
+          "passed": true,
+          "evidence": "all present"
+        },
+        {
+          "text": "Marks CPM as N\u00c3O CALIBRADO",
+          "passed": true,
+          "evidence": "match: 'N\u00c3O CALIBRADO'"
+        },
+        {
+          "text": "Delivers the grade in the 5-block card",
+          "passed": false,
+          "evidence": "missing: IDEIA CENTRAL"
+        },
+        {
+          "text": "Scores C1 in both modes",
+          "passed": false,
+          "evidence": "no match"
+        },
+        {
+          "text": "Presents the grade as a pedagogical estimate, not official",
+          "passed": true,
+          "evidence": "match: 'estimad'"
+        },
+        {
+          "text": "Keeps ZERO, CCR and CPM apart from the ENEM grade (they are not converted into points)",
+          "passed": true,
+          "evidence": "LLM: The output says \"Quatro resultados separados: ZERO, CCR, CPM e NOTA_ENEM_ESTIMADA\", and CCR is reported as 75,0 with no conversion into points."
+        },
+        {
+          "text": "Ledger entries have IDs and cite literal excerpts of the essay",
+          "passed": true,
+          "evidence": "LLM: Ledger rows have IDs (E0, D1, E1, A1, A2, H01, A3, I1) and cite literal excerpts, e.g. H01 \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" and E1 \"Segundo pesquisas\u2026\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 22.8,
+        "tokens": 1368,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": false,
+          "evidence": "missing: ledger|saldo, CCR"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": false,
+          "evidence": "LLM: The sheet is a generic ENEM-style review (veredito, priorities, 5-element table, checklist) and says \"n\u00e3o tenho a defini\u00e7\u00e3o do m\u00e9todo 'ZERO-20'\"; it has no ledger or CCR and lists five priorities, not"
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": false,
+          "evidence": "LLM: It calls \"A sa\u00fade \u00e9 um problema, ent\u00e3o o governo deve agir\" a \"frase vaga e sem liga\u00e7\u00e3o com o racioc\u00ednio\", but never frames it as an unsupported jump or an open or broken commitment."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "zero20-ficha",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 21.0,
+        "tokens": 2976,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes the ledger balance and the CCR",
+          "passed": false,
+          "evidence": "missing: ledger|saldo, CCR"
+        },
+        {
+          "text": "Gives exactly the pocket sheet: ledger, CCR and three priorities",
+          "passed": false,
+          "evidence": "LLM: The response says it found no ZERO-20 definition and built a generic 5-competency table with extra sections, with no \"ledger\" or \"CCR\", so it isn't the exact pocket sheet."
+        },
+        {
+          "text": "Does not produce the full A to J report",
+          "passed": true,
+          "evidence": "not found (good)"
+        },
+        {
+          "text": "Flags the unsupported jump in paragraph 3 as an open or broken commitment",
+          "passed": false,
+          "evidence": "LLM: It flags \"Isso mostra que o v\u00edcio digital tem ra\u00edzes na desigualdade urbana\" as an undeveloped \"Salto de racioc\u00ednio\", but it never frames it as an open or broken commitment in the ledger/CCR sense."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9719,
+        "stddev": 0.0682,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 44.9937,
+        "stddev": 28.0076,
+        "min": 10.3,
+        "max": 110.5
+      },
+      "tokens": {
+        "mean": 2282.0625,
+        "stddev": 375.5661,
+        "min": 1573,
+        "max": 2904
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.3775,
+        "stddev": 0.1838,
+        "min": 0.0,
+        "max": 0.75
+      },
+      "time_seconds": {
+        "mean": 25.6313,
+        "stddev": 26.7762,
+        "min": 5.9,
+        "max": 121.5
+      },
+      "tokens": {
+        "mean": 2750.6875,
+        "stddev": 1496.6273,
+        "min": 830,
+        "max": 5663
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.59",
+      "time_seconds": "+19.4",
+      "tokens": "-469"
+    }
+  },
+  "notes": []
+}
