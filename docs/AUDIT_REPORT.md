@@ -138,3 +138,17 @@ Three subagents applied the plan in parallel, each on its own files. The repo-le
 | 6 | claude.ai usage now says the skill loads the rules and the student pastes only the `REGISTRO` lines. |
 | 7 | The workspace "Estrutura" section now lists the scripts and `references/` that `/iniciar` copies. |
 | 8 | The SKILL.md correction flow collects the C1 mode in the ficha (default: both). |
+
+## 6. Final re-run (2026-12-10)
+
+**Reviewers:** Anthropic's `skill-reviewer` and `plugin-validator` were run in three rounds. The last round reported no issues for `enem-redacao-zero20` and `systemic-analysis`, and two minor documentation gaps for `stuartmill-inep` (the `/zero20` row in the usage guide and the trigger list in the decision log), both fixed.
+
+**Validators:** `claude plugin validate` (marketplace and both plugins), `validate-frontmatter.ts` (0 errors) and `quick_validate.py` (3/3 skills) pass. All 35 unit tests pass.
+
+**Trigger and routing eval** (`evals/trigger_eval.json` and `evals/run_trigger_eval.py`): 26 queries × 3 runs on `claude-opus-5-5`, with both plugins loaded alongside the account's older copies of the same skills.
+- 25 of 26 queries passed on every run, including the routing between `stuartmill-inep` and `enem-redacao-zero20`, and the 7 near-miss queries that should trigger nothing.
+- The older account copies of the skills were never invoked.
+- One query failed: the one-line question "Que arquétipo sistêmico é esse e como sair dele?" (systemic-analysis). It triggered in about 4 of 8 runs. Claude can answer a one-line concept question directly without the skill, which is what skill-creator warns about. I replaced it with a request for a full analysis; that version triggered 5 of 5 runs in a separate re-test.
+- The first eval round, run before the routing fixes, showed that plugin commands such as `stuartmill-inep:simulado` are invoked instead of the skill. The runner now counts a command as the skill it belongs to.
+
+**Not covered:** the eval measures which skill is invoked, not the quality of the answers. Comparing outputs with and without a skill (skill-creator's benchmark flow) was not run.

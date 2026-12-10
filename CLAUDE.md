@@ -23,6 +23,7 @@ Repository of Claude skills and plugins. Content is mostly Portuguese (pt-BR, sy
 - `bun anthropic-plugins/.github/scripts/validate-frontmatter.ts plugins/<plugin>`: the official CI check for plugin frontmatter.
 - `claude plugin validate .` and `claude plugin validate plugins/<plugin>`: the official manifest and marketplace check.
 - `python3 -m unittest discover -s plugins/<plugin>/tests`: unit tests. CI (`.github/workflows/validate.yml`) runs these, `claude plugin validate` and `quick_validate.py`.
+- `python3 -I evals/run_trigger_eval.py --eval-set evals/trigger_eval.json --runs 3 --model <id> --out <file>`: trigger and routing eval (calls `claude -p`; about 10 minutes).
 - `python3 -I plugins/systemic-analysis/skills/systemic-analysis/scripts/validate_case.py <case.json> --strict`: validates a case.
 - stuartmill data location: `--dir`/`--kb` if given, else `$ENEM_WORKSPACE`, else `./meu-enem/`, else the current dir. Don't hardcode `--dir series` in docs.
 
